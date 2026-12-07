@@ -29,7 +29,7 @@
 - [x] **Task 2.9** — Grader Quality Fixture Tests — Commit: `69c56fe` — GitHub: [69c56fe](https://github.com/M-Mashreghi/AgentProof/commit/69c56fe4eb593f2fb192c29c83773cd5950ef28e)
 - [x] **Task 2.10** — Single-Run Orchestrator — Commit: `25e2470` — GitHub: [25e2470](https://github.com/M-Mashreghi/AgentProof/commit/25e2470f55b3bdf16b8d2ed6d1f6f10282a1fa7c)
 - [x] **Task 2.11** — Run Isolation Guard — Commit: `a9e0daa` — GitHub: [a9e0daa](https://github.com/M-Mashreghi/AgentProof/commit/a9e0daadf71c211e320df4659008071a4bc1817e)
-- [x] **Task 2.12** — Budget / Timeout / Parallel Scheduler — Commit: `—` — GitHub: `—`
+- [x] **Task 2.12** — Budget / Timeout / Parallel Scheduler — Commit: `fa92621` — GitHub: [fa92621](https://github.com/M-Mashreghi/AgentProof/commit/fa92621a186115cae7a7b56de5032fe6b53b56d5)
 
 ## Phase 3 — Multi-Run Evaluation, Trajectories & Consistency
 
