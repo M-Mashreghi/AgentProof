@@ -20,8 +20,8 @@
 
 - [x] **Task 2.1** — BenchmarkAdapter Interface — Commit: `d1d368b` — GitHub: [d1d368b](https://github.com/M-Mashreghi/AgentProof/commit/d1d368be11d31c48831136ee6155e90f7e923702)
 - [x] **Task 2.2** — Synthetic Benchmark Adapter — Commit: `c481dea` — GitHub: [c481dea](https://github.com/M-Mashreghi/AgentProof/commit/c481dea4d310501c9e00198e925a91d26578eb48)
-- [x] **Task 2.3** — Custom JSONL / YAML Task Adapter — Commit: `—` — GitHub: `—`
-- [ ] **Task 2.4** — AgentAdapter Interface — Commit: `—` — GitHub: `—`
+- [x] **Task 2.3** — Custom JSONL / YAML Task Adapter — Commit: `b79ea7c` — GitHub: [b79ea7c](https://github.com/M-Mashreghi/AgentProof/commit/b79ea7c4977df1cf681c5c34854ff296235a035e)
+- [x] **Task 2.4** — AgentAdapter Interface — Commit: `—` — GitHub: `—`
 - [ ] **Task 2.5** — Deterministic Mock Agent — Commit: `—` — GitHub: `—`
 - [ ] **Task 2.6** — Tool Instrumentation Layer — Commit: `—` — GitHub: `—`
 - [ ] **Task 2.7** — Environment Reset / Snapshot Contract — Commit: `—` — GitHub: `—`
