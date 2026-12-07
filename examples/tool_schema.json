@@ -12,7 +12,10 @@
       "name": "customer_lookup",
       "input_schema": {
         "customer_id": "string"
-      }
+      },
+      "optional_output_fields": [
+        "name"
+      ]
     }
   ]
 }
