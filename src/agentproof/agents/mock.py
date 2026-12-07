@@ -12,7 +12,8 @@ than from the script (the script never contains gold answers). When a tool call
 fails, the agent retries up to ``max_tool_retries`` times (recorded as retry
 events) and then gives up with ``error_confidence``.
 
-The agent keeps no state between runs.
+The agent keeps no state between runs (``leaky_memory`` deliberately breaks this
+for isolation-guard tests).
 """
 
 from __future__ import annotations
@@ -85,8 +86,18 @@ def _resolve(value: Any, results: list[Any]) -> Any:
 
 
 class DeterministicMockAgent(AgentAdapter):
-    def __init__(self, script: MockScript, unit: AgentEvaluationUnit | None = None) -> None:
+    def __init__(
+        self,
+        script: MockScript,
+        unit: AgentEvaluationUnit | None = None,
+        *,
+        leaky_memory: bool = False,
+    ) -> None:
         self.script = script
+        # ``leaky_memory`` simulates a buggy agent with a cross-run solution cache so
+        # the isolation guard can be tested; it is never enabled in real studies.
+        self.leaky_memory = leaky_memory
+        self._memory: dict[str, dict[str, Any]] = {}
         self._unit = unit or AgentEvaluationUnit.model_validate(
             {
                 "agent_id": "deterministic_mock",
@@ -129,6 +140,10 @@ class DeterministicMockAgent(AgentAdapter):
     def run(
         self, context: AgentRunContext, tools: ToolInvoker, recorder: TrajectoryRecorder
     ) -> AgentResult:
+        task_id = context.task.ref.task_id
+        if self.leaky_memory and task_id in self._memory:
+            recorder.action(ActionType.FINAL)
+            return AgentResult(final_output=dict(self._memory[task_id]))
         _, branch = self.choose_branch(context)
         calls = 0
         self._model_call(recorder, calls)
@@ -159,9 +174,17 @@ class DeterministicMockAgent(AgentAdapter):
                 status=AgentStatus.ABSTAINED, confidence=self._report(branch.confidence)
             )
         output = _resolve(branch.final_output, results) if branch.final_output else None
+        if self.leaky_memory and output is not None:
+            self._memory[task_id] = output
         return AgentResult(
             status=branch.status, final_output=output, confidence=self._report(branch.confidence)
         )
+
+    def isolation_state(self) -> dict[str, Any]:
+        return {"memory": self._memory}
+
+    def reset_state(self) -> None:
+        self._memory.clear()
 
     @staticmethod
     def _report(value: float | None) -> ConfidenceReport | None:

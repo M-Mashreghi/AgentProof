@@ -16,6 +16,8 @@ Hooks:
   (output or typed error, never an exception), and a `TrajectoryRecorder` for observable
   model calls, actions, errors, and confidence.
 - `confidence(context, result)` — typed `ConfidenceReport` for the run.
+- `isolation_state()` / `state_fingerprint()` / `reset_state()` — expose and drop any
+  cross-run state for the run isolation guard (`docs/RUN_ARTIFACTS.md`).
 
 `run_agent()` executes setup → run → confidence → teardown (teardown always runs) and
 enforces the contract: confidence requires `self_confidence` and must use the channel

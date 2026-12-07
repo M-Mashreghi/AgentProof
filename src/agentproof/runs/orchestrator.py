@@ -37,6 +37,7 @@ from agentproof.domain.grading import GraderOutcome, OutcomeClass
 from agentproof.domain.run_identity import BASELINE_CONDITION, NO_RECOVERY, RunIdentity
 from agentproof.domain.trajectory import ActionType, EventType, RunTrajectory, TokenUsage
 from agentproof.runs.artifacts import ArtifactRegistry
+from agentproof.runs.isolation import IsolationFinding, RunIsolationGuard
 from agentproof.trajectories.clock import Clock, SystemClock
 from agentproof.trajectories.recorder import TrajectoryRecorder
 from agentproof.trajectories.tools import FaultInjector, InstrumentedToolbox
@@ -69,6 +70,7 @@ class RunRecord(DomainModel):
     trajectory: RunTrajectory
     cost: CostUsage
     manifest_hash: str
+    isolation_findings: tuple[IsolationFinding, ...] = ()
 
 
 def fault_condition_id(faults: Sequence[FaultCondition]) -> str:
@@ -93,6 +95,7 @@ class SingleRunOrchestrator:
         pricing_table_id: str | None = None,
         code_commit: str | None = None,
         max_tool_calls: int | None = None,
+        guard: RunIsolationGuard | None = None,
     ) -> None:
         self.adapter = adapter
         self.registry = registry
@@ -104,6 +107,7 @@ class SingleRunOrchestrator:
         self.pricing_table_id = pricing_table_id
         self.code_commit = code_commit
         self.max_tool_calls = max_tool_calls
+        self.guard = guard
 
     def run(self, agent: AgentAdapter, request: RunRequest) -> RunRecord:
         adapter = self.adapter
@@ -141,6 +145,10 @@ class SingleRunOrchestrator:
             task=public,
             tools=env.tool_specs(),
         )
+
+        findings: list[IsolationFinding] = []
+        if self.guard is not None:
+            findings = self.guard.before_run(agent, context)
 
         result: AgentResult | None = None
         environment_error: str | None = None
@@ -191,10 +199,16 @@ class SingleRunOrchestrator:
                 "trajectory": trajectory,
                 "grade": outcome,
                 "cost": cost,
+                "isolation": {
+                    "guarded": self.guard is not None,
+                    "findings": [f.model_dump(mode="json") for f in findings],
+                },
             },
             code_commit=self.code_commit,
             created_at=trajectory.ended_at,
         )
+        if self.guard is not None:
+            self.guard.after_run(task.task_id, run_id, final_output)
         return RunRecord(
             identity=identity,
             run_id=run_id,
@@ -204,6 +218,7 @@ class SingleRunOrchestrator:
             trajectory=trajectory,
             cost=cost,
             manifest_hash=manifest.manifest_hash(),
+            isolation_findings=tuple(findings),
         )
 
     def _cost(

@@ -47,3 +47,18 @@ Attribution: `EnvironmentFailure` → `environment_error` (not graded); agent cr
 contract violations are recorded as error events and graded as `agent_failure`; grader
 problems are `grader_error`. Explicit infrastructure retries use `attempt > 0` and are
 stored as `<run_id>_a<attempt>`, never overwriting the original run.
+
+## Run isolation guard (Task 2.11) — `src/agentproof/runs/isolation.py`
+
+`RunIsolationGuard` (pass `guard=` to `SingleRunOrchestrator`) runs before every run:
+
+- clears registered task-specific caches (`TaskCacheRegistry`) and reports non-empty ones;
+- compares the agent's `state_fingerprint()` (from `AgentAdapter.isolation_state()`) with
+  its clean fingerprint; leftover memory/solution caches are reset via `reset_state()`,
+  and a run whose agent cannot be reset is refused with `IsolationViolation`;
+- refuses contexts that contain a prior final answer for the same task, a prior run id,
+  or trajectory-shaped fields (`trajectory`, `events`, `previous_answer`, ...).
+
+`after_run` remembers run ids and final answers. Findings are stored in each run's
+`isolation` artifact. `DeterministicMockAgent(leaky_memory=True)` simulates a solution
+cache to prove the guard works.

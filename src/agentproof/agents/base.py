@@ -23,7 +23,7 @@ from pydantic import Field
 
 from agentproof.benchmarks.base import ToolSpec
 from agentproof.domain.agent_unit import AgentEvaluationUnit
-from agentproof.domain.base import DomainModel, Identifier
+from agentproof.domain.base import DomainModel, Identifier, sha256_hex
 from agentproof.domain.benchmark import PublicTaskContext
 from agentproof.domain.trajectory import ConfidenceReport
 from agentproof.trajectories.recorder import TrajectoryRecorder
@@ -95,6 +95,16 @@ class AgentAdapter(ABC):
 
     def teardown(self) -> None:  # noqa: B027 - optional hook
         """Release per-run resources."""
+
+    def isolation_state(self) -> dict[str, Any]:
+        """Observable cross-run state (memory, caches). Must be empty-equivalent between runs."""
+        return {}
+
+    def state_fingerprint(self) -> str:
+        return sha256_hex(self.isolation_state())
+
+    def reset_state(self) -> None:  # noqa: B027 - optional hook
+        """Drop any cross-run state; called by the isolation guard when state is found."""
 
 
 def validate_result(agent: AgentAdapter, result: AgentResult) -> ConfidenceReport | None:
