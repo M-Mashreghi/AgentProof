@@ -7,3 +7,5 @@ Use task-level bootstrap CIs and paired matched comparisons. Record comparison/s
 For longitudinal tracking, preserve stable task slices and record benchmark/environment drift.
 
 Show Pareto tradeoffs among reliability, capability, cost, and latency.
+
+Pre-registration: `docs/RESEARCH_PROTOCOL_REGISTRY.md`.

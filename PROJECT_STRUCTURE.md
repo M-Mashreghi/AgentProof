@@ -33,7 +33,7 @@ AgentProof/
 │   ├── grading/
 │   ├── recovery/
 │   ├── costs/
-│   ├── evaluation/
+│   ├── evaluation/      # frozen research protocol registry
 │   ├── reporting/
 │   ├── dashboard/
 │   └── workflow/        # per-task git workflow guards
@@ -68,5 +68,6 @@ docs/REFERENCE_DEMO.md
 docs/CLI_SPEC.md
 docs/CONFIGURATION.md
 docs/DOMAIN_MODELS.md
+docs/RESEARCH_PROTOCOL_REGISTRY.md
 docs/PR_REPORT_SPEC.md
 ```
