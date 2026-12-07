@@ -25,7 +25,7 @@ AgentProof/
 │   ├── domain/          # typed benchmark/task/run/trajectory/grading/cost models
 │   ├── benchmarks/
 │   ├── agents/
-│   ├── runs/
+│   ├── runs/            # immutable run artifact registry
 │   ├── trajectories/
 │   ├── reliability/
 │   ├── perturbations/
@@ -69,5 +69,6 @@ docs/CLI_SPEC.md
 docs/CONFIGURATION.md
 docs/DOMAIN_MODELS.md
 docs/RESEARCH_PROTOCOL_REGISTRY.md
+docs/RUN_ARTIFACTS.md
 docs/PR_REPORT_SPEC.md
 ```

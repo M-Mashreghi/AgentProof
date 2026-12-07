@@ -19,6 +19,7 @@ except ImportError as exc:
     sys.exit(1)
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
 
 # Local environments and tool caches are not part of the repository surface.
 EXCLUDED_DIRS = {
@@ -259,6 +260,15 @@ def check_package_inits() -> None:
             fail(f"Missing __init__.py: {rel(d)}")
 
 
+def check_typed_repository() -> None:
+    """Typed config loading, task/gold alignment, ledger sync, run artifact integrity."""
+    from agentproof.workflow.repository import run_repository_checks
+
+    problems = run_repository_checks(ROOT)
+    if problems:
+        fail("Repository check failed:\n  " + "\n  ".join(problems))
+
+
 def main() -> None:
     check_required_files()
     check_pyproject()
@@ -270,6 +280,7 @@ def main() -> None:
     check_stale_terms()
     check_private_artifacts()
     check_package_inits()
+    check_typed_repository()
     print(
         f"AgentProof release validation passed: {len(ids)} unique tasks, "
         "configs/links/dependencies clean."
