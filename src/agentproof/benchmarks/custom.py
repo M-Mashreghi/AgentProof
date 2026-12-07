@@ -25,8 +25,9 @@ from agentproof.benchmarks.base import (
 )
 from agentproof.benchmarks.file_tasks import FileTaskAdapter
 from agentproof.config.models import BenchmarkConfig
+from agentproof.grading.structured import MODES, StructuredGrader
 
-SUPPORTED_GRADER_TYPES = frozenset({"exact", "structured", "exact_or_structured"})
+SUPPORTED_GRADER_TYPES = frozenset(MODES)
 
 
 class StaticEnvironment(Environment):
@@ -66,8 +67,11 @@ class CustomTaskAdapter(FileTaskAdapter):
                 f"expected {sorted(SUPPORTED_GRADER_TYPES)}"
             )
         self.grader_type = grader_type
-        self.grader_id = f"custom_{grader_type}"
-        self.grader_version = (config.grader.version if config.grader else None) or 1
+        self.grader = StructuredGrader(
+            grader_type,
+            grader_id=f"custom_{grader_type}",
+            grader_version=(config.grader.version if config.grader else None) or 1,
+        )
         self._load_tasks(
             Path(root),
             config.benchmark_id,

@@ -28,6 +28,7 @@ from agentproof.domain.base import sha256_hex
 from agentproof.domain.benchmark import (
     PublicTaskContext,
 )
+from agentproof.grading.structured import StructuredGrader
 
 DEFAULT_TASKS = "examples/tasks.jsonl"
 DEFAULT_GOLD = "examples/tasks_gold.jsonl"
@@ -87,8 +88,6 @@ class SyntheticEnvironment(Environment):
 class SyntheticBenchmarkAdapter(FileTaskAdapter):
     adapter_id = "synthetic"
     adapter_version = 1
-    grader_id = "synthetic_exact"
-    grader_version = 1
     supported_capabilities = frozenset(
         {
             Capability.DETERMINISTIC_RESET,
@@ -111,6 +110,7 @@ class SyntheticBenchmarkAdapter(FileTaskAdapter):
         environment_data: str = DEFAULT_ENVIRONMENT,
     ) -> None:
         root_path = Path(root)
+        self.grader = StructuredGrader("structured", grader_id="synthetic_structured")
         self._load_tasks(
             root_path,
             config.benchmark_id if config else "synthetic_reliability",

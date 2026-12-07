@@ -30,7 +30,7 @@ AgentProof/
 │   ├── reliability/
 │   ├── perturbations/
 │   ├── faults/
-│   ├── grading/
+│   ├── grading/         # versioned exact/structured graders + quality fixtures
 │   ├── recovery/
 │   ├── costs/
 │   ├── evaluation/      # frozen research protocol registry
@@ -71,5 +71,6 @@ docs/DOMAIN_MODELS.md
 docs/RESEARCH_PROTOCOL_REGISTRY.md
 docs/RUN_ARTIFACTS.md
 docs/AGENT_ADAPTER_CONTRACT.md
+docs/GRADING.md
 docs/PR_REPORT_SPEC.md
 ```

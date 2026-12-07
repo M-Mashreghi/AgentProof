@@ -12,15 +12,23 @@ from agentproof.domain.benchmark import (
     PublicTaskContext,
     TaskRef,
 )
-from agentproof.domain.grading import GraderOutcome, OutcomeClass
+from agentproof.domain.grading import GraderOutcome
+from agentproof.grading.base import Grader
 
 
 class FileTaskAdapter(BenchmarkAdapter):
-    """Loads public tasks and hidden gold from separate files and grades exactly."""
+    """Loads public tasks and hidden gold from separate files; ``grader`` grades them."""
 
-    grader_id: str = "exact"
-    grader_version: int = 1
+    grader: Grader
     environment_version: int = 1
+
+    @property
+    def grader_id(self) -> str:
+        return self.grader.grader_id
+
+    @property
+    def grader_version(self) -> int:
+        return self.grader.grader_version
 
     def _load_tasks(
         self,
@@ -78,31 +86,13 @@ class FileTaskAdapter(BenchmarkAdapter):
         return hidden
 
     def grade(self, submission: RunSubmission) -> GraderOutcome:
-        def outcome(
-            cls: OutcomeClass, reason: str = "", fields: tuple[str, ...] = ()
-        ) -> GraderOutcome:
-            return GraderOutcome.build(
-                cls,
-                task_id=submission.task.task_id,
-                run_id=submission.run_id,
-                grader_id=self.grader_id,
-                grader_version=self.grader_version,
-                reason=reason,
-                mismatched_fields=fields,
-            )
-
         try:
-            hidden = self._hidden_state(submission.task)
-        except AdapterError as exc:
-            return outcome(OutcomeClass.GRADER_ERROR, str(exc))
-        output = submission.final_output
-        if output is None:
-            return outcome(OutcomeClass.AGENT_FAILURE, "no final output")
-        mismatched = tuple(
-            sorted(k for k, v in hidden.expected.items() if k not in output or output[k] != v)
+            hidden: HiddenGraderState | None = self._hidden_state(submission.task)
+        except AdapterError:
+            hidden = None
+        return self.grader.grade(
+            task_id=submission.task.task_id,
+            run_id=submission.run_id,
+            hidden=hidden,
+            output=submission.final_output,
         )
-        if mismatched:
-            return outcome(
-                OutcomeClass.AGENT_FAILURE, "final output does not match expected state", mismatched
-            )
-        return outcome(OutcomeClass.AGENT_SUCCESS)

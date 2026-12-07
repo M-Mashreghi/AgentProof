@@ -1,0 +1,30 @@
+# Grading
+
+## Grader interface & structured grader (Task 2.8)
+
+`agentproof.grading.base.Grader` grades `(hidden expected state, agent output)` into a
+`GraderOutcome` (`docs/DOMAIN_MODELS.md`). Every outcome records `grader_id` and
+`grader_version`; `fingerprint()` hashes the grader's logic settings, so a changed grader
+is a new evaluation version (`docs/BENCHMARK_INTEGRITY_POLICY.md`).
+
+Error separation:
+
+- missing gold, malformed per-task grader config, or a crashing grader → `grader_error`;
+- missing or non-mapping final output, or mismatches → `agent_failure`;
+- gold marked `ambiguous: true` → `ambiguous` (failure source `benchmark`).
+
+`agentproof.grading.structured.StructuredGrader` modes:
+
+| Mode | Rule |
+|---|---|
+| `exact` | output equals the expected mapping (extra keys fail) |
+| `structured` | every expected key matches; extra keys ignored; nested mappings/lists compared recursively |
+| `exact_or_structured` | accepted if either holds |
+
+Options: `numeric_tolerance` (absolute) and `normalize_strings` (strip + casefold).
+Per-task hidden `grader_config` may override them and add `accept_any_of` alternatives.
+Booleans never match numbers, and strings never match numbers. Mismatches list dotted
+field paths only, never expected values.
+
+The synthetic adapter uses `structured`; the custom adapter uses the config `grader.type`
+and `grader.version`.
