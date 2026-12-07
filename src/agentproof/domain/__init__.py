@@ -13,6 +13,16 @@ from agentproof.domain.benchmark import (
     TaskRef,
     find_gold_keys,
 )
+from agentproof.domain.conditions import (
+    FaultCondition,
+    FaultKind,
+    FaultTrigger,
+    PerturbationCondition,
+    PerturbationFamily,
+    RecoveryCondition,
+    RecoveryPolicyKind,
+    SemanticClass,
+)
 from agentproof.domain.costs import CostStatus, CostUsage, ModelUsage, ToolUsage
 from agentproof.domain.grading import (
     FailureSource,
@@ -32,6 +42,14 @@ from agentproof.domain.trajectory import (
 )
 
 __all__ = [
+    "FaultCondition",
+    "FaultKind",
+    "FaultTrigger",
+    "PerturbationCondition",
+    "PerturbationFamily",
+    "RecoveryCondition",
+    "RecoveryPolicyKind",
+    "SemanticClass",
     "CostStatus",
     "CostUsage",
     "ModelUsage",

@@ -80,3 +80,19 @@ Implements `docs/TRAJECTORY_CONTRACT.md` for observable behaviour only.
 - Money is `Decimal` or `None`. `status` is `known`, `partial`, or `unknown`;
   `total_cost_usd` is `None` unless every used component is priced, and
   `known_cost_usd` gives the known lower bound. Unknown cost is never treated as zero.
+
+## Perturbation / fault / recovery conditions (Task 1.10) — `domain/conditions.py`
+
+Each condition records provenance, seed, and `matched_baseline_id`, and exposes a
+deterministic `condition_id` used in `RunIdentity`.
+
+- `PerturbationCondition`: base task, generator + version, family, semantic class, seed,
+  changed fields, invariant, optional grader update. Semantics-preserving variants keep
+  the original grader; semantics-changing variants must use the `semantic_change` family
+  and name a `grader_update_id`.
+- `FaultCondition`: kind (timeout, HTTP 500, rate limit, malformed JSON, missing optional
+  field, stale/delayed response), target, trigger (`on_call`, `times`), seed, duration,
+  linked recovery condition. Faults may never alter grader truth; timeout/delay faults
+  need a positive duration.
+- `RecoveryCondition`: policy + version, intervention cap, allowed evidence. Gold access
+  and gold-like evidence (`gold`, `expected`, `grader_state`, `gold_answer`) are rejected.

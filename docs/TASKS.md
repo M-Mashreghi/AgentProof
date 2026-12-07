@@ -11,8 +11,8 @@
 - [x] **Task 1.6** — RunIdentity & Seed Model — Commit: `f9d81dd` — GitHub: [f9d81dd](https://github.com/M-Mashreghi/AgentProof/commit/f9d81dd79cbfbc8e379f54070c5eb5b8c64f32cf)
 - [x] **Task 1.7** — Trajectory & Event Domain Models — Commit: `9986834` — GitHub: [9986834](https://github.com/M-Mashreghi/AgentProof/commit/99868346ff357de9d56a244740f3db2ac0d942c4)
 - [x] **Task 1.8** — GraderOutcome & FailureSource Model — Commit: `db50423` — GitHub: [db50423](https://github.com/M-Mashreghi/AgentProof/commit/db504231c5bbeaf6301c1720e3ab56750c1979db)
-- [x] **Task 1.9** — CostUsage Domain Model — Commit: `—` — GitHub: `—`
-- [ ] **Task 1.10** — Perturbation / Fault / Recovery Condition Models — Commit: `—` — GitHub: `—`
+- [x] **Task 1.9** — CostUsage Domain Model — Commit: `2a47bc4` — GitHub: [2a47bc4](https://github.com/M-Mashreghi/AgentProof/commit/2a47bc41f6a7416eaf5a1bfa6cadec1925b8be06)
+- [x] **Task 1.10** — Perturbation / Fault / Recovery Condition Models — Commit: `—` — GitHub: `—`
 - [ ] **Task 1.11** — Research Protocol Registry — Commit: `—` — GitHub: `—`
 - [ ] **Task 1.12** — Artifact Registry & Repository Validator — Commit: `—` — GitHub: `—`
 
