@@ -13,6 +13,12 @@ from agentproof.domain.benchmark import (
     TaskRef,
     find_gold_keys,
 )
+from agentproof.domain.grading import (
+    FailureSource,
+    GraderOutcome,
+    OutcomeClass,
+    OutcomeTally,
+)
 from agentproof.domain.run_identity import RunIdentity, SeedPlan, derive_seed
 from agentproof.domain.trajectory import (
     ActionType,
@@ -25,6 +31,10 @@ from agentproof.domain.trajectory import (
 )
 
 __all__ = [
+    "FailureSource",
+    "GraderOutcome",
+    "OutcomeClass",
+    "OutcomeTally",
     "ActionType",
     "ConfidenceChannel",
     "ConfidenceReport",

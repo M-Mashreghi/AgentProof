@@ -59,3 +59,15 @@ Implements `docs/TRAJECTORY_CONTRACT.md` for observable behaviour only.
   bounded to [0, 1].
 - `TokenUsage` addition keeps unknown optional counts (`cached_input_tokens`,
   `reasoning_tokens`) as unknown instead of zero.
+
+## Grader outcomes (Task 1.8) — `domain/grading.py`
+
+- `OutcomeClass`: `agent_success`, `agent_failure`, `grader_error`, `environment_error`,
+  `ambiguous` — always distinct.
+- `FailureSource` (`none`, `agent`, `grader`, `environment`, `benchmark`, `unknown`) must
+  be consistent with the outcome (e.g. a grader error can never be blamed on the agent).
+- Only success/agent-failure carry a score and count as agent attempts; every non-success
+  outcome needs a reason. `mismatched_fields` lists field names, never expected values.
+- `OutcomeTally.agent_success_rate()` divides by agent attempts only and returns `None`
+  when nothing was gradable; grader/environment/ambiguous counts are reported as
+  `excluded`, never as agent failures.
