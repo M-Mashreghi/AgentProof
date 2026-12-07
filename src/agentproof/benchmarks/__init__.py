@@ -15,6 +15,11 @@ from agentproof.benchmarks.base import (
     registered_adapters,
 )
 from agentproof.benchmarks.custom import CustomTaskAdapter, StaticEnvironment
+from agentproof.benchmarks.environment_contract import (
+    ResetReport,
+    environment_hash,
+    verify_environment_reset,
+)
 from agentproof.benchmarks.file_tasks import FileTaskAdapter
 from agentproof.benchmarks.synthetic import SyntheticBenchmarkAdapter, SyntheticEnvironment
 
@@ -27,6 +32,7 @@ __all__ = [
     "Capability",
     "Environment",
     "EnvironmentFailure",
+    "ResetReport",
     "RunSubmission",
     "SyntheticBenchmarkAdapter",
     "SyntheticEnvironment",
@@ -34,6 +40,8 @@ __all__ = [
     "UnsupportedCapabilityError",
     "check_declared_capabilities",
     "create_adapter",
+    "environment_hash",
     "register_adapter",
     "registered_adapters",
+    "verify_environment_reset",
 ]

@@ -23,8 +23,8 @@
 - [x] **Task 2.3** — Custom JSONL / YAML Task Adapter — Commit: `b79ea7c` — GitHub: [b79ea7c](https://github.com/M-Mashreghi/AgentProof/commit/b79ea7c4977df1cf681c5c34854ff296235a035e)
 - [x] **Task 2.4** — AgentAdapter Interface — Commit: `748379e` — GitHub: [748379e](https://github.com/M-Mashreghi/AgentProof/commit/748379e04548f1d72f49cc3e34ca8f429f1d9c38)
 - [x] **Task 2.5** — Deterministic Mock Agent — Commit: `859b807` — GitHub: [859b807](https://github.com/M-Mashreghi/AgentProof/commit/859b8074b4d82e05046bdc134d06e17880e58ee8)
-- [x] **Task 2.6** — Tool Instrumentation Layer — Commit: `—` — GitHub: `—`
-- [ ] **Task 2.7** — Environment Reset / Snapshot Contract — Commit: `—` — GitHub: `—`
+- [x] **Task 2.6** — Tool Instrumentation Layer — Commit: `1cf5ff7` — GitHub: [1cf5ff7](https://github.com/M-Mashreghi/AgentProof/commit/1cf5ff783a64195d8f56f0f0e43f596ba8125b34)
+- [x] **Task 2.7** — Environment Reset / Snapshot Contract — Commit: `—` — GitHub: `—`
 - [ ] **Task 2.8** — Grader Interface & Structured Grader — Commit: `—` — GitHub: `—`
 - [ ] **Task 2.9** — Grader Quality Fixture Tests — Commit: `—` — GitHub: `—`
 - [ ] **Task 2.10** — Single-Run Orchestrator — Commit: `—` — GitHub: `—`
