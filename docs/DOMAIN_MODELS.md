@@ -17,3 +17,17 @@ fields; hashes use canonical JSON (sorted keys, no whitespace) via `sha256_hex`.
   print the expected values.
 - `BenchmarkTask` pairs both halves and requires identical refs; adapters split it before
   anything reaches an agent.
+
+## Agent evaluation unit (Task 1.5) — `domain/agent_unit.py`
+
+`AgentEvaluationUnit` is the hashed identity of what is evaluated. Model, scaffold,
+system prompt (with optional content hash), tool schema (names + schema hash), memory/
+retrieval, reasoning settings, recovery policy, and confidence channel are separate
+components.
+
+- `unit_hash()` is canonical: key order and formatting never change it.
+- `diff(other)` names exactly which components changed between two units, so a
+  model-vs-scaffold comparison never conflates the two.
+- `cross_run_memory` must be false.
+- `model.provider_nondeterministic` discloses provider nondeterminism (true for any
+  non-mock provider when built with `from_agent_config`).
