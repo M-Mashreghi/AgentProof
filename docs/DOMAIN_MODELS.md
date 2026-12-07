@@ -31,3 +31,14 @@ components.
 - `cross_run_memory` must be false.
 - `model.provider_nondeterministic` discloses provider nondeterminism (true for any
   non-mock provider when built with `from_agent_config`).
+
+## Run identity & seeds (Task 1.6) — `domain/run_identity.py`
+
+- `RunIdentity` = task ref + environment hash + agent unit hash + seed + repeat index +
+  perturbation/fault/recovery condition ids. `run_id` is `run_` + the first 24 hex chars
+  of its canonical hash; any field change gives a new id.
+- `matched_baseline()` returns the same identity with baseline conditions, linking a
+  perturbed/faulted/recovered run to its matched baseline.
+- `derive_seed(base, *parts)` and `SeedPlan` give reproducible, independent per-repeat
+  seeds: adding repeats never changes earlier seeds, and seeds never depend on another
+  run's outcome.

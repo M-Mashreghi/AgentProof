@@ -7,8 +7,8 @@
 - [x] **Task 1.2** — GitHub Remote & Per-Task Workflow Baseline — Commit: `d186732` — GitHub: [d186732](https://github.com/M-Mashreghi/AgentProof/commit/d186732aad56e3587d8300a8183e6695e8a62246)
 - [x] **Task 1.3** — Typed Configuration Loader — Commit: `9ae70b3` — GitHub: [9ae70b3](https://github.com/M-Mashreghi/AgentProof/commit/9ae70b385d7a84142165614cdaa4e97346526b5f)
 - [x] **Task 1.4** — BenchmarkMetadata & Task Domain Models — Commit: `a772b66` — GitHub: [a772b66](https://github.com/M-Mashreghi/AgentProof/commit/a772b6659768bd35c5f53b0fa8422ef8fadbf233)
-- [x] **Task 1.5** — AgentEvaluationUnit Model — Commit: `—` — GitHub: `—`
-- [ ] **Task 1.6** — RunIdentity & Seed Model — Commit: `—` — GitHub: `—`
+- [x] **Task 1.5** — AgentEvaluationUnit Model — Commit: `7f1f593` — GitHub: [7f1f593](https://github.com/M-Mashreghi/AgentProof/commit/7f1f593ed65ecf4e836e05ee417b7fb9d536362d)
+- [x] **Task 1.6** — RunIdentity & Seed Model — Commit: `—` — GitHub: `—`
 - [ ] **Task 1.7** — Trajectory & Event Domain Models — Commit: `—` — GitHub: `—`
 - [ ] **Task 1.8** — GraderOutcome & FailureSource Model — Commit: `—` — GitHub: `—`
 - [ ] **Task 1.9** — CostUsage Domain Model — Commit: `—` — GitHub: `—`

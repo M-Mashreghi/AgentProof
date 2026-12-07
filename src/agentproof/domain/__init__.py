@@ -12,6 +12,7 @@ from agentproof.domain.benchmark import (
     TaskRef,
     find_gold_keys,
 )
+from agentproof.domain.run_identity import RunIdentity, SeedPlan, derive_seed
 
 __all__ = [
     "AgentEvaluationUnit",
@@ -22,8 +23,11 @@ __all__ = [
     "HiddenGraderState",
     "HiddenStateLeakError",
     "PublicTaskContext",
+    "RunIdentity",
+    "SeedPlan",
     "TaskRef",
     "canonical_json",
+    "derive_seed",
     "find_gold_keys",
     "sha256_hex",
 ]
