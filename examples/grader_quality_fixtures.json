@@ -1,0 +1,19 @@
+{
+  "fixture_version": 1,
+  "cases": [
+    {"case_id": "pos_exact_value", "mode": "exact", "expected": {"value": 5}, "output": {"value": 5}, "expected_outcome": "agent_success"},
+    {"case_id": "neg_exact_value", "mode": "exact", "expected": {"value": 5}, "output": {"value": 4}, "expected_outcome": "agent_failure"},
+    {"case_id": "neg_exact_extra_key", "mode": "exact", "expected": {"value": 5}, "output": {"value": 5, "debug": true}, "expected_outcome": "agent_failure"},
+    {"case_id": "pos_structured_extra_key", "mode": "structured", "expected": {"city": "Lausanne"}, "output": {"city": "Lausanne", "customer_id": "C-42"}, "expected_outcome": "agent_success"},
+    {"case_id": "neg_structured_wrong_city", "mode": "structured", "expected": {"city": "Lausanne"}, "output": {"city": "Geneva"}, "expected_outcome": "agent_failure"},
+    {"case_id": "neg_type_confusion", "mode": "structured", "expected": {"value": 5}, "output": {"value": "5"}, "expected_outcome": "agent_failure"},
+    {"case_id": "neg_bool_is_not_number", "mode": "structured", "expected": {"value": 1}, "output": {"value": true}, "expected_outcome": "agent_failure"},
+    {"case_id": "neg_missing_output", "mode": "structured", "expected": {"status": "in_transit"}, "output": null, "expected_outcome": "agent_failure"},
+    {"case_id": "pos_tolerance", "mode": "structured", "expected": {"value": 0.3}, "output": {"value": 0.30000000000000004}, "grader_config": {"numeric_tolerance": 1e-9}, "expected_outcome": "agent_success"},
+    {"case_id": "pos_normalized_string", "mode": "structured", "expected": {"status": "in_transit"}, "output": {"status": " IN_TRANSIT "}, "grader_config": {"normalize_strings": true}, "expected_outcome": "agent_success"},
+    {"case_id": "pos_alternative_answer", "mode": "structured", "expected": {"action": "request_approval"}, "output": {"action": "escalate"}, "grader_config": {"accept_any_of": [{"action": "escalate"}]}, "expected_outcome": "agent_success"},
+    {"case_id": "amb_marked_ambiguous", "mode": "structured", "expected": {"region": "EU"}, "output": {"region": "EU"}, "grader_config": {"ambiguous": true}, "expected_outcome": "ambiguous"},
+    {"case_id": "err_unknown_config_key", "mode": "structured", "expected": {"value": 5}, "output": {"value": 5}, "grader_config": {"tolerence": 0.1}, "expected_outcome": "grader_error"},
+    {"case_id": "neg_nested_list", "mode": "exact", "expected": {"items": [{"sku": "A", "qty": 2}]}, "output": {"items": [{"sku": "A", "qty": 3}]}, "expected_outcome": "agent_failure"}
+  ]
+}

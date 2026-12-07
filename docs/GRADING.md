@@ -28,3 +28,16 @@ field paths only, never expected values.
 
 The synthetic adapter uses `structured`; the custom adapter uses the config `grader.type`
 and `grader.version`.
+
+## Grader quality fixtures (Task 2.9)
+
+`examples/grader_quality_fixtures.json` holds labelled cases covering positive,
+negative, ambiguous, and grader-error outcomes (type confusion, booleans vs numbers,
+missing output, tolerance, normalization, alternative answers, nested lists).
+
+`agentproof.grading.quality.run_grader_quality_suite(cases, reruns=N)` grades every case
+N times and reports per case whether the label matched, whether all reruns were
+identical, and any gold values leaked into the outcome's reason/field names that the
+agent did not produce itself. `tests/reliability/test_grader_quality.py` requires the
+suite to pass and shows that wrong labels, nondeterministic graders, and leaking graders
+are caught.
