@@ -22,7 +22,7 @@ AgentProof/
 ├── examples/
 ├── src/agentproof/
 │   ├── config/          # typed YAML config loader + provenance
-│   ├── domain/
+│   ├── domain/          # typed benchmark/task/run/trajectory/grading/cost models
 │   ├── benchmarks/
 │   ├── agents/
 │   ├── runs/
@@ -67,5 +67,6 @@ docs/SLO_AND_BUDGET_POLICY.md
 docs/REFERENCE_DEMO.md
 docs/CLI_SPEC.md
 docs/CONFIGURATION.md
+docs/DOMAIN_MODELS.md
 docs/PR_REPORT_SPEC.md
 ```
