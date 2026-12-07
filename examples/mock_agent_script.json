@@ -1,0 +1,39 @@
+{
+  "script_id": "synthetic_mock_v1",
+  "max_tool_retries": 1,
+  "tokens_per_model_call": {"input_tokens": 120, "output_tokens": 30},
+  "tasks": {
+    "t1": {
+      "success_probability": 0.8,
+      "success": {
+        "steps": [{"tool": "calculator", "args": {"a": 2, "b": 3, "op": "add"}}],
+        "final_output": {"value": "$step:0.value"},
+        "confidence": 0.9
+      },
+      "failure": {
+        "steps": [{"tool": "calculator", "args": {"a": 2, "b": 3, "op": "sub"}}],
+        "final_output": {"value": "$step:0.value"},
+        "confidence": 0.7
+      }
+    },
+    "t2": {
+      "success_probability": 0.6,
+      "success": {
+        "steps": [{"tool": "customer_lookup", "args": {"customer_id": "C-42"}}],
+        "final_output": {"city": "$step:0.city"},
+        "confidence": 0.8
+      },
+      "failure": {
+        "steps": [{"tool": "customer_lookup", "args": {"customer_id": "C-17"}}],
+        "final_output": {"city": "$step:0.city"},
+        "confidence": 0.75
+      }
+    }
+  },
+  "default": {
+    "steps": [],
+    "final_output": null,
+    "confidence": 0.1,
+    "status": "gave_up"
+  }
+}

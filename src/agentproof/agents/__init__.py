@@ -12,6 +12,7 @@ from agentproof.agents.base import (
     run_agent,
     validate_result,
 )
+from agentproof.agents.mock import DeterministicMockAgent, MockScript
 
 __all__ = [
     "AgentAdapter",
@@ -20,6 +21,8 @@ __all__ = [
     "AgentResult",
     "AgentRunContext",
     "AgentStatus",
+    "DeterministicMockAgent",
+    "MockScript",
     "ToolInvoker",
     "ToolResult",
     "run_agent",
