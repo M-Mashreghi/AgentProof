@@ -1,0 +1,9 @@
+tasks:
+  - task_id: refund_window
+    task_version: 2
+    expected:
+      refund_allowed: true
+  - task_id: shipping_region
+    task_version: 1
+    expected:
+      region: EU

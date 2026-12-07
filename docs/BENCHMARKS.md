@@ -41,3 +41,17 @@ benchmark (`configs/benchmarks/synthetic.yaml`).
 - Grading is exact over the expected keys; mismatches report field names only, never
   expected values. Unknown/stale task versions are `grader_error`, missing output is
   `agent_failure`.
+
+### Custom JSONL / YAML tasks (`adapter: jsonl | yaml | custom`, Task 2.3)
+
+`agentproof.benchmarks.custom.CustomTaskAdapter` (`configs/benchmarks/custom_tasks.yaml`).
+
+- `task_source` (agent-visible) and `grader_source` (hidden) are separate JSONL files or
+  YAML lists / `{tasks: [...]}` (see `examples/custom_tasks.yaml` and
+  `examples/custom_tasks_gold.yaml`).
+- Records need a unique `task_id`, a `task_version`, an `instruction`, optional `inputs`
+  and `split`. Gold records need an `expected` mapping and the same `task_version`.
+  Duplicates, orphans, version mismatches, and gold keys in public records are errors.
+- The grader comes from the config `grader` block (`exact`, `structured`,
+  `exact_or_structured`) and its version is recorded in `BenchmarkMetadata`.
+- Custom tasks have a fresh, tool-less environment per run.

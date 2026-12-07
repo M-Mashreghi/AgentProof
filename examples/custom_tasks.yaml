@@ -1,0 +1,14 @@
+tasks:
+  - task_id: refund_window
+    task_version: 2
+    split: dev
+    instruction: "A customer bought an item 20 days ago. The refund window is 30 days. Is a refund allowed?"
+    inputs:
+      days_since_purchase: 20
+      refund_window_days: 30
+  - task_id: shipping_region
+    task_version: 1
+    split: dev
+    instruction: "Return the shipping region code for the destination country."
+    inputs:
+      country: CH

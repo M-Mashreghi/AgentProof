@@ -14,9 +14,14 @@ from agentproof.benchmarks.base import (
     register_adapter,
     registered_adapters,
 )
+from agentproof.benchmarks.custom import CustomTaskAdapter, StaticEnvironment
+from agentproof.benchmarks.file_tasks import FileTaskAdapter
 from agentproof.benchmarks.synthetic import SyntheticBenchmarkAdapter, SyntheticEnvironment
 
 __all__ = [
+    "CustomTaskAdapter",
+    "FileTaskAdapter",
+    "StaticEnvironment",
     "AdapterError",
     "BenchmarkAdapter",
     "Capability",

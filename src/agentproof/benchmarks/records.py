@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from pydantic import ValidationError
 
 from agentproof.benchmarks.base import AdapterError
 from agentproof.domain.benchmark import (
@@ -67,13 +68,16 @@ def build_public_tasks(
             task_version=int(record.get("task_version", 1)),
         )
         metadata = {k: v for k, v in record.items() if k not in PUBLIC_RESERVED}
-        context = PublicTaskContext(
-            ref=ref,
-            instruction=str(record.get("instruction", "")),
-            inputs=dict(record.get("inputs", {})),
-            tool_names=tuple(record.get("tools", ())),
-            metadata=metadata,
-        )
+        try:
+            context = PublicTaskContext(
+                ref=ref,
+                instruction=str(record.get("instruction", "")),
+                inputs=dict(record.get("inputs", {})),
+                tool_names=tuple(record.get("tools", ())),
+                metadata=metadata,
+            )
+        except ValidationError as exc:
+            raise AdapterError(f"{source}: invalid task {tid!r}: {exc}") from exc
         tasks[tid] = (context, str(record.get("split", "default")))
     return tasks
 
