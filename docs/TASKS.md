@@ -26,8 +26,8 @@
 - [x] **Task 2.6** — Tool Instrumentation Layer — Commit: `1cf5ff7` — GitHub: [1cf5ff7](https://github.com/M-Mashreghi/AgentProof/commit/1cf5ff783a64195d8f56f0f0e43f596ba8125b34)
 - [x] **Task 2.7** — Environment Reset / Snapshot Contract — Commit: `f1c4929` — GitHub: [f1c4929](https://github.com/M-Mashreghi/AgentProof/commit/f1c49290f6aa1930fc7a665df9bf93f1b0d7b81a)
 - [x] **Task 2.8** — Grader Interface & Structured Grader — Commit: `7055ab9` — GitHub: [7055ab9](https://github.com/M-Mashreghi/AgentProof/commit/7055ab9bfd55937305335370c536aa0c3b742188)
-- [x] **Task 2.9** — Grader Quality Fixture Tests — Commit: `—` — GitHub: `—`
-- [ ] **Task 2.10** — Single-Run Orchestrator — Commit: `—` — GitHub: `—`
+- [x] **Task 2.9** — Grader Quality Fixture Tests — Commit: `69c56fe` — GitHub: [69c56fe](https://github.com/M-Mashreghi/AgentProof/commit/69c56fe4eb593f2fb192c29c83773cd5950ef28e)
+- [x] **Task 2.10** — Single-Run Orchestrator — Commit: `—` — GitHub: `—`
 - [ ] **Task 2.11** — Run Isolation Guard — Commit: `—` — GitHub: `—`
 - [ ] **Task 2.12** — Budget / Timeout / Parallel Scheduler — Commit: `—` — GitHub: `—`
 

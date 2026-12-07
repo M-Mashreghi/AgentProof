@@ -27,3 +27,23 @@ reports/runs/<study_id>/<run_id>/
   gold record per task with matching `task_version`, no orphan gold records;
 - `docs/TASKS.md` and `docs/PROJECT_PHASES_AND_TASKS.md` agree on task status;
 - recorded run artifacts under `reports/runs/` pass integrity checks.
+
+## Single-run orchestrator (Task 2.10) — `src/agentproof/runs/orchestrator.py`
+
+`SingleRunOrchestrator(adapter, registry, study_id=...)` executes one `RunRequest`
+(task, seed, repeat index, perturbation id, fault conditions, recovery id, attempt):
+
+1. load the versioned task and its public context; reset a clean environment;
+2. build the `RunIdentity` (environment hash, agent unit hash, seed, conditions);
+3. run the agent through `run_agent` with an `InstrumentedToolbox` (faults, costs, tool
+   budget) and a `TrajectoryRecorder`;
+4. grade the `RunSubmission` with the adapter's grader;
+5. collect `CostUsage` (model tokens with optional price function, tool costs, runtime
+   cost, retries, wall time — unknown prices stay unknown);
+6. write the immutable artifact set `identity`, `request`, `benchmark`, `task_context`,
+   `agent_unit`, `trajectory`, `grade`, `cost`.
+
+Attribution: `EnvironmentFailure` → `environment_error` (not graded); agent crashes and
+contract violations are recorded as error events and graded as `agent_failure`; grader
+problems are `grader_error`. Explicit infrastructure retries use `attempt > 0` and are
+stored as `<run_id>_a<attempt>`, never overwriting the original run.
