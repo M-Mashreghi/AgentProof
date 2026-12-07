@@ -14,11 +14,11 @@
 - [x] **Task 1.9** — CostUsage Domain Model — Commit: `2a47bc4` — GitHub: [2a47bc4](https://github.com/M-Mashreghi/AgentProof/commit/2a47bc41f6a7416eaf5a1bfa6cadec1925b8be06)
 - [x] **Task 1.10** — Perturbation / Fault / Recovery Condition Models — Commit: `72c4971` — GitHub: [72c4971](https://github.com/M-Mashreghi/AgentProof/commit/72c49714aed5fd161336d491e61d83be6ffec2d8)
 - [x] **Task 1.11** — Research Protocol Registry — Commit: `21876e7` — GitHub: [21876e7](https://github.com/M-Mashreghi/AgentProof/commit/21876e70d551ec9e7328cf0bd9f2aa1a6daa5500)
-- [x] **Task 1.12** — Artifact Registry & Repository Validator — Commit: `—` — GitHub: `—`
+- [x] **Task 1.12** — Artifact Registry & Repository Validator — Commit: `11af706` — GitHub: [11af706](https://github.com/M-Mashreghi/AgentProof/commit/11af7066feaea5f58beb40e052fc1a8c574ed6fc)
 
 ## Phase 2 — Benchmark / Agent Adapters, Grading & Run Orchestration
 
-- [ ] **Task 2.1** — BenchmarkAdapter Interface — Commit: `—` — GitHub: `—`
+- [x] **Task 2.1** — BenchmarkAdapter Interface — Commit: `—` — GitHub: `—`
 - [ ] **Task 2.2** — Synthetic Benchmark Adapter — Commit: `—` — GitHub: `—`
 - [ ] **Task 2.3** — Custom JSONL / YAML Task Adapter — Commit: `—` — GitHub: `—`
 - [ ] **Task 2.4** — AgentAdapter Interface — Commit: `—` — GitHub: `—`
