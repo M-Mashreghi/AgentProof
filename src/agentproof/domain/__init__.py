@@ -1,5 +1,6 @@
 """Core domain models shared across AgentProof."""
 
+from agentproof.config.models import ConfidenceChannel
 from agentproof.domain.agent_unit import AgentEvaluationUnit
 from agentproof.domain.base import DomainModel, canonical_json, sha256_hex
 from agentproof.domain.benchmark import (
@@ -13,8 +14,25 @@ from agentproof.domain.benchmark import (
     find_gold_keys,
 )
 from agentproof.domain.run_identity import RunIdentity, SeedPlan, derive_seed
+from agentproof.domain.trajectory import (
+    ActionType,
+    ConfidenceReport,
+    EventType,
+    RunTrajectory,
+    TokenUsage,
+    TrajectoryEvent,
+    hash_payload,
+)
 
 __all__ = [
+    "ActionType",
+    "ConfidenceChannel",
+    "ConfidenceReport",
+    "EventType",
+    "RunTrajectory",
+    "TokenUsage",
+    "TrajectoryEvent",
+    "hash_payload",
     "AgentEvaluationUnit",
     "GOLD_KEYS",
     "BenchmarkMetadata",

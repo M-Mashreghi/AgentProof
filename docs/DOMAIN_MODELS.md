@@ -42,3 +42,20 @@ components.
 - `derive_seed(base, *parts)` and `SeedPlan` give reproducible, independent per-repeat
   seeds: adding repeats never changes earlier seeds, and seeds never depend on another
   run's outcome.
+
+## Trajectories & events (Task 1.7) — `domain/trajectory.py`
+
+Implements `docs/TRAJECTORY_CONTRACT.md` for observable behaviour only.
+
+- `TrajectoryEvent`: index, timestamp, `EventType` (model call, tool call/result, action,
+  error, retry, confidence, fault injected, termination), model call id, tool name/call id,
+  argument/result **hashes** (`hash_payload`), `ActionType`, error type, retry index,
+  `TokenUsage`, latency, typed `ConfidenceReport`. Shape rules: tool events need a tool
+  name, errors an error type, retries `retry_index >= 1`, confidence events a report.
+- There is no field for hidden chain-of-thought; unknown fields are rejected.
+- `RunTrajectory` requires contiguous indices from 0, non-decreasing timestamps inside
+  the run window; missing steps are never fabricated.
+- `ConfidenceReport.channel` is `self_reported`, `external_predictor`, or `heuristic`,
+  bounded to [0, 1].
+- `TokenUsage` addition keeps unknown optional counts (`cached_input_tokens`,
+  `reasoning_tokens`) as unknown instead of zero.
