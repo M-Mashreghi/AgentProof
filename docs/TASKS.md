@@ -18,8 +18,8 @@
 
 ## Phase 2 — Benchmark / Agent Adapters, Grading & Run Orchestration
 
-- [x] **Task 2.1** — BenchmarkAdapter Interface — Commit: `—` — GitHub: `—`
-- [ ] **Task 2.2** — Synthetic Benchmark Adapter — Commit: `—` — GitHub: `—`
+- [x] **Task 2.1** — BenchmarkAdapter Interface — Commit: `d1d368b` — GitHub: [d1d368b](https://github.com/M-Mashreghi/AgentProof/commit/d1d368be11d31c48831136ee6155e90f7e923702)
+- [x] **Task 2.2** — Synthetic Benchmark Adapter — Commit: `—` — GitHub: `—`
 - [ ] **Task 2.3** — Custom JSONL / YAML Task Adapter — Commit: `—` — GitHub: `—`
 - [ ] **Task 2.4** — AgentAdapter Interface — Commit: `—` — GitHub: `—`
 - [ ] **Task 2.5** — Deterministic Mock Agent — Commit: `—` — GitHub: `—`

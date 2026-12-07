@@ -24,3 +24,20 @@ Terminal-use execution tasks; useful for repeated-run/all-k reliability.
 Long-horizon professional tasks across many occupations; advanced integration where access permits.
 
 Each adapter declares support for reset, exact grading, perturbations, faults, cost, trajectories, safety, and environment snapshots.
+
+## Implemented adapters
+
+### Synthetic (`adapter: synthetic`, Task 2.2)
+
+`agentproof.benchmarks.synthetic.SyntheticBenchmarkAdapter` — API-free development
+benchmark (`configs/benchmarks/synthetic.yaml`).
+
+- Public tasks: `examples/tasks.jsonl`; hidden gold: `examples/tasks_gold.jsonl`
+  (separate files, gold keys in the task source are rejected).
+- Tools: `examples/tool_schema.json` (`calculator`, `customer_lookup`) backed by
+  `examples/synthetic_environment.json` (public tool data, not answers).
+- Each `reset_environment(task_id, seed)` returns a new in-memory environment; the seed
+  only shuffles record order. Tool calls are logged in the observable state.
+- Grading is exact over the expected keys; mismatches report field names only, never
+  expected values. Unknown/stale task versions are `grader_error`, missing output is
+  `agent_failure`.

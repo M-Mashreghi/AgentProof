@@ -14,6 +14,7 @@ from agentproof.benchmarks.base import (
     register_adapter,
     registered_adapters,
 )
+from agentproof.benchmarks.synthetic import SyntheticBenchmarkAdapter, SyntheticEnvironment
 
 __all__ = [
     "AdapterError",
@@ -22,6 +23,8 @@ __all__ = [
     "Environment",
     "EnvironmentFailure",
     "RunSubmission",
+    "SyntheticBenchmarkAdapter",
+    "SyntheticEnvironment",
     "ToolSpec",
     "UnsupportedCapabilityError",
     "check_declared_capabilities",

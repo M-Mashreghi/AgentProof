@@ -1,0 +1,8 @@
+{
+  "environment_version": 1,
+  "customers": {
+    "C-17": {"name": "Ada", "city": "Geneva"},
+    "C-42": {"name": "Lin", "city": "Lausanne"},
+    "C-77": {"name": "Omar", "city": "Zurich"}
+  }
+}
