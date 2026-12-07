@@ -214,4 +214,37 @@ make ci                              # ruff + mypy + pytest + repository validat
 agentproof version                   # also: python -m agentproof version
 ```
 
-Start implementation with Task 1.1 in `docs/PROJECT_PHASES_AND_TASKS.md`.
+Task progress is tracked in `docs/TASKS.md`; task contracts live in
+`docs/PROJECT_PHASES_AND_TASKS.md`.
+
+### Implemented so far (Phases 1–2)
+
+- Typed configs (`docs/CONFIGURATION.md`) and domain models for benchmarks/tasks, agent
+  evaluation units, run identities/seeds, trajectories, grader outcomes, costs, and
+  perturbation/fault/recovery conditions (`docs/DOMAIN_MODELS.md`).
+- Frozen research protocol registry (`docs/RESEARCH_PROTOCOL_REGISTRY.md`).
+- Benchmark adapters: interface, synthetic, custom JSONL/YAML
+  (`docs/BENCHMARK_ADAPTER_CONTRACT.md`, `docs/BENCHMARKS.md`).
+- Agent adapter interface and deterministic mock agent (`docs/AGENT_ADAPTER_CONTRACT.md`).
+- Tool instrumentation with controlled fault injection (`docs/FAULT_INJECTION.md`).
+- Versioned structured grader and grader quality fixtures (`docs/GRADING.md`).
+- Single-run orchestrator, run isolation guard, budget/timeout/parallel scheduler, and
+  immutable run artifacts (`docs/RUN_ARTIFACTS.md`).
+
+```python
+from decimal import Decimal
+from agentproof.agents import DeterministicMockAgent, MockScript
+from agentproof.benchmarks import SyntheticBenchmarkAdapter
+from agentproof.domain import SeedPlan
+from agentproof.runs import (ArtifactRegistry, RunIsolationGuard, RunRequest, RunScheduler,
+                             SchedulerPolicy, SingleRunOrchestrator)
+
+adapter = SyntheticBenchmarkAdapter(root=".")
+orchestrator = SingleRunOrchestrator(adapter, ArtifactRegistry("reports/runs"),
+                                     study_id="smoke", guard=RunIsolationGuard())
+script = MockScript.from_file("examples/mock_agent_script.json")
+seeds = SeedPlan(base_seed=0, task_key="t1").seeds(5)
+requests = [RunRequest(task_id="t1", seed=s, repeat_index=i) for i, s in enumerate(seeds)]
+report = RunScheduler(orchestrator, lambda: DeterministicMockAgent(script),
+                      SchedulerPolicy(max_concurrency=2)).execute(requests)
+```

@@ -62,3 +62,24 @@ stored as `<run_id>_a<attempt>`, never overwriting the original run.
 `after_run` remembers run ids and final answers. Findings are stored in each run's
 `isolation` artifact. `DeterministicMockAgent(leaky_memory=True)` simulates a solution
 cache to prove the guard works.
+
+## Budget / timeout / parallel scheduler (Task 2.12) — `src/agentproof/runs/scheduler.py`
+
+`RunScheduler(orchestrator, agent_factory, SchedulerPolicy(...)).execute(requests)`:
+
+- **Independent run state**: every attempt gets a new agent from `agent_factory`; reusing
+  an agent instance is an isolation violation, and identical requests are rejected.
+- **Study budgets**: `max_runs`, `max_cost_usd` (known cost; an unknown run cost stops the
+  study unless `allow_unknown_cost=True`), `max_wall_s`. Budgets are checked before each
+  dispatch; with concurrency `c`, at most `c - 1` in-flight runs may finish after a limit.
+- **Timeouts**: `run_timeout_s` marks slow runs `timed_out` and excludes them from results
+  (threads cannot be killed; late artifacts are never counted).
+- **Concurrency / rate limits**: `max_concurrency` worker threads; `min_interval_s`
+  between run starts. Parallel and sequential execution give identical run ids/outcomes.
+- **Explicit retries**: `retry_on` may only list `environment_error`/`grader_error` with
+  `max_retries >= 1`; agent failures are never retried away. Every attempt is kept and
+  stored as its own artifact.
+
+`ScheduleReport` lists each request's status (`completed`, `timed_out`,
+`skipped_budget`, `isolation_violation`, `error`), all attempts, the stop reason, known
+cost, and the number of runs with unknown cost.
