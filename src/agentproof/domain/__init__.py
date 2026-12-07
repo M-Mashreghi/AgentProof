@@ -13,6 +13,7 @@ from agentproof.domain.benchmark import (
     TaskRef,
     find_gold_keys,
 )
+from agentproof.domain.costs import CostStatus, CostUsage, ModelUsage, ToolUsage
 from agentproof.domain.grading import (
     FailureSource,
     GraderOutcome,
@@ -31,6 +32,10 @@ from agentproof.domain.trajectory import (
 )
 
 __all__ = [
+    "CostStatus",
+    "CostUsage",
+    "ModelUsage",
+    "ToolUsage",
     "FailureSource",
     "GraderOutcome",
     "OutcomeClass",

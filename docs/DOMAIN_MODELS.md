@@ -71,3 +71,12 @@ Implements `docs/TRAJECTORY_CONTRACT.md` for observable behaviour only.
 - `OutcomeTally.agent_success_rate()` divides by agent attempts only and returns `None`
   when nothing was gradable; grader/environment/ambiguous counts are reported as
   `excluded`, never as agent failures.
+
+## Cost & usage (Task 1.9) — `domain/costs.py`
+
+- `CostUsage` records per-model usage (`ModelUsage`: calls, `TokenUsage`, cost), per-tool
+  usage (`ToolUsage`: calls, errors, cost), runtime cost, retries, wall time, and the
+  `pricing_table_id` used. Priced model usage requires a pricing table id.
+- Money is `Decimal` or `None`. `status` is `known`, `partial`, or `unknown`;
+  `total_cost_usd` is `None` unless every used component is priced, and
+  `known_cost_usd` gives the known lower bound. Unknown cost is never treated as zero.
