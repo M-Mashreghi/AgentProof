@@ -34,3 +34,9 @@ Gated or private benchmark tasks (e.g. ALE-style long-horizon tasks) load only w
 benchmark config sets `requirements.access_granted`, and their traces are never publishable:
 `agentproof.benchmarks.ale.assert_publishable` raises `PublicationError` for any non-public
 tier, and the run's `grading_details.publishable` flag records the tier for exporters.
+
+## Generated task families (Task 7.12)
+
+Generated benchmarks are pinned by family id, family version and seed; their gold is computed,
+independently verified and audited before files are written, and near-duplicates of existing
+public corpora are rejected to limit contamination. Gold stays in a separate grader-only file.

@@ -216,3 +216,21 @@ are implemented, `declares_write_tools`, matched vs unmatched recovery (determin
 whether an optional backend/harness is needed. A test fails when the document is stale.
 `check_benchmark_configs` verifies that every `configs/benchmarks/*.yaml` names a registered
 adapter and claims no unsupported capability (`tau_bench.yaml` now uses `adapter: tool_policy`).
+
+### Dynamic parameterized benchmark generator (Task 7.12)
+
+`agentproof.benchmarks.generator` creates fresh, contamination-resistant task families:
+
+- `TaskFamily` subclasses define `sample_params`, `render` (agent-visible instruction only),
+  `solve` (exact computed gold), an independent `verify`, and `difficulty`. Built-ins:
+  `ArithmeticChainFamily` (ordered operations; verified by a separate expression parser) and
+  `InventoryLookupFamily` (multi-hop table sums; verified by re-parsing the rendered table).
+- `generate_family(family, n, seed=…, existing=…)` is deterministic per family/version/seed,
+  rejects exact duplicates (parameter hash) and near-duplicates (token Jaccard ≥ threshold) of
+  the set and of an existing corpus, and reports rejection counts and attempts.
+- `audit_generated` checks gold reproducibility, verifier agreement, no gold literal in the
+  instruction (inputs that legitimately equal the answer are allowed), answer guessability
+  (top-answer share), difficulty spread and parameter uniqueness.
+- `write_generated` refuses failed audits and writes separate `tasks.jsonl` / `gold.jsonl`
+  (loadable by the `jsonl` custom adapter with exact grading) and a `manifest.json` with the
+  generation report, audit and parameter hashes.

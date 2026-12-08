@@ -103,8 +103,8 @@
 - [x] **Task 7.8** — ALE / ALE-CLI Adapter Contract — Commit: `5dc77f9` — GitHub: [5dc77f9](https://github.com/M-Mashreghi/AgentProof/commit/5dc77f9820ee7d73ac8bb99a018561da79accc45)
 - [x] **Task 7.9** — Benchmark Capability Matrix — Commit: `446bc3f` — GitHub: [446bc3f](https://github.com/M-Mashreghi/AgentProof/commit/446bc3f4b355163477ad249155039e52ae584b14)
 - [x] **Task 7.10** — Cross-Benchmark Reliability Comparison — Commit: `adbb971` — GitHub: [adbb971](https://github.com/M-Mashreghi/AgentProof/commit/adbb971351f84873fa2a0584e74bdca33bd7b811)
-- [x] **Task 7.11** — Longitudinal Evaluation / Drift Registry — Commit: `—` — GitHub: `—`
-- [ ] **Task 7.12** — Dynamic Parameterized Benchmark Generator — Commit: `—` — GitHub: `—`
+- [x] **Task 7.11** — Longitudinal Evaluation / Drift Registry — Commit: `211720a` — GitHub: [211720a](https://github.com/M-Mashreghi/AgentProof/commit/211720ac42f471319e5f0fd0a7542185c2376f9d)
+- [x] **Task 7.12** — Dynamic Parameterized Benchmark Generator — Commit: `—` — GitHub: `—`
 
 ## Phase 8 — Dashboard, CLI, CI/CD & Portfolio Release
 
