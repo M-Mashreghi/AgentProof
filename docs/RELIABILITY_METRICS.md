@@ -38,3 +38,6 @@ never 0.
   calls, retry chain length, tool switches/churn, and trajectory length, turned into
   `loop`, `retry_loop`, `tool_churn`, `long_trajectory` flags by versioned thresholds.
   Flags are diagnostics, not failure verdicts.
+- **Per-task profile (Task 3.10)** — `reliability.profile.task_profile`: one task and one
+  condition; capability, all-k, outcome consistency, resource consistency, trajectory
+  similarity, and per-run diagnostics stay separate fields (no single score).

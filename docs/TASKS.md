@@ -41,8 +41,8 @@
 - [x] **Task 3.6** — Normalized Trajectory Action Vocabulary — Commit: `7c83fba` — GitHub: [7c83fba](https://github.com/M-Mashreghi/AgentProof/commit/7c83fba007e6d10455f24e42d3b09e94b1b459c6)
 - [x] **Task 3.7** — Trajectory Action-Distribution Similarity — Commit: `3f94ed0` — GitHub: [3f94ed0](https://github.com/M-Mashreghi/AgentProof/commit/3f94ed07d73a33e343809eec7acc4c5f868e69a9)
 - [x] **Task 3.8** — Trajectory Sequence Similarity — Commit: `17d4d3d` — GitHub: [17d4d3d](https://github.com/M-Mashreghi/AgentProof/commit/17d4d3d67ec63e7f17189c72a8fd83b81a84b44a)
-- [x] **Task 3.9** — Loop / Retry / Tool-Churn Diagnostics — Commit: `—` — GitHub: `—`
-- [ ] **Task 3.10** — Per-Task Reliability Profile — Commit: `—` — GitHub: `—`
+- [x] **Task 3.9** — Loop / Retry / Tool-Churn Diagnostics — Commit: `8ff0af0` — GitHub: [8ff0af0](https://github.com/M-Mashreghi/AgentProof/commit/8ff0af01184af2480eefb54fb1a8db4d85d5b541)
+- [x] **Task 3.10** — Per-Task Reliability Profile — Commit: `—` — GitHub: `—`
 - [ ] **Task 3.11** — Benchmark Reliability Summary — Commit: `—` — GitHub: `—`
 - [ ] **Task 3.12** — Deterministic Multi-Run Regression Fixture — Commit: `—` — GitHub: `—`
 
