@@ -58,3 +58,18 @@ Results from different benchmarks are compared dimension by dimension. Pooling i
 across benchmarks with identical task structure and metric definition; agent comparisons across
 benchmarks are reported as per-benchmark paired deltas and direction counts, never as one
 averaged score.
+
+## Longitudinal evaluation / drift registry (Task 7.11) — `evaluation/longitudinal.py`
+
+- `StableSlice` freezes a sorted, unique task list on a pinned benchmark version; its hash is
+  stored with every snapshot and re-registering an id with other tasks is refused.
+- `DriftSnapshot` records one dated evaluation: agent label and unit hash, model id/version,
+  environment version/digest, grader id@version, pricing table, runs per task, reliability
+  dimensions with CIs (from `benchmark_profile`) and cost per success.
+- `DriftRegistry` is an append-only JSONL file; loading re-validates every line, slice hashes and
+  snapshot-id uniqueness.
+- `drift_report` returns the time series and change events between consecutive snapshots:
+  `stable` (|Δ| ≤ tolerance), `explained_drift` (agent unit, model version, environment or
+  pricing changed), `unexplained_drift` (nothing recorded changed — provider nondeterminism or a
+  silent update) and `series_break` (grader or slice changed; not comparable). Cost events use
+  relative change and attribute moves to pricing-table changes when the table changed.

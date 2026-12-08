@@ -102,8 +102,8 @@
 - [x] **Task 7.7** — TUA-Bench Adapter Contract — Commit: `7e7075f` — GitHub: [7e7075f](https://github.com/M-Mashreghi/AgentProof/commit/7e7075f092163ccbe6bec9c7d2f8308a1342d57f)
 - [x] **Task 7.8** — ALE / ALE-CLI Adapter Contract — Commit: `5dc77f9` — GitHub: [5dc77f9](https://github.com/M-Mashreghi/AgentProof/commit/5dc77f9820ee7d73ac8bb99a018561da79accc45)
 - [x] **Task 7.9** — Benchmark Capability Matrix — Commit: `446bc3f` — GitHub: [446bc3f](https://github.com/M-Mashreghi/AgentProof/commit/446bc3f4b355163477ad249155039e52ae584b14)
-- [x] **Task 7.10** — Cross-Benchmark Reliability Comparison — Commit: `—` — GitHub: `—`
-- [ ] **Task 7.11** — Longitudinal Evaluation / Drift Registry — Commit: `—` — GitHub: `—`
+- [x] **Task 7.10** — Cross-Benchmark Reliability Comparison — Commit: `adbb971` — GitHub: [adbb971](https://github.com/M-Mashreghi/AgentProof/commit/adbb971351f84873fa2a0584e74bdca33bd7b811)
+- [x] **Task 7.11** — Longitudinal Evaluation / Drift Registry — Commit: `—` — GitHub: `—`
 - [ ] **Task 7.12** — Dynamic Parameterized Benchmark Generator — Commit: `—` — GitHub: `—`
 
 ## Phase 8 — Dashboard, CLI, CI/CD & Portfolio Release
