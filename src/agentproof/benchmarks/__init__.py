@@ -21,9 +21,11 @@ from agentproof.benchmarks.environment_contract import (
     verify_environment_reset,
 )
 from agentproof.benchmarks.file_tasks import FileTaskAdapter
+from agentproof.benchmarks.gaia import GaiaAdapter
 from agentproof.benchmarks.synthetic import SyntheticBenchmarkAdapter, SyntheticEnvironment
 
 __all__ = [
+    "GaiaAdapter",
     "CustomTaskAdapter",
     "FileTaskAdapter",
     "StaticEnvironment",

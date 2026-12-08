@@ -89,11 +89,11 @@
 - [x] **Task 6.9** — Task Difficulty / Length Stratification — Commit: `b071ca1` — GitHub: [b071ca1](https://github.com/M-Mashreghi/AgentProof/commit/b071ca177c79998ae42cea0faf750d1d9e702548)
 - [x] **Task 6.10** — Benchmark / Grader Quality Audit — Commit: `c666c95` — GitHub: [c666c95](https://github.com/M-Mashreghi/AgentProof/commit/c666c9577e5caf5a56ea1e488ad5da0d6f458ad9)
 - [x] **Task 6.11** — Model-vs-Scaffold Comparison — Commit: `1f26d42` — GitHub: [1f26d42](https://github.com/M-Mashreghi/AgentProof/commit/1f26d42e259b3a1131d83d6669780f7d2d4263d6)
-- [x] **Task 6.12** — Research Table / Figure / Report Builder — Commit: `—` — GitHub: `—`
+- [x] **Task 6.12** — Research Table / Figure / Report Builder — Commit: `8d2aeb7` — GitHub: [8d2aeb7](https://github.com/M-Mashreghi/AgentProof/commit/8d2aeb72f60241af1e20d6db6edc60cea698e27c)
 
 ## Phase 7 — Real Benchmark Integrations & Longitudinal Tracking
 
-- [ ] **Task 7.1** — GAIA Adapter Skeleton — Commit: `—` — GitHub: `—`
+- [x] **Task 7.1** — GAIA Adapter Skeleton — Commit: `—` — GitHub: `—`
 - [ ] **Task 7.2** — GAIA Multi-Run Reliability Study Config — Commit: `—` — GitHub: `—`
 - [ ] **Task 7.3** — SWE-bench Verified Adapter Skeleton — Commit: `—` — GitHub: `—`
 - [ ] **Task 7.4** — SWE-bench Trajectory / Cost Instrumentation — Commit: `—` — GitHub: `—`

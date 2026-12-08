@@ -55,3 +55,16 @@ benchmark (`configs/benchmarks/synthetic.yaml`).
 - The grader comes from the config `grader` block (`exact`, `structured`,
   `exact_or_structured`) and its version is recorded in `BenchmarkMetadata`.
 - Custom tasks have a fresh, tool-less environment per run.
+
+## Real benchmark adapters (Phase 7)
+
+- **GAIA (Task 7.1)** — `agentproof.benchmarks.gaia.GaiaAdapter` (`adapter: gaia`). GAIA is
+  gated: AgentProof never downloads, bundles, or publishes it. Users export their pinned
+  split locally and convert it with `split_gaia_records` into a public file (`task_id`,
+  `instruction` = question, `level`, optional `file_name`) and a separate gold file
+  (`expected.answer`). Public records containing `Final answer` / `Annotator Metadata` are
+  rejected. Configs must pin `benchmark_version` and set `requirements.pin_dataset_version`.
+  `GaiaAnswerGrader` (v1) does GAIA-style quasi-exact matching (numbers without `$`/`%`/
+  separators, element-wise comma/semicolon lists, normalized strings) on `{"answer": ...}`.
+  Attachments are read through a task-scoped `read_attachment` tool. Offline tests use the
+  synthetic GAIA-style fixture `configs/benchmarks/gaia_fixture.yaml` (not GAIA data).

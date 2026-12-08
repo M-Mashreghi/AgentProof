@@ -1,0 +1,4 @@
+{"task_id": "gaia_fx_001", "task_version": 1, "instruction": "Synthetic fixture: what is 12 multiplied by 7? Answer with a number.", "level": 1}
+{"task_id": "gaia_fx_002", "task_version": 1, "instruction": "Synthetic fixture: list the first three primes, comma separated.", "level": 1}
+{"task_id": "gaia_fx_003", "task_version": 1, "instruction": "Synthetic fixture: according to the attached note, which city hosts the warehouse?", "level": 2, "file_name": "note.txt"}
+{"task_id": "gaia_fx_004", "task_version": 1, "instruction": "Synthetic fixture: what is the budget in the attached note, in US dollars?", "level": 3, "file_name": "note.txt"}

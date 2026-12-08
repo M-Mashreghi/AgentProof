@@ -1,0 +1,15 @@
+# Synthetic GAIA-style fixture (not GAIA data) used to test the GAIA adapter offline.
+benchmark_id: gaia_fixture
+benchmark_version: 1
+adapter: gaia
+enabled: true
+task_source: examples/gaia_fixture/tasks.jsonl
+grader_source: examples/gaia_fixture/gold.jsonl
+requirements:
+  pin_dataset_version: true
+capabilities:
+  deterministic_reset: true
+  exact_grader: true
+reliability:
+  repeated_runs: true
+  prompt_perturbations: optional

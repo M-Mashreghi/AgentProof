@@ -1,0 +1,4 @@
+{"task_id": "gaia_fx_001", "task_version": 1, "expected": {"answer": "84"}}
+{"task_id": "gaia_fx_002", "task_version": 1, "expected": {"answer": "2, 3, 5"}}
+{"task_id": "gaia_fx_003", "task_version": 1, "expected": {"answer": "Lausanne"}}
+{"task_id": "gaia_fx_004", "task_version": 1, "expected": {"answer": "1,250"}}
