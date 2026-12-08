@@ -63,8 +63,8 @@
 
 ## Phase 5 — Failure Analysis, Recovery & Selective Intervention
 
-- [x] **Task 5.1** — Failure Evidence / Taxonomy Model — Commit: `—` — GitHub: `—`
-- [ ] **Task 5.2** — Rule-Based Failure Diagnostics — Commit: `—` — GitHub: `—`
+- [x] **Task 5.1** — Failure Evidence / Taxonomy Model — Commit: `54810ce` — GitHub: [54810ce](https://github.com/M-Mashreghi/AgentProof/commit/54810ce9829dd47feb7856fe6250d1fd1825a140)
+- [x] **Task 5.2** — Rule-Based Failure Diagnostics — Commit: `—` — GitHub: `—`
 - [ ] **Task 5.3** — Optional LLM-Assisted Failure Classifier — Commit: `—` — GitHub: `—`
 - [ ] **Task 5.4** — Human Review / Adjudication Schema — Commit: `—` — GitHub: `—`
 - [ ] **Task 5.5** — Partial-Trajectory Failure-Prediction Features — Commit: `—` — GitHub: `—`

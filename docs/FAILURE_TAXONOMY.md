@@ -30,3 +30,13 @@ Classification cites trajectory event ids. LLM-assisted classification is option
   `ambiguous_unknown`; agent categories only explain `agent_failure`; successful runs get
   no label; human labels must carry a review decision. `check_evidence(trajectory)` rejects
   citations of events that do not exist.
+- **Rule-based diagnostics (Task 5.2)** — `agentproof.failures.rules` (rules v1):
+  `find_patterns(trajectory)` returns cited `RuleFinding`s for tool errors (execution /
+  argument / unknown tool), timeouts, repeated failed actions, loops (Task 3.9 flags), and
+  premature finalization (no output, agent crash/contract violation, or finalizing right
+  after a failed tool result). `label_failure(identity, trajectory, outcome)` builds a
+  rule-sourced `FailureLabel`: primary category by fixed priority (looping, premature
+  termination, argument error, tool selection, execution error), the rest as contributing
+  causes. Grader/environment/ambiguous outcomes get non-agent categories; an agent failure
+  with no matching rule becomes `ambiguous_unknown` with `needs_review`. Rules never read
+  gold state.
