@@ -2202,7 +2202,7 @@ Every task must preserve benchmark integrity, independent repeated runs, hidden-
 ---
 ### Task 9.8: MCP Contract Regression & Safe Fuzz Tests
 
-**Status:** `[ ]` Not Started  
+**Status:** `[x]` Completed\
 **Depends on:** `4.11, 9.7`
 
 **Task Contract**
@@ -2211,14 +2211,14 @@ Every task must preserve benchmark integrity, independent repeated runs, hidden-
 - Emit blocking contract failures consumable by the release gate.
 
 **Definition of Done**
-- [ ] Implementation exists.
-- [ ] Relevant tests pass.
-- [ ] Test target ownership/sandbox guard passes.
-- [ ] Docs/task status are synchronized.
-- [ ] `git diff --check` passes.
-- [ ] Dedicated `task(9.8): ...` commit exists.
-- [ ] Push is verified when `origin` exists.
-- [ ] Claude stops before next task.
+- [x] Implementation exists.
+- [x] Relevant tests pass.
+- [x] Test target ownership/sandbox guard passes.
+- [x] Docs/task status are synchronized.
+- [x] `git diff --check` passes.
+- [x] Dedicated `task(9.8): ...` commit exists.
+- [x] Push is verified when `origin` exists.
+- [x] Claude stops before next task.
 
 ---
 ### Task 9.9: Incident Import / Redaction / Minimization Workflow

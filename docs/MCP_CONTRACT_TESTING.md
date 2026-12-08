@@ -55,3 +55,33 @@ A tool-contract regression can block an agent release even if model benchmark ac
   `owned` or `test`.
 
 Configuration: `configs/mcp/contract_test.yaml`.
+
+## Regression and safe fuzz tests (Task 9.8)
+
+`agentproof.mcp.regression`:
+
+- `compare_contracts(baseline, candidate)` → `ContractChange`s. **Block:** tool
+  removed, new tool with undeclared side effect, new required field, property
+  removed, type changed, enum narrowed, bound tightened, unknown fields newly
+  rejected, side effect escalated (`none < reversible < restricted < irreversible <
+  undeclared`), approval dropped, retry policy dropped, idempotency lost. **Warn:**
+  required field relaxed, optional property added, enum widened, output schema
+  changed, permissions expanded, server version changed, new declared tool.
+- `negative_cases(tool)` derives deterministic calls from the input schema: minimal
+  valid call, each required field missing, wrong type per property, value outside
+  enum, at/over `maxLength`, 10k-character strings (must not crash), above
+  `maximum` / below `minimum`, malformed nested objects, unknown field when
+  `additionalProperties: false`.
+- `run_contract_tests(registry, client, timeout_s=, baseline=)` first calls
+  `require_active_testing` (owned/test servers only; nothing is sent otherwise),
+  then checks discovery, valid-call output parseability and output schema, that
+  invalid input is rejected with a parseable error (accepting invalid input blocks
+  for side-effecting tools), timeout surfacing (blocking unless the declared retry
+  policy is safe), and declared retry safety (a repeated call with the same
+  idempotency key returns the same result).
+- `FixtureMCPServer` is the in-process owned test server (schema validation,
+  idempotency cache, simulated latency, regression knobs). `mcp.schema` is a small
+  dependency-free JSON-Schema subset validator.
+- `ContractTestReport.gate_values()` → `mcp_contract_blocking_failures`,
+  `mcp_contract_warnings`; pass them to `evaluate_gate(..., extra_values=...)` with a
+  rule such as `{metric: mcp_contract_blocking_failures, severity: block, max: 0}`.
