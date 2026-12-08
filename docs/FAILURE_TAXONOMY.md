@@ -74,3 +74,10 @@ Classification cites trajectory event ids. LLM-assisted classification is option
   unlabelled (non-attempt) rows are dropped. The `FailurePredictor` card records
   checkpoint, train/test tasks, coefficients, and test base rate / AUROC (risk vs. failure) /
   Brier, which stay `None` when undefined.
+- **Checkpointed risk (Task 5.7)** — `agentproof.prediction.risk`: `risk_track` scores a run
+  at each reached checkpoint with that checkpoint's predictor, from the truncated
+  trajectory only (appending future events never changes earlier points).
+  `warning_report(tracks, threshold)` gives detection rate, false-alarm rate, and warning
+  lead time (seconds and events from the first warning to the run end, mean/median);
+  `select_warning_threshold(validation, max_false_alarm)` picks the threshold on validation
+  tracks only. Undefined rates are `None`.
