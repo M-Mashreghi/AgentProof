@@ -31,3 +31,5 @@ never 0.
 - **Action-distribution similarity (Task 3.7)** — `reliability.action_distribution`:
   1 − Jensen–Shannon divergence (base 2) between per-run normalized action-count
   distributions, averaged over run pairs (order ignored).
+- **Sequence similarity (Task 3.8)** — `reliability.sequence_similarity`: normalized
+  Levenshtein and LCS similarity of observable action sequences, averaged over run pairs.
