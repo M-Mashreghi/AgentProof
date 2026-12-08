@@ -119,11 +119,11 @@
 - [x] **Task 8.9** — Full Run Audit Trail — Commit: `d4c2ef6` — GitHub: [d4c2ef6](https://github.com/M-Mashreghi/AgentProof/commit/d4c2ef6724444cf255836309e4dfddcff9a4a752)
 - [x] **Task 8.10** — Typer CLI & End-to-End Fixture Demo — Commit: `055c613` — GitHub: [055c613](https://github.com/M-Mashreghi/AgentProof/commit/055c613d484ea90988b37f4f5a3e08acc8886b0f)
 - [x] **Task 8.11** — GitHub Actions CI & Clean-Clone Reproduction — Commit: `4227de7` — GitHub: [4227de7](https://github.com/M-Mashreghi/AgentProof/commit/4227de77b4bb075cbdf8f48f5a1564a194a905ae)
-- [x] **Task 8.12** — Secrets / Benchmark Privacy / Portfolio Release Audit — Commit: `—` — GitHub: `—`
+- [x] **Task 8.12** — Secrets / Benchmark Privacy / Portfolio Release Audit — Commit: `e40b275` — GitHub: [e40b275](https://github.com/M-Mashreghi/AgentProof/commit/e40b275e5773b4e8b88c7d62190686166785e25e)
 
 ## Phase 9 — Production Trace Integration, Release Gating & Incident Learning
 
-- [ ] **Task 9.1** — OTLP / OpenTelemetry Trace Ingestion — Commit: `—` — GitHub: `—`
+- [x] **Task 9.1** — OTLP / OpenTelemetry Trace Ingestion — Commit: `—` — GitHub: `—`
 - [ ] **Task 9.2** — OpenAI OTLP Trace Compatibility Profile — Commit: `—` — GitHub: `—`
 - [ ] **Task 9.3** — Golden Regression Set Builder — Commit: `—` — GitHub: `—`
 - [ ] **Task 9.4** — Baseline-vs-Candidate Paired Diff Engine — Commit: `—` — GitHub: `—`

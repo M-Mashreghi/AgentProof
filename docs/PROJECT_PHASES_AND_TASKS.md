@@ -2055,7 +2055,7 @@ Every task must preserve benchmark integrity, independent repeated runs, hidden-
 
 ### Task 9.1: OTLP / OpenTelemetry Trace Ingestion
 
-**Status:** `[ ]` Not Started  
+**Status:** `[x]` Completed\
 **Depends on:** `1.7, 3.6`
 
 **Task Contract**
@@ -2064,14 +2064,14 @@ Every task must preserve benchmark integrity, independent repeated runs, hidden-
 - Add deterministic OTLP fixture tests and preserve original source-profile metadata.
 
 **Definition of Done**
-- [ ] Implementation exists.
-- [ ] Relevant tests pass.
-- [ ] Trace provenance/redaction invariants pass.
-- [ ] Docs/task status are synchronized.
-- [ ] `git diff --check` passes.
-- [ ] Dedicated `task(9.1): ...` commit exists.
-- [ ] Push is verified when `origin` exists.
-- [ ] Claude stops before next task.
+- [x] Implementation exists.
+- [x] Relevant tests pass.
+- [x] Trace provenance/redaction invariants pass.
+- [x] Docs/task status are synchronized.
+- [x] `git diff --check` passes.
+- [x] Dedicated `task(9.1): ...` commit exists.
+- [x] Push is verified when `origin` exists.
+- [x] Claude stops before next task.
 
 ---
 ### Task 9.2: OpenAI OTLP Trace Compatibility Profile
