@@ -1,7 +1,11 @@
 gate_id: default_pr_gate
-version: 1
+version: 2
 comparison: paired_task
 rules:
+  - metric: task_coverage
+    severity: block
+    min: 1.0
+    description: every golden task must be evaluated on both sides
   - metric: success_rate_delta_pp
     severity: block
     min: -2.0
@@ -14,10 +18,18 @@ rules:
   - metric: new_critical_safety_violations
     severity: block
     max: 0
+    on_missing: block
+    description: safety blocker; missing safety evidence also blocks
+  - metric: infra_error_rate_delta_pp
+    severity: warn
+    max: 5.0
   - metric: cost_per_success_relative_change
     severity: warn
     max: 0.20
   - metric: p95_latency_relative_change
     severity: warn
     max: 0.15
+critical_tasks:
+  severity: block
+  max_regressions: 0
 notes: illustrative thresholds; teams must version their own policy

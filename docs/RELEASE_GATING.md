@@ -81,3 +81,28 @@ recovery success) and returns a `PairedDiff`:
   `all_k_delta_pp`, `robustness_delta_pp`, `new_critical_safety_violations`,
   `cost_per_success_relative_change`, `p95_latency_relative_change`, `task_coverage`, ...),
   with `None` for anything not evaluable.
+
+## Policy engine (Task 9.5)
+
+`agentproof.gates.policy`: `GatePolicy.load("configs/gates/pr_gate.yaml")` (versioned;
+`policy_hash` recorded in every decision). Rules: `metric`, `severity` (`block|warn`),
+`min`/`max`, optional `uncertainty: ci_excludes_threshold`, `on_missing`
+(`not_evaluable|warn|block`). `critical_tasks: {severity, max_regressions}` forbids
+regressions on critical golden cases.
+
+Per-rule result: `PASS`, `WARN`, `BLOCK`, `NOT_EVALUABLE`, each with a reason,
+value, threshold and CI bounds. Overall precedence (no weighted score):
+
+1. any `BLOCK` → `BLOCK`;
+2. incompatible comparison, or a block-severity rule `NOT_EVALUABLE` → `NOT_EVALUABLE`;
+3. any `WARN` → `WARN`;
+4. else `PASS`.
+
+With `uncertainty: ci_excludes_threshold`, a magnitude breach blocks only when the
+bootstrap CI lies entirely beyond the threshold; otherwise it is a `WARN`
+("not statistically supported"); no CI → `NOT_EVALUABLE`.
+
+`evaluate_gate(policy, paired_diff, critical_task_ids=...)` uses task-level evidence;
+`evaluate_values(policy, values)` + `deltas_from_aggregates(baseline, candidate)`
+handle aggregate snapshots such as `examples/baseline_candidate_fixture.json` (which
+blocks on its −8 pp robustness drop). Thresholds in `pr_gate.yaml` are illustrative.
