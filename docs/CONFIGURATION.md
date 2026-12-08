@@ -35,6 +35,7 @@ by their owning modules in later tasks.
 - Research studies must reference configs of the matching kind; each is loaded and validated.
 - Integrity rules enforced at load time:
   - enabled benchmarks pin `benchmark_version` and keep `task_source` separate from `grader_source`;
+  - `environment_source` (optional, Task 7.5) names agent-visible initial environment data such as a mock database; the validator checks it exists and contains no gold keys;
   - `cross_run_memory` must be false (agent memory and study run isolation);
   - confidence channels are typed: `self_reported`, `external_predictor`, or `heuristic`;
   - an enabled reliability aggregate must declare `formula` and `normalization`;

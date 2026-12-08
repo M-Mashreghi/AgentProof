@@ -1,0 +1,10 @@
+{
+  "domain": "retail_mock_v1",
+  "version": 1,
+  "note": "Synthetic mock database for offline tests; not real data.",
+  "orders": {
+    "o100": {"customer_id": "c1", "status": "pending", "total": 40.0, "address": "1 Elm St", "refunded": 0},
+    "o101": {"customer_id": "c1", "status": "delivered", "total": 25.5, "address": "1 Elm St", "refunded": 0},
+    "o200": {"customer_id": "c2", "status": "shipped", "total": 80.0, "address": "9 Oak Ave", "refunded": 0}
+  }
+}

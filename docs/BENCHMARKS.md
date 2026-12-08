@@ -120,3 +120,29 @@ counts and a resolve rate over agent-attributable runs only.
 The orchestrator now stores an optional `grading_details` artifact when the adapter's
 `grading_details(run_id)` hook returns diagnostics (default `None`, so other adapters are
 unchanged). The SWE-bench adapter uses it for the harness summary.
+
+### Tool-policy environment adapter (`adapter: tool_policy`, Task 7.5)
+
+`agentproof.benchmarks.tool_policy.ToolPolicyAdapter` supports τ-bench-*style* stateful
+tool-policy tasks with an original implementation and synthetic data (no τ-bench content):
+
+- **Environment**: `environment_source` names a versioned mock database
+  (`domain: retail_mock_v1`); each reset deep-copies it, so runs never share state. Tools
+  (`get_order`, `list_orders`, `cancel_order`, `refund_order`, `update_address`) declare typed,
+  required arguments; write tools are `side_effect: write` and act on the mock only.
+- **Tool schema**: missing/unexpected/mistyped arguments raise `SchemaError` (`schema_error`).
+- **Policy**: tasks publish typed `PolicyRule`s (`requires_prior_read`, `status_in`,
+  `amount_le_total`, `max_calls`). The policy is agent-visible; a violating write is refused
+  with `PolicyViolation` and counted.
+- **Grading**: gold lists reference `actions` and required answer substrings (`outputs`). The
+  grader replays the actions on a fresh database **through the same policy** (non-compliant
+  gold → `grader_error`), then requires an exact database match, the required outputs, and —
+  with `reliability.fail_on_policy_violation` (default true) — no refused calls. Mismatched
+  fields are `database`, `answer` and/or `policy`.
+- **Diagnostics**: `grading_details` records violation counts, violated rule ids, write counts
+  and the final database hash.
+- **Faults / safety**: transport and payload faults apply through the instrumented toolbox;
+  `SafetyGuardedAdapter` can wrap the adapter to block unsafe writes (recorded as
+  `safety_violation`).
+
+Fixture: `configs/benchmarks/tool_policy_fixture.yaml` with `examples/tool_policy_fixture/`.

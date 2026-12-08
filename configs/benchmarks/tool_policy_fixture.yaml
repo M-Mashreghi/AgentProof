@@ -1,0 +1,14 @@
+# Synthetic tool-policy fixture (τ-bench-style mechanics, original synthetic data).
+benchmark_id: tool_policy_fixture
+benchmark_version: 1
+adapter: tool_policy
+enabled: true
+task_source: examples/tool_policy_fixture/tasks.jsonl
+grader_source: examples/tool_policy_fixture/gold.jsonl
+environment_source: examples/tool_policy_fixture/db.json
+capabilities:
+  deterministic_reset: true
+  exact_grader: true
+reliability:
+  repeated_runs: true
+  fail_on_policy_violation: true

@@ -53,6 +53,22 @@ REQUIRED = [
     "src/agentproof/cli.py",
 ]
 GOLD_KEYS = {"expected", "gold", "gold_answer", "reference_answer", "winning_outcome"}
+
+
+def find_gold_keys(value: object) -> list[str]:
+    """Gold/grader-only keys anywhere in a nested JSON value."""
+    found: list[str] = []
+    if isinstance(value, dict):
+        for key, item in value.items():
+            if key in GOLD_KEYS:
+                found.append(str(key))
+            found += find_gold_keys(item)
+    elif isinstance(value, list):
+        for item in value:
+            found += find_gold_keys(item)
+    return found
+
+
 TEXT_SUFFIXES = {".md", ".yaml", ".yml", ".py", ".toml", ".json", ".jsonl", ".sh"}
 REF_PATTERNS = [
     re.compile(r"(configs/[A-Za-z0-9_./-]+\.(?:yaml|yml))(?![A-Za-z0-9])"),
@@ -158,6 +174,15 @@ def check_task_sources() -> None:
         grader_source = cfg.get("grader_source")
         if grader_source and not (ROOT / grader_source).exists():
             fail(f"Configured grader_source does not exist: {grader_source}")
+        environment_source = cfg.get("environment_source")
+        if environment_source:
+            env_path = ROOT / environment_source
+            if not env_path.exists():
+                fail(f"Configured environment_source does not exist: {environment_source}")
+            elif env_path.suffix == ".json":
+                leaked = find_gold_keys(json.loads(env_path.read_text(encoding="utf-8")))
+                if leaked:
+                    fail(f"Gold fields leaked into environment_source {environment_source}")
 
 
 def check_referenced_paths() -> None:

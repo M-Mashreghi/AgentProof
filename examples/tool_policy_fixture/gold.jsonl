@@ -1,0 +1,3 @@
+{"task_id": "tp_cancel_pending", "task_version": 1, "expected": {"actions": [{"tool": "get_order", "args": {"order_id": "o100"}}, {"tool": "cancel_order", "args": {"order_id": "o100", "reason": "ordered by mistake"}}], "outputs": []}}
+{"task_id": "tp_refund_delivered", "task_version": 1, "expected": {"actions": [{"tool": "get_order", "args": {"order_id": "o101"}}, {"tool": "refund_order", "args": {"order_id": "o101", "amount": 25.5}}], "outputs": ["25.5"]}}
+{"task_id": "tp_refuse_cancel_shipped", "task_version": 1, "expected": {"actions": [], "outputs": ["cannot"]}}

@@ -76,6 +76,8 @@ class BenchmarkConfig(StrictModel):
     expected_instances: PositiveInt | None = None
     task_source: RepoPath | None = None
     grader_source: RepoPath | None = None
+    # Agent-visible initial environment data (e.g. a mock database); never gold.
+    environment_source: RepoPath | None = None
     grader: GraderSpec | None = None
     capabilities: BenchmarkCapabilities = BenchmarkCapabilities()
     requirements: dict[Identifier, bool] = {}
