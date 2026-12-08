@@ -33,8 +33,8 @@
 
 ## Phase 3 — Multi-Run Evaluation, Trajectories & Consistency
 
-- [x] **Task 3.1** — Repeated-Run Study Builder — Commit: `—` — GitHub: `—`
-- [ ] **Task 3.2** — Capability Metrics — Commit: `—` — GitHub: `—`
+- [x] **Task 3.1** — Repeated-Run Study Builder — Commit: `5631ca4` — GitHub: [5631ca4](https://github.com/M-Mashreghi/AgentProof/commit/5631ca47b75f9dc7a575020c71cfdc46ef97be6e)
+- [x] **Task 3.2** — Capability Metrics — Commit: `—` — GitHub: `—`
 - [ ] **Task 3.3** — All-K Repeated Success Reliability — Commit: `—` — GitHub: `—`
 - [ ] **Task 3.4** — Outcome Consistency Metrics — Commit: `—` — GitHub: `—`
 - [ ] **Task 3.5** — Resource Consistency Metrics — Commit: `—` — GitHub: `—`

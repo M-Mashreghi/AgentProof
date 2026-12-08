@@ -9,3 +9,14 @@
 7. Economics: cost/task, cost/success, tools, tokens, wall time, Pareto frontier.
 
 Aggregate reliability is disabled by default; if enabled, formula must be explicit.
+
+## Implementation (Phase 3)
+
+Metrics are computed from `RunObservation`s (`agentproof.reliability.observations`),
+extracted from run records or verified artifacts. Grader/environment errors and
+ambiguous outcomes are excluded from agent attempts; undefined metrics are `None`,
+never 0.
+
+- **Capability (Task 3.2)** — `reliability.capability.task_capability`: runs, attempts,
+  coverage, success rate = pass@1, unbiased pass@k `1 - C(n-c,k)/C(n,k)`, completion
+  rate, mean completion time of successful runs.
