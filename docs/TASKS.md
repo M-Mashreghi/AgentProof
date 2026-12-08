@@ -57,8 +57,8 @@
 - [x] **Task 4.7** — Structural Input Perturbations — Commit: `81a1ca3` — GitHub: [81a1ca3](https://github.com/M-Mashreghi/AgentProof/commit/81a1ca3c97a6b98709e3fe0a8b810f5285e1affc)
 - [x] **Task 4.8** — Distractor / Irrelevant Context Perturbations — Commit: `5339fef` — GitHub: [5339fef](https://github.com/M-Mashreghi/AgentProof/commit/5339fef93c246b30226be95b5631068771d3bb97)
 - [x] **Task 4.9** — Perturbation Invariant Validator — Commit: `46fc510` — GitHub: [46fc510](https://github.com/M-Mashreghi/AgentProof/commit/46fc510ed80d3149971de92e289008a617ce181b)
-- [x] **Task 4.10** — Matched Robustness Study Builder — Commit: `—` — GitHub: `—`
-- [ ] **Task 4.11** — Fault Injector & Transport Faults — Commit: `—` — GitHub: `—`
+- [x] **Task 4.10** — Matched Robustness Study Builder — Commit: `4a220f0` — GitHub: [4a220f0](https://github.com/M-Mashreghi/AgentProof/commit/4a220f0bb39c500b9e3abf3f9dc893a7d421c434)
+- [x] **Task 4.11** — Fault Injector & Transport Faults — Commit: `—` — GitHub: `—`
 - [ ] **Task 4.12** — Payload / Delay Faults & Robustness Report — Commit: `—` — GitHub: `—`
 
 ## Phase 5 — Failure Analysis, Recovery & Selective Intervention
