@@ -63,3 +63,8 @@ Semantics-changing perturbation arms are labelled and not pooled with preserving
 `recovery.experiment.recovery_metrics` reports, per policy and separately from capability:
 recovered/broken counts, net gain, coverage, intervention rate and precision, and resource
 overhead against matched base runs. Dimension: recovery (overhead also feeds economics).
+
+## Cost/reliability frontier (Task 6.3)
+
+Comparisons across systems use `costs.pareto.pareto_frontier` over separately visible
+objectives (capability, consistency, cost, latency) instead of a single weighted ranking.

@@ -33,3 +33,8 @@ Unknown component costs make the run total `None` (status `partial`/`unknown`).
   `SingleRunOrchestrator`; `breakdown(cost_usage, trajectory, date)` returns per-component
   lines, the cost of retried tool calls, the known subtotal, and the total (`None` unless all
   components are known).
+- **Pareto analysis (Task 6.3)** — `agentproof.costs.pareto.pareto_frontier(systems, objectives)`
+  returns the non-dominated systems over declared objectives (metric + max/min, no weights),
+  who dominates each dominated system, and `incomplete` systems whose objective values are
+  undefined (unknown cost is never 0 or infinite). Systems must share one comparability key.
+  `cost_per_success` is `None` if any cost is unknown or there are no successes.

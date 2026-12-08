@@ -1331,7 +1331,7 @@ Every task must preserve benchmark integrity, independent repeated runs, hidden-
 ---
 ### Task 6.3: Cost / Reliability Pareto Analysis
 
-**Status:** `[ ]` Not Started  
+**Status:** `[x]` Completed\
 **Depends on:** `3.11, 4.12, 5.12, 6.2`
 
 **Task Contract**
@@ -1340,14 +1340,14 @@ Every task must preserve benchmark integrity, independent repeated runs, hidden-
 - Add deterministic tests/fixtures and run applicable integrity checks.
 
 **Definition of Done**
-- [ ] Implementation exists.
-- [ ] Relevant tests pass.
-- [ ] Benchmark/run/reliability invariants pass where applicable.
-- [ ] Docs/task status are synchronized.
-- [ ] `git diff --check` passes.
-- [ ] Dedicated `task(6.3): ...` commit exists.
-- [ ] Push is verified when `origin` exists.
-- [ ] Claude stops before next task.
+- [x] Implementation exists.
+- [x] Relevant tests pass.
+- [x] Benchmark/run/reliability invariants pass where applicable.
+- [x] Docs/task status are synchronized.
+- [x] `git diff --check` passes.
+- [x] Dedicated `task(6.3): ...` commit exists.
+- [x] Push is verified when `origin` exists.
+- [x] Claude stops before next task.
 
 ---
 ### Task 6.4: Safety Constraint & Sandbox Guard

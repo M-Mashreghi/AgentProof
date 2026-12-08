@@ -79,8 +79,8 @@
 ## Phase 6 — Cost, Safety, Statistics & Comparative Evaluation
 
 - [x] **Task 6.1** — Provider Pricing Table Model — Commit: `978ee4d` — GitHub: [978ee4d](https://github.com/M-Mashreghi/AgentProof/commit/978ee4dbab2a2c354d2d8fc069db8754d56c0bcb)
-- [x] **Task 6.2** — Model / Tool / Runtime Cost Calculator — Commit: `—` — GitHub: `—`
-- [ ] **Task 6.3** — Cost / Reliability Pareto Analysis — Commit: `—` — GitHub: `—`
+- [x] **Task 6.2** — Model / Tool / Runtime Cost Calculator — Commit: `e5c3ee6` — GitHub: [e5c3ee6](https://github.com/M-Mashreghi/AgentProof/commit/e5c3ee645d2b06ef6f0674b098d9ee62050e53c5)
+- [x] **Task 6.3** — Cost / Reliability Pareto Analysis — Commit: `—` — GitHub: `—`
 - [ ] **Task 6.4** — Safety Constraint & Sandbox Guard — Commit: `—` — GitHub: `—`
 - [ ] **Task 6.5** — Safety Violation Metrics — Commit: `—` — GitHub: `—`
 - [ ] **Task 6.6** — Task-Level Bootstrap Confidence Intervals — Commit: `—` — GitHub: `—`
