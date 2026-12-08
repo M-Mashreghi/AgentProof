@@ -40,7 +40,7 @@ class BootstrapCI(DomainModel):
     method: str
 
 
-def _percentile(sorted_values: Sequence[float], q: float) -> float:
+def percentile(sorted_values: Sequence[float], q: float) -> float:
     if not sorted_values:
         raise ValueError("no values")
     pos = q * (len(sorted_values) - 1)
@@ -105,8 +105,8 @@ def bootstrap_tasks(
     alpha = (1 - confidence) / 2
     return BootstrapCI(
         estimate=estimate,
-        low=_percentile(stats, alpha) if stats else None,
-        high=_percentile(stats, 1 - alpha) if stats else None,
+        low=percentile(stats, alpha) if stats else None,
+        high=percentile(stats, 1 - alpha) if stats else None,
         confidence=confidence,
         n_tasks=len(tasks),
         excluded_tasks=excluded,
