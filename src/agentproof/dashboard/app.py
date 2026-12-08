@@ -8,12 +8,14 @@ renders view models computed from immutable run artifacts.
 from __future__ import annotations
 
 import os
+from pathlib import Path
 
 import streamlit as st
 
 from agentproof.dashboard.store import EvaluationStore, EvaluationSummary
 from agentproof.dashboard.views.calibration import calibration_view, channels
 from agentproof.dashboard.views.capability import capability_view, conditions, run_drilldown
+from agentproof.dashboard.views.economics import cost_rows, drift_rows, frontier_groups
 from agentproof.dashboard.views.failures import failure_detail, failure_rows
 from agentproof.dashboard.views.recovery_safety import recovery_safety_view
 from agentproof.dashboard.views.robustness import assign_arms, robustness_view
@@ -31,6 +33,7 @@ TAB_LABELS = [
     "Robustness",
     "Failure explorer",
     "Recovery & safety",
+    "Cost, Pareto & drift",
 ]
 
 
@@ -91,6 +94,8 @@ def main() -> None:
         render_failures(store, key)
     with tabs[6]:
         render_recovery_safety(store, key)
+    with tabs[7]:
+        render_economics(store, key, observations)
 
 
 def render_capability(observations: list[RunObservation]) -> None:
@@ -212,6 +217,22 @@ def render_recovery_safety(store: EvaluationStore, key: str) -> None:
         st.caption("No stored recovery episodes for this evaluation.")
     st.subheader("Safety (separate dimension)")
     st.dataframe(list(view.safety), hide_index=True)
+
+
+def render_economics(store: EvaluationStore, key: str, observations: list[RunObservation]) -> None:
+    st.subheader("Cost per condition (unknown cost is never zero)")
+    st.dataframe(cost_rows(observations, store.runs(key)), hide_index=True)
+    st.subheader("Reliability–cost frontier (baseline condition, same benchmark version)")
+    for group in frontier_groups(store):
+        st.caption(f"{group.benchmark}: frontier = {', '.join(group.frontier) or 'none'}")
+        st.dataframe(list(group.rows), hide_index=True)
+    st.subheader("Longitudinal drift")
+    registry = Path(os.environ.get("AGENTPROOF_DRIFT_REGISTRY", "data/drift_registry.jsonl"))
+    rows = drift_rows(registry)
+    if rows:
+        st.dataframe(rows, hide_index=True)
+    else:
+        st.caption(f"No drift registry at `{registry}`.")
 
 
 if __name__ == "__main__":

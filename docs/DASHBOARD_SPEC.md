@@ -92,3 +92,16 @@ intervention rate/precision, token/latency/cost overhead) and the final-action d
 and, per condition, the Task 6.5 safety report (violation and executed-violation rates, blocked
 attempts, severity and constraint counts, unsafe successes, safe-failure and escalation rates).
 Constraint coverage is shown as unknown because run artifacts do not record the constraint set.
+
+### Cost / Pareto / drift tab (Task 8.8)
+
+`dashboard/views/economics.py`:
+
+- cost rows per condition: runs, unknown-cost runs, total cost, cost per task, cost per success
+  (all `None` when any run's cost is unknown), success rate, pass^k, mean tokens, p50/p95 wall
+  time and pricing-table versions;
+- a reliability–cost frontier per pinned benchmark version over all evaluations' baseline
+  runs, with objectives success rate and pass^k (max), cost per success and p95 latency (min).
+  No weighting: each system is marked `frontier`, `dominated by …` or `incomplete: …`;
+- drift rows from the `DriftRegistry` at `AGENTPROOF_DRIFT_REGISTRY` (default
+  `data/drift_registry.jsonl`): reliability and cost change events with their classification.
