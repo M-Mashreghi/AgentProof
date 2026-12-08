@@ -57,3 +57,9 @@ never 0.
 matched-pair degradation against the baseline arm (same task, repeat, seed; agent attempts
 only), per-task deltas, paired outcome counts, and resource overhead. Dimension: robustness.
 Semantics-changing perturbation arms are labelled and not pooled with preserving arms.
+
+## Recovery metrics (Task 5.12)
+
+`recovery.experiment.recovery_metrics` reports, per policy and separately from capability:
+recovered/broken counts, net gain, coverage, intervention rate and precision, and resource
+overhead against matched base runs. Dimension: recovery (overhead also feeds economics).

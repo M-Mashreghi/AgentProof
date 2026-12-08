@@ -56,3 +56,11 @@ Compare matched task conditions. Recovery systems receive no gold answers. Repor
   `selective_report` gives coverage, selective risk, no-abstention risk, abstained/escalated
   counts, and simulated escalation cost (`None` without a unit cost); grader/environment
   errors are excluded.
+- **Matched recovery experiment (Task 5.12)** — `agentproof.recovery.experiment`:
+  `run_matched_recovery` runs each request once without recovery and once per policy on the
+  same task, seed, repeat, perturbation, and faults (the first recovery attempt matches the
+  base run). `recovery_metrics` pairs them and reports base/recovery success, recovery
+  coverage (withheld answers are not successes), recovered and broken counts, net gain,
+  intervention rate, intervention precision (offline, from grades) and unnecessary
+  interventions, and mean token/latency/cost overhead vs. base (cost `None` when unknown).
+  Non-attempt pairs are excluded and unmatched runs counted.
