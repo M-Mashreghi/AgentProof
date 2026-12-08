@@ -1,1 +1,1 @@
-"""AgentProof package module."""
+"""Recovery policies: retry, replan, verifier, abstention, escalation."""
