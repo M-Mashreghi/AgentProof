@@ -78,3 +78,30 @@ Do not store production secrets or unnecessary user data.
   verified — the fixed-by commit/version on both the case and the incident.
 - `RegressionLedger` (append-only JSONL) refuses a second case for the same incident
   or the same normalized public input.
+
+## Shadow / canary evaluation and production-learning report (Task 9.12)
+
+`agentproof.evaluation.shadow`:
+
+- `ShadowConfig` requires `data_use_permitted: true` and a `permission_ref`;
+  `ingest_sampled` refuses otherwise. Sampling is deterministic
+  (`sha256(seed:trace_id)` bucket < `sampling_rate`). Shadow evaluation only reads
+  traces (payloads hashed by the OTLP redaction policy); it executes nothing.
+- `assert_shadow_safe(contracts, routing)` refuses any shadow/canary routing that would
+  send a non-read-only MCP tool to a live backend; side effects go to mock/sandbox.
+- `production_profile` reports clean-completion proxy, outage rate (outage/mixed
+  attribution), invariant-violation rate, tool error rate, p95 duration and mean
+  tokens; `compare_to_release(profile, ReleaseBaseline)` flags drift per dimension
+  against declared tolerances (`None` when a value is missing).
+- `incident_candidates` turns unclean sampled traces into draft `IncidentCase`s
+  (privacy review pending, minimized proposal, fault, invariant).
+- `build_learning_report(release=, baseline=, profile=, candidates=, new_cases=,
+  current_set=, ledger=)` produces the end-to-end loop **release gate → observed
+  drift/incidents → new golden cases → next gate**: reviewed cases are registered in
+  the `RegressionLedger` (duplicates skipped), a new golden-set version is built, and
+  `next_gate` names the set/version/hash to gate on next. `promotion` is always
+  `manual_only`; AgentProof never promotes a candidate to production.
+- `learning_markdown` / `write_learning_report` write `production_learning.{json,md}`.
+
+Fixture: `examples/shadow_traces_fixture.json` (synthetic). Test:
+`tests/integration/test_shadow_learning.py`.

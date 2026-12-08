@@ -116,9 +116,11 @@ Example command target:
 
 ```bash
 agentproof gate \
-  --baseline runs/main \
-  --candidate runs/pr-184 \
-  --policy configs/gates/pr_gate.yaml
+  --baseline-artifacts data/runs/main \
+  --candidate-artifacts data/runs/pr-184 \
+  --policy configs/gates/pr_gate.yaml \
+  --baseline-safety safety_main.json --candidate-safety safety_pr.json
+# exit 0 = PASS/WARN, 2 = BLOCK (candidate regression), 3 = evaluation failure
 ```
 
 Illustrative policy:
@@ -217,7 +219,7 @@ agentproof version                   # also: python -m agentproof version
 Task progress is tracked in `docs/TASKS.md`; task contracts live in
 `docs/PROJECT_PHASES_AND_TASKS.md`.
 
-### Implemented so far (Phases 1–2)
+### Implemented (Phases 1–9)
 
 - Typed configs (`docs/CONFIGURATION.md`) and domain models for benchmarks/tasks, agent
   evaluation units, run identities/seeds, trajectories, grader outcomes, costs, and
@@ -230,6 +232,22 @@ Task progress is tracked in `docs/TASKS.md`; task contracts live in
 - Versioned structured grader and grader quality fixtures (`docs/GRADING.md`).
 - Single-run orchestrator, run isolation guard, budget/timeout/parallel scheduler, and
   immutable run artifacts (`docs/RUN_ARTIFACTS.md`).
+- Phases 3–6: repeated runs and consistency, calibration and risk-coverage,
+  perturbations and faults, failure taxonomy and recovery policies, cost accounting,
+  sandboxed safety, and paired statistics (`docs/RELIABILITY_METRICS.md`,
+  `docs/EVALUATION_PROTOCOL.md`).
+- Phase 7: real-benchmark adapters (SWE-bench, tau-style tool policy, OSWorld,
+  Terminal-Bench, ALE, gated GAIA) with a capability matrix (`docs/BENCHMARKS.md`,
+  `docs/CAPABILITY_MATRIX.md`) and longitudinal drift tracking.
+- Phase 8: read-only Streamlit dashboard (`docs/DASHBOARD_SPEC.md`), Typer CLI and
+  API-free demo (`docs/CLI_SPEC.md`, `docs/REFERENCE_DEMO.md`), CI reproduction, and
+  the `agentproof release-audit` check (`docs/RELEASE_CHECKLIST.md`).
+- Phase 9: OTLP/OpenAI trace ingestion (`docs/TRACE_INGESTION.md`), golden regression
+  sets, paired baseline-vs-candidate diff, versioned release gate and SLO/budget
+  policies (`docs/RELEASE_GATING.md`, `docs/SLO_AND_BUDGET_POLICY.md`), MCP contract
+  registry and safe fuzz tests (`docs/MCP_CONTRACT_TESTING.md`), incident-to-eval
+  loop and shadow production-learning report (`docs/INCIDENT_TO_EVAL.md`), and the
+  PR/CI gate reporter (`docs/PR_REPORT_SPEC.md`).
 
 ```python
 from decimal import Decimal

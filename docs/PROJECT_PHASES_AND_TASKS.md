@@ -2286,7 +2286,7 @@ Every task must preserve benchmark integrity, independent repeated runs, hidden-
 ---
 ### Task 9.12: Shadow / Canary Evaluation & Production Learning Report
 
-**Status:** `[ ]` Not Started  
+**Status:** `[x]` Completed\
 **Depends on:** `7.11, 9.10, 9.11`
 
 **Task Contract**
@@ -2295,14 +2295,14 @@ Every task must preserve benchmark integrity, independent repeated runs, hidden-
 - Generate an end-to-end production-learning report: release gate → observed drift/incidents → new golden cases → next gate.
 
 **Definition of Done**
-- [ ] Implementation exists.
-- [ ] Relevant tests pass.
-- [ ] Privacy, sampling, drift, and no-auto-promotion guards pass.
-- [ ] Docs/task status are synchronized.
-- [ ] `git diff --check` passes.
-- [ ] Dedicated `task(9.12): ...` commit exists.
-- [ ] Push is verified when `origin` exists.
-- [ ] Claude stops before next task.
+- [x] Implementation exists.
+- [x] Relevant tests pass.
+- [x] Privacy, sampling, drift, and no-auto-promotion guards pass.
+- [x] Docs/task status are synchronized.
+- [x] `git diff --check` passes.
+- [x] Dedicated `task(9.12): ...` commit exists.
+- [x] Push is verified when `origin` exists.
+- [x] Claude stops before next task.
 
 ---
 

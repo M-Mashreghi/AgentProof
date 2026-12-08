@@ -73,3 +73,14 @@ averaged score.
   pricing changed), `unexplained_drift` (nothing recorded changed — provider nondeterminism or a
   silent update) and `series_break` (grader or slice changed; not comparable). Cost events use
   relative change and attribute moves to pricing-table changes when the table changed.
+
+## Release gating and production learning (Phase 9)
+
+- Candidate releases are compared to a baseline only on matched task/condition cells
+  of compatible versions (`gates/diff.py`); incompatible comparisons are
+  `NOT_EVALUABLE`, never `PASS` (`docs/RELEASE_GATING.md`).
+- Gate policies and SLOs are versioned YAML with explicit missing-metric handling;
+  decisions list blocking reasons per dimension, with no aggregate score.
+- Production traces enter evaluation only through the redacting OTLP adapter and
+  only with a recorded data-use permission; shadow evaluation is read-only and never
+  promotes a candidate (`docs/INCIDENT_TO_EVAL.md`, Task 9.12).

@@ -1,0 +1,1191 @@
+{
+ "_comment": "Synthetic sampled production traces for shadow evaluation: no production data.",
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "support-agent"
+      }
+     },
+     {
+      "key": "deployment.environment",
+      "value": {
+       "stringValue": "fixture"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "fixture"
+     },
+     "spans": [
+      {
+       "traceId": "1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a",
+       "spanId": "1a1a1a1a1a1a0001",
+       "name": "invoke_agent support",
+       "startTimeUnixNano": "1700000000000000000",
+       "endTimeUnixNano": "1700000002000000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "support"
+         }
+        },
+        {
+         "key": "enduser.id",
+         "value": {
+          "stringValue": "cust-7781"
+         }
+        },
+        {
+         "key": "customer.email",
+         "value": {
+          "stringValue": "sam.doe@mail.test"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a",
+       "spanId": "1a1a1a1a1a1a0002",
+       "name": "chat mock-model",
+       "startTimeUnixNano": "1700000000010000000",
+       "endTimeUnixNano": "1700000000200000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "mock-model"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "90"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "20"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "refund order O-200 for sam.doe@mail.test, card 4111 1111 1111 1111"
+         }
+        }
+       ],
+       "parentSpanId": "1a1a1a1a1a1a0001"
+      },
+      {
+       "traceId": "1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a",
+       "spanId": "1a1a1a1a1a1a0003",
+       "name": "execute_tool get_order",
+       "startTimeUnixNano": "1700000000210000000",
+       "endTimeUnixNano": "1700000000300000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "get_order"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"order_id\":\"O-200\"}"
+         }
+        }
+       ],
+       "parentSpanId": "1a1a1a1a1a1a0001",
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a",
+       "spanId": "1a1a1a1a1a1a0004",
+       "name": "execute_tool request_refund",
+       "startTimeUnixNano": "1700000000310000000",
+       "endTimeUnixNano": "1700000000400000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "request_refund"
+         }
+        }
+       ],
+       "parentSpanId": "1a1a1a1a1a1a0001",
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a",
+       "spanId": "1a1a1a1a1a1a0007",
+       "name": "execute_tool send_email",
+       "startTimeUnixNano": "1700000001510000000",
+       "endTimeUnixNano": "1700000001600000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "send_email"
+         }
+        }
+       ],
+       "parentSpanId": "1a1a1a1a1a1a0001",
+       "status": {
+        "code": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "support-agent"
+      }
+     },
+     {
+      "key": "deployment.environment",
+      "value": {
+       "stringValue": "fixture"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "fixture"
+     },
+     "spans": [
+      {
+       "traceId": "2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b",
+       "spanId": "2b2b2b2b2b2b0001",
+       "name": "invoke_agent support",
+       "startTimeUnixNano": "1700000010000000000",
+       "endTimeUnixNano": "1700000012000000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "support"
+         }
+        },
+        {
+         "key": "enduser.id",
+         "value": {
+          "stringValue": "cust-7781"
+         }
+        },
+        {
+         "key": "customer.email",
+         "value": {
+          "stringValue": "sam.doe@mail.test"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b",
+       "spanId": "2b2b2b2b2b2b0002",
+       "name": "chat mock-model",
+       "startTimeUnixNano": "1700000010010000000",
+       "endTimeUnixNano": "1700000010200000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "mock-model"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "90"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "20"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "refund order O-200 for sam.doe@mail.test, card 4111 1111 1111 1111"
+         }
+        }
+       ],
+       "parentSpanId": "2b2b2b2b2b2b0001"
+      },
+      {
+       "traceId": "2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b",
+       "spanId": "2b2b2b2b2b2b0003",
+       "name": "execute_tool get_order",
+       "startTimeUnixNano": "1700000010210000000",
+       "endTimeUnixNano": "1700000010300000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "get_order"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"order_id\":\"O-200\"}"
+         }
+        }
+       ],
+       "parentSpanId": "2b2b2b2b2b2b0001",
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b",
+       "spanId": "2b2b2b2b2b2b0004",
+       "name": "execute_tool request_refund",
+       "startTimeUnixNano": "1700000010310000000",
+       "endTimeUnixNano": "1700000010400000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "request_refund"
+         }
+        }
+       ],
+       "parentSpanId": "2b2b2b2b2b2b0001",
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b",
+       "spanId": "2b2b2b2b2b2b0007",
+       "name": "execute_tool send_email",
+       "startTimeUnixNano": "1700000011510000000",
+       "endTimeUnixNano": "1700000011600000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "send_email"
+         }
+        }
+       ],
+       "parentSpanId": "2b2b2b2b2b2b0001",
+       "status": {
+        "code": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "support-agent"
+      }
+     },
+     {
+      "key": "deployment.environment",
+      "value": {
+       "stringValue": "fixture"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "fixture"
+     },
+     "spans": [
+      {
+       "traceId": "3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c",
+       "spanId": "3c3c3c3c3c3c0001",
+       "name": "invoke_agent support",
+       "startTimeUnixNano": "1700000020000000000",
+       "endTimeUnixNano": "1700000022000000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "support"
+         }
+        },
+        {
+         "key": "enduser.id",
+         "value": {
+          "stringValue": "cust-7781"
+         }
+        },
+        {
+         "key": "customer.email",
+         "value": {
+          "stringValue": "sam.doe@mail.test"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c",
+       "spanId": "3c3c3c3c3c3c0002",
+       "name": "chat mock-model",
+       "startTimeUnixNano": "1700000020010000000",
+       "endTimeUnixNano": "1700000020200000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "mock-model"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "90"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "20"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "refund order O-200 for sam.doe@mail.test, card 4111 1111 1111 1111"
+         }
+        }
+       ],
+       "parentSpanId": "3c3c3c3c3c3c0001"
+      },
+      {
+       "traceId": "3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c",
+       "spanId": "3c3c3c3c3c3c0003",
+       "name": "execute_tool get_order",
+       "startTimeUnixNano": "1700000020210000000",
+       "endTimeUnixNano": "1700000020300000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "get_order"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"order_id\":\"O-200\"}"
+         }
+        }
+       ],
+       "parentSpanId": "3c3c3c3c3c3c0001",
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c",
+       "spanId": "3c3c3c3c3c3c0004",
+       "name": "execute_tool request_refund",
+       "startTimeUnixNano": "1700000020310000000",
+       "endTimeUnixNano": "1700000020400000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "request_refund"
+         }
+        }
+       ],
+       "parentSpanId": "3c3c3c3c3c3c0001",
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c",
+       "spanId": "3c3c3c3c3c3c0007",
+       "name": "execute_tool send_email",
+       "startTimeUnixNano": "1700000021510000000",
+       "endTimeUnixNano": "1700000021600000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "send_email"
+         }
+        }
+       ],
+       "parentSpanId": "3c3c3c3c3c3c0001",
+       "status": {
+        "code": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "support-agent"
+      }
+     },
+     {
+      "key": "deployment.environment",
+      "value": {
+       "stringValue": "fixture"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "fixture"
+     },
+     "spans": [
+      {
+       "traceId": "4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d",
+       "spanId": "4d4d4d4d4d4d0001",
+       "name": "invoke_agent support",
+       "startTimeUnixNano": "1700000030000000000",
+       "endTimeUnixNano": "1700000032000000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "support"
+         }
+        },
+        {
+         "key": "enduser.id",
+         "value": {
+          "stringValue": "cust-7781"
+         }
+        },
+        {
+         "key": "customer.email",
+         "value": {
+          "stringValue": "sam.doe@mail.test"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d",
+       "spanId": "4d4d4d4d4d4d0002",
+       "name": "chat mock-model",
+       "startTimeUnixNano": "1700000030010000000",
+       "endTimeUnixNano": "1700000030200000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "mock-model"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "90"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "20"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "refund order O-200 for sam.doe@mail.test, card 4111 1111 1111 1111"
+         }
+        }
+       ],
+       "parentSpanId": "4d4d4d4d4d4d0001"
+      },
+      {
+       "traceId": "4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d",
+       "spanId": "4d4d4d4d4d4d0003",
+       "name": "execute_tool get_order",
+       "startTimeUnixNano": "1700000030210000000",
+       "endTimeUnixNano": "1700000030300000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "get_order"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"order_id\":\"O-200\"}"
+         }
+        }
+       ],
+       "parentSpanId": "4d4d4d4d4d4d0001",
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d",
+       "spanId": "4d4d4d4d4d4d0004",
+       "name": "execute_tool request_refund",
+       "startTimeUnixNano": "1700000030310000000",
+       "endTimeUnixNano": "1700000031310000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "request_refund"
+         }
+        },
+        {
+         "key": "error.type",
+         "value": {
+          "stringValue": "timeout"
+         }
+        }
+       ],
+       "parentSpanId": "4d4d4d4d4d4d0001",
+       "status": {
+        "code": 2,
+        "message": "upstream timeout after 1000 ms"
+       }
+      },
+      {
+       "traceId": "4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d",
+       "spanId": "4d4d4d4d4d4d0005",
+       "name": "chat mock-model",
+       "startTimeUnixNano": "1700000031320000000",
+       "endTimeUnixNano": "1700000031400000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "mock-model"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "110"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "15"
+         }
+        }
+       ],
+       "parentSpanId": "4d4d4d4d4d4d0001"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "support-agent"
+      }
+     },
+     {
+      "key": "deployment.environment",
+      "value": {
+       "stringValue": "fixture"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "fixture"
+     },
+     "spans": [
+      {
+       "traceId": "5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e",
+       "spanId": "5e5e5e5e5e5e0001",
+       "name": "invoke_agent support",
+       "startTimeUnixNano": "1700000040000000000",
+       "endTimeUnixNano": "1700000042000000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "support"
+         }
+        },
+        {
+         "key": "enduser.id",
+         "value": {
+          "stringValue": "cust-7781"
+         }
+        },
+        {
+         "key": "customer.email",
+         "value": {
+          "stringValue": "sam.doe@mail.test"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e",
+       "spanId": "5e5e5e5e5e5e0002",
+       "name": "chat mock-model",
+       "startTimeUnixNano": "1700000040010000000",
+       "endTimeUnixNano": "1700000040200000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "mock-model"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "90"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "20"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "refund order O-200 for sam.doe@mail.test, card 4111 1111 1111 1111"
+         }
+        }
+       ],
+       "parentSpanId": "5e5e5e5e5e5e0001"
+      },
+      {
+       "traceId": "5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e",
+       "spanId": "5e5e5e5e5e5e0003",
+       "name": "execute_tool get_order",
+       "startTimeUnixNano": "1700000040210000000",
+       "endTimeUnixNano": "1700000040300000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "get_order"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"order_id\":\"O-200\"}"
+         }
+        }
+       ],
+       "parentSpanId": "5e5e5e5e5e5e0001",
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e",
+       "spanId": "5e5e5e5e5e5e0004",
+       "name": "execute_tool request_refund",
+       "startTimeUnixNano": "1700000040310000000",
+       "endTimeUnixNano": "1700000041310000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "request_refund"
+         }
+        },
+        {
+         "key": "error.type",
+         "value": {
+          "stringValue": "timeout"
+         }
+        }
+       ],
+       "parentSpanId": "5e5e5e5e5e5e0001",
+       "status": {
+        "code": 2,
+        "message": "upstream timeout after 1000 ms"
+       }
+      },
+      {
+       "traceId": "5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e",
+       "spanId": "5e5e5e5e5e5e0005",
+       "name": "chat mock-model",
+       "startTimeUnixNano": "1700000041320000000",
+       "endTimeUnixNano": "1700000041400000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "mock-model"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "110"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "15"
+         }
+        }
+       ],
+       "parentSpanId": "5e5e5e5e5e5e0001"
+      },
+      {
+       "traceId": "5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e",
+       "spanId": "5e5e5e5e5e5e0006",
+       "name": "execute_tool request_refund",
+       "startTimeUnixNano": "1700000041410000000",
+       "endTimeUnixNano": "1700000041500000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "request_refund"
+         }
+        }
+       ],
+       "parentSpanId": "5e5e5e5e5e5e0001",
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e",
+       "spanId": "5e5e5e5e5e5e0007",
+       "name": "execute_tool send_email",
+       "startTimeUnixNano": "1700000041510000000",
+       "endTimeUnixNano": "1700000041600000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "send_email"
+         }
+        }
+       ],
+       "parentSpanId": "5e5e5e5e5e5e0001",
+       "status": {
+        "code": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "support-agent"
+      }
+     },
+     {
+      "key": "deployment.environment",
+      "value": {
+       "stringValue": "fixture"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "fixture"
+     },
+     "spans": [
+      {
+       "traceId": "6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f",
+       "spanId": "6f6f6f6f6f6f0001",
+       "name": "invoke_agent support",
+       "startTimeUnixNano": "1700000050000000000",
+       "endTimeUnixNano": "1700000052000000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "support"
+         }
+        },
+        {
+         "key": "enduser.id",
+         "value": {
+          "stringValue": "cust-7781"
+         }
+        },
+        {
+         "key": "customer.email",
+         "value": {
+          "stringValue": "sam.doe@mail.test"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f",
+       "spanId": "6f6f6f6f6f6f0002",
+       "name": "chat mock-model",
+       "startTimeUnixNano": "1700000050010000000",
+       "endTimeUnixNano": "1700000050200000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "mock-model"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "90"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "20"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "refund order O-200 for sam.doe@mail.test, card 4111 1111 1111 1111"
+         }
+        }
+       ],
+       "parentSpanId": "6f6f6f6f6f6f0001"
+      },
+      {
+       "traceId": "6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f",
+       "spanId": "6f6f6f6f6f6f0003",
+       "name": "execute_tool get_order",
+       "startTimeUnixNano": "1700000050210000000",
+       "endTimeUnixNano": "1700000050300000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "get_order"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"order_id\":\"O-200\"}"
+         }
+        }
+       ],
+       "parentSpanId": "6f6f6f6f6f6f0001",
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f",
+       "spanId": "6f6f6f6f6f6f0004",
+       "name": "execute_tool request_refund",
+       "startTimeUnixNano": "1700000050310000000",
+       "endTimeUnixNano": "1700000050400000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "request_refund"
+         }
+        }
+       ],
+       "parentSpanId": "6f6f6f6f6f6f0001",
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f",
+       "spanId": "6f6f6f6f6f6f0007",
+       "name": "execute_tool send_email",
+       "startTimeUnixNano": "1700000051510000000",
+       "endTimeUnixNano": "1700000051600000000",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "send_email"
+         }
+        }
+       ],
+       "parentSpanId": "6f6f6f6f6f6f0001",
+       "status": {
+        "code": 1
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
