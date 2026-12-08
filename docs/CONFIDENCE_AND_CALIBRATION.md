@@ -28,6 +28,6 @@ Failure predictor features may include tool errors, repeated actions, plan chang
 - **AUROC (Task 4.3)** — `agentproof.reliability.discrimination.auroc`: exact
   Mann–Whitney AUROC with ties as 1/2; degenerate samples (no samples / no successes /
   no failures) return `None` with an explicit status.
-- **AUROC (Task 4.3)** — `agentproof.reliability.discrimination.auroc`: exact
-  Mann–Whitney AUROC with ties as 1/2; degenerate samples (no samples / no successes /
-  no failures) return `None` with an explicit status.
+- **Risk–coverage (Task 4.4)** — `agentproof.reliability.selective`: risk–coverage curve,
+  AURC, oracle AURC, and E-AURC; abstention thresholds are chosen on a task-disjoint
+  validation split (`split_by_task`) for a target risk and evaluated on held-out test runs.
