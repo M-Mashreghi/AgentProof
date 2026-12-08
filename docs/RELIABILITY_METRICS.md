@@ -20,3 +20,6 @@ never 0.
 - **Capability (Task 3.2)** — `reliability.capability.task_capability`: runs, attempts,
   coverage, success rate = pass@1, unbiased pass@k `1 - C(n-c,k)/C(n,k)`, completion
   rate, mean completion time of successful runs.
+- **All-k (Task 3.3)** — `reliability.all_k.task_all_k`: pass^k `C(c,k)/C(n,k)` (all k
+  sampled attempts succeed) and the observed all-runs-succeeded indicator, kept separate
+  from pass@k.
