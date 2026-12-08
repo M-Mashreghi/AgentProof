@@ -87,8 +87,8 @@
 - [x] **Task 6.7** — Paired Agent / Policy Comparison — Commit: `8045f71` — GitHub: [8045f71](https://github.com/M-Mashreghi/AgentProof/commit/8045f71e65a393327f139b04d59cac16873a0056)
 - [x] **Task 6.8** — Multiple-Comparison / Search Registry — Commit: `f998528` — GitHub: [f998528](https://github.com/M-Mashreghi/AgentProof/commit/f9985289ee8f02598d1276bc77dc93af8641db07)
 - [x] **Task 6.9** — Task Difficulty / Length Stratification — Commit: `b071ca1` — GitHub: [b071ca1](https://github.com/M-Mashreghi/AgentProof/commit/b071ca177c79998ae42cea0faf750d1d9e702548)
-- [x] **Task 6.10** — Benchmark / Grader Quality Audit — Commit: `—` — GitHub: `—`
-- [ ] **Task 6.11** — Model-vs-Scaffold Comparison — Commit: `—` — GitHub: `—`
+- [x] **Task 6.10** — Benchmark / Grader Quality Audit — Commit: `c666c95` — GitHub: [c666c95](https://github.com/M-Mashreghi/AgentProof/commit/c666c9577e5caf5a56ea1e488ad5da0d6f458ad9)
+- [x] **Task 6.11** — Model-vs-Scaffold Comparison — Commit: `—` — GitHub: `—`
 - [ ] **Task 6.12** — Research Table / Figure / Report Builder — Commit: `—` — GitHub: `—`
 
 ## Phase 7 — Real Benchmark Integrations & Longitudinal Tracking

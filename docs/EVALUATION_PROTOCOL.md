@@ -35,3 +35,11 @@ Negative/null results and benchmark defects remain in the report.
   or fixed numeric edges; result- or gold-like fields are refused). `stratify` reports per
   stratum the task and run counts, the uniform task-mean metric, a `low_sample` flag below
   `min_tasks`, and an `unknown` stratum for tasks missing the field.
+- **Model-vs-scaffold comparison (Task 6.11)** — `agentproof.statistics.attribution`:
+  `component_diff` lists changed agent-unit components (model, scaffold, system prompt,
+  tools, memory, reasoning, recovery policy, confidence channel); `attribution_label` returns
+  `identical`, `single:<component>`, or `confounded:<a>+<b>`. `compare_units` attaches the
+  label, changed components, provider-nondeterminism disclosure, and a note to the matched
+  paired comparison; confounded changes are never attributed to one component.
+  `single_component_pairs` finds the one-component contrasts among many units. These are
+  descriptive matched comparisons, not causal estimates.
