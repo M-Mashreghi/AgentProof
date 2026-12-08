@@ -23,3 +23,5 @@ never 0.
 - **All-k (Task 3.3)** — `reliability.all_k.task_all_k`: pass^k `C(c,k)/C(n,k)` (all k
   sampled attempts succeed) and the observed all-runs-succeeded indicator, kept separate
   from pass@k.
+- **Outcome consistency (Task 3.4)** — `reliability.outcome_consistency`: success
+  frequency, pairwise outcome agreement, modal final-output agreement, distinct outputs.

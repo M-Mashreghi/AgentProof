@@ -35,8 +35,8 @@
 
 - [x] **Task 3.1** — Repeated-Run Study Builder — Commit: `5631ca4` — GitHub: [5631ca4](https://github.com/M-Mashreghi/AgentProof/commit/5631ca47b75f9dc7a575020c71cfdc46ef97be6e)
 - [x] **Task 3.2** — Capability Metrics — Commit: `6d00b02` — GitHub: [6d00b02](https://github.com/M-Mashreghi/AgentProof/commit/6d00b0264a709f171f88d15544ef663baba2925b)
-- [x] **Task 3.3** — All-K Repeated Success Reliability — Commit: `—` — GitHub: `—`
-- [ ] **Task 3.4** — Outcome Consistency Metrics — Commit: `—` — GitHub: `—`
+- [x] **Task 3.3** — All-K Repeated Success Reliability — Commit: `0272b21` — GitHub: [0272b21](https://github.com/M-Mashreghi/AgentProof/commit/0272b21d8ba1848d60abd9f099b31a4fab021252)
+- [x] **Task 3.4** — Outcome Consistency Metrics — Commit: `—` — GitHub: `—`
 - [ ] **Task 3.5** — Resource Consistency Metrics — Commit: `—` — GitHub: `—`
 - [ ] **Task 3.6** — Normalized Trajectory Action Vocabulary — Commit: `—` — GitHub: `—`
 - [ ] **Task 3.7** — Trajectory Action-Distribution Similarity — Commit: `—` — GitHub: `—`
