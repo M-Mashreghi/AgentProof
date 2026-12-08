@@ -68,3 +68,8 @@ benchmark (`configs/benchmarks/synthetic.yaml`).
   separators, element-wise comma/semicolon lists, normalized strings) on `{"answer": ...}`.
   Attachments are read through a task-scoped `read_attachment` tool. Offline tests use the
   synthetic GAIA-style fixture `configs/benchmarks/gaia_fixture.yaml` (not GAIA data).
+- **GAIA multi-run study (Task 7.2)** — `configs/research/gaia_multirun_v1.yaml` pre-specifies
+  a level-stratified slice (seeded, metadata-only), 5 runs per task, a self-reported
+  calibration study with target risks 0.1/0.2, and the GAIA perturbation policy
+  `configs/perturbations/gaia_perturbations_v1.yaml` (paraphrase, distractor, format only;
+  no structural or semantics-changing variants because GAIA tasks have a single question).

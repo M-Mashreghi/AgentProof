@@ -52,3 +52,12 @@ Each `LoadedConfig` carries a `ConfigProvenance`:
 - `content_sha256`: hash of the raw file bytes;
 - `canonical_sha256`: hash of the validated values (sorted-key JSON), stable across
   comments and formatting, so it identifies the effective configuration a run used.
+
+## Study slices and calibration (Task 7.2)
+
+Research configs may add `base_seed`, a `task_slice` (agent-visible `metadata_field`,
+`allowed_values`, `max_tasks_per_value`, `selection_seed`, `split`) and a `calibration` block
+(`channel`, `n_bins`, `validation_fraction`, `target_risks`).
+`agentproof.evaluation.study_builder.build_study_plan` turns a loaded study into a frozen
+`StudyPlan` (seeded metadata-only slice, repeated-run study, capability-checked perturbation
+arms, calibration spec, config fingerprints, `plan_hash`).

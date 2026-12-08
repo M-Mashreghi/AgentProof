@@ -1,0 +1,26 @@
+# Pre-specified GAIA repeated-run + calibration study. Runs offline on the synthetic
+# GAIA-style fixture; point benchmark_config at a locally pinned GAIA export to run for real.
+name: gaia_multirun_v1
+benchmark_config: configs/benchmarks/gaia_fixture.yaml
+agent_config: configs/agents/example_agent.yaml
+reliability_config: configs/reliability/reliability_v1.yaml
+perturbation_config: configs/perturbations/gaia_perturbations_v1.yaml
+runs_per_task: 5
+base_seed: 2026
+matched_baseline: true
+task_slice:
+  metadata_field: level
+  allowed_values: [1, 2, 3]
+  max_tasks_per_value: 50
+  selection_seed: 7
+calibration:
+  channel: self_reported
+  n_bins: 10
+  validation_fraction: 0.5
+  target_risks: [0.1, 0.2]
+budget:
+  max_cost_usd: 0
+  max_wall_minutes: 30
+run_isolation:
+  reset_environment: true
+  cross_run_memory: false

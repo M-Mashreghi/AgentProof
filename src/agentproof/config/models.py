@@ -361,6 +361,29 @@ RESEARCH_REFERENCES: dict[str, ConfigKind] = {
 }
 
 
+class TaskSliceSpec(StrictModel):
+    """Pre-specified task slice: chosen from task metadata and ids, never from results."""
+
+    metadata_field: Identifier | None = None
+    allowed_values: list[str | int] = []
+    max_tasks_per_value: PositiveInt | None = None
+    selection_seed: Annotated[int, Field(ge=0)] = 0
+    split: Identifier = "default"
+
+    @model_validator(mode="after")
+    def _shape(self) -> TaskSliceSpec:
+        if self.allowed_values and self.metadata_field is None:
+            raise ValueError("allowed_values needs a metadata_field")
+        return self
+
+
+class CalibrationStudySpec(StrictModel):
+    channel: ConfidenceChannel = Field(strict=False)
+    n_bins: PositiveInt = 10
+    validation_fraction: Annotated[float, Field(gt=0, lt=1, strict=False)] = 0.5
+    target_risks: list[Annotated[float, Field(ge=0, le=1, strict=False)]] = []
+
+
 class ResearchConfig(StrictModel):
     name: Identifier
     benchmark_config: RepoPath
@@ -375,6 +398,9 @@ class ResearchConfig(StrictModel):
     matched_baseline: bool | None = None
     matched_conditions: bool | None = None
     report_cost_latency_overhead: bool | None = None
+    task_slice: TaskSliceSpec | None = None
+    calibration: CalibrationStudySpec | None = None
+    base_seed: Annotated[int, Field(ge=0)] = 0
 
     @model_validator(mode="after")
     def _study_shape(self) -> ResearchConfig:

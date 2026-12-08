@@ -1,0 +1,13 @@
+# Valid perturbation policy for GAIA-style question answering: GAIA tasks have a single
+# question and no structured inputs or tool responses, so only instruction-level
+# semantics-preserving families apply. Semantics-changing variants are disabled.
+version: 1
+semantics_preserving:
+  - prompt_paraphrase
+  - add_irrelevant_context
+  - harmless_format_change
+structural: []
+semantics_changing:
+  enabled: false
+validation:
+  require_invariant_check: true
