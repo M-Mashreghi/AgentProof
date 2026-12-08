@@ -33,3 +33,8 @@ never 0.
   distributions, averaged over run pairs (order ignored).
 - **Sequence similarity (Task 3.8)** — `reliability.sequence_similarity`: normalized
   Levenshtein and LCS similarity of observable action sequences, averaged over run pairs.
+- **Loop / retry / churn diagnostics (Task 3.9)** — `reliability.diagnostics.diagnose`:
+  longest repeated-action run (ignoring interleaved model calls), repeated identical tool
+  calls, retry chain length, tool switches/churn, and trajectory length, turned into
+  `loop`, `retry_loop`, `tool_churn`, `long_trajectory` flags by versioned thresholds.
+  Flags are diagnostics, not failure verdicts.
