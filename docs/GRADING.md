@@ -41,3 +41,12 @@ identical, and any gold values leaked into the outcome's reason/field names that
 agent did not produce itself. `tests/reliability/test_grader_quality.py` requires the
 suite to pass and shows that wrong labels, nondeterministic graders, and leaking graders
 are caught.
+
+## Benchmark / grader quality audit (Task 6.10)
+
+`agentproof.grading.audit.audit_benchmark` reports outcome-class counts and rates,
+tasks with grader errors / environment errors / ambiguous outcomes, review candidates whose
+infrastructure-error share reaches `review_threshold` (flagged, never silently dropped),
+invalid tasks with reasons, environment reset failures, grader quality-suite status and label
+coverage, and verified-subset status (`verified`, `partial`, `unverified`) with unverified task
+ids. `clean` is true only when none of these problems are present.

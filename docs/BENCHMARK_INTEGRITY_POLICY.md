@@ -21,3 +21,9 @@ deterministic testing, but the agent adapter receives only the configured
 
 This separation is enforced by the release validator for configured JSONL task
 sources.
+
+## Quality audit (Task 6.10)
+
+Every reported study should include `grading.audit.audit_benchmark` output: infrastructure
+errors, ambiguous outcomes, invalid tasks, reset failures, grader quality status, and
+verified-subset status stay visible next to agent metrics.
