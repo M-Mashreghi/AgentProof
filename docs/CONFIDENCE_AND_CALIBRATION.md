@@ -25,3 +25,9 @@ Failure predictor features may include tool errors, repeated actions, plan chang
   agent attempts on one typed channel (mixed channels are rejected; missing confidence is
   counted); Brier score, equal-width reliability bins (count, mean confidence, success
   rate), ECE-style weighted gap with its bin count, maximum gap, and overconfidence.
+- **AUROC (Task 4.3)** — `agentproof.reliability.discrimination.auroc`: exact
+  Mann–Whitney AUROC with ties as 1/2; degenerate samples (no samples / no successes /
+  no failures) return `None` with an explicit status.
+- **AUROC (Task 4.3)** — `agentproof.reliability.discrimination.auroc`: exact
+  Mann–Whitney AUROC with ties as 1/2; degenerate samples (no samples / no successes /
+  no failures) return `None` with an explicit status.
