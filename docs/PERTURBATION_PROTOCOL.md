@@ -24,3 +24,8 @@ Validate invariants before evaluation.
 - **Prompt paraphrases (Task 4.6)** — `perturbations.paraphrase.TemplateParaphrase` (v1):
   deterministic seed-selected synonym and framing rules; numbers, ids (e.g. `C-42`), and
   quoted strings are protected and any variant that alters them is rejected.
+- **Structural perturbations (Task 4.7)** — `perturbations.structural`: seeded reordering
+  of independent input fields, optional metadata insertion under new keys, whitespace/
+  bullet formatting with the same word sequence, and declared field renames
+  (`metadata.schema_mapping`). Use only with adapters declaring
+  `structural_perturbation`.
