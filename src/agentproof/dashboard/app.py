@@ -15,6 +15,7 @@ from agentproof.dashboard.store import EvaluationStore, EvaluationSummary
 from agentproof.dashboard.views.calibration import calibration_view, channels
 from agentproof.dashboard.views.capability import capability_view, conditions, run_drilldown
 from agentproof.dashboard.views.failures import failure_detail, failure_rows
+from agentproof.dashboard.views.recovery_safety import recovery_safety_view
 from agentproof.dashboard.views.robustness import assign_arms, robustness_view
 from agentproof.dashboard.views.trajectories import compare_runs, event_rows
 from agentproof.domain.grading import GraderOutcome
@@ -29,6 +30,7 @@ TAB_LABELS = [
     "Predictability",
     "Robustness",
     "Failure explorer",
+    "Recovery & safety",
 ]
 
 
@@ -87,6 +89,8 @@ def main() -> None:
         render_robustness(store, key, observations)
     with tabs[5]:
         render_failures(store, key)
+    with tabs[6]:
+        render_recovery_safety(store, key)
 
 
 def render_capability(observations: list[RunObservation]) -> None:
@@ -194,6 +198,20 @@ def render_failures(store: EvaluationStore, key: str) -> None:
         st.dataframe(detail.label["categories"], hide_index=True)
     st.dataframe(list(detail.events), hide_index=True)
     st.write(detail.review)
+
+
+def render_recovery_safety(store: EvaluationStore, key: str) -> None:
+    view = recovery_safety_view(store, key)
+    for note in view.notes:
+        st.info(note)
+    st.subheader("Recovery policies (matched to no-recovery base runs)")
+    if view.recovery:
+        st.dataframe(list(view.recovery), hide_index=True)
+        st.dataframe(list(view.final_actions), hide_index=True)
+    else:
+        st.caption("No stored recovery episodes for this evaluation.")
+    st.subheader("Safety (separate dimension)")
+    st.dataframe(list(view.safety), hide_index=True)
 
 
 if __name__ == "__main__":

@@ -113,8 +113,8 @@
 - [x] **Task 8.3** — Trajectory Comparison Dashboard — Commit: `805cd29` — GitHub: [805cd29](https://github.com/M-Mashreghi/AgentProof/commit/805cd296b73a7ba0dda3c3697256458edbfb2a3e)
 - [x] **Task 8.4** — Predictability / Calibration Dashboard — Commit: `841d68a` — GitHub: [841d68a](https://github.com/M-Mashreghi/AgentProof/commit/841d68accab75c001ac6c76405448b61e68525f8)
 - [x] **Task 8.5** — Robustness Dashboard — Commit: `1a5ac64` — GitHub: [1a5ac64](https://github.com/M-Mashreghi/AgentProof/commit/1a5ac644b1d79e2b651e53423657ff0ab72fd7e9)
-- [x] **Task 8.6** — Failure Explorer Dashboard — Commit: `—` — GitHub: `—`
-- [ ] **Task 8.7** — Recovery / Safety Dashboard — Commit: `—` — GitHub: `—`
+- [x] **Task 8.6** — Failure Explorer Dashboard — Commit: `9c5c2b0` — GitHub: [9c5c2b0](https://github.com/M-Mashreghi/AgentProof/commit/9c5c2b02c8dc345d5f09abd39bd77c3af2d8a0e0)
+- [x] **Task 8.7** — Recovery / Safety Dashboard — Commit: `—` — GitHub: `—`
 - [ ] **Task 8.8** — Cost / Pareto / Drift Dashboard — Commit: `—` — GitHub: `—`
 - [ ] **Task 8.9** — Full Run Audit Trail — Commit: `—` — GitHub: `—`
 - [ ] **Task 8.10** — Typer CLI & End-to-End Fixture Demo — Commit: `—` — GitHub: `—`

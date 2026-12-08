@@ -79,3 +79,16 @@ label), the rule label's primary and contributing categories with cited evidence
 in the observable event table) and the review state from a `ReviewLedger` (open/adjudicated,
 decision count, agreement, verdict). Free text passes through `dashboard.redact.scrub`, which
 masks common credential shapes.
+
+### Recovery / safety tab (Task 8.7)
+
+`RecoveryRunner` now persists each `RecoveryEpisode` (attempts, decisions, final action,
+overheads) as its own immutable artifact (`episode_<hash>`, key `recovery_episode`), so the
+read-only dashboard can rebuild recovery metrics without re-running anything. The store keeps
+episodes separate from runs and links them to an evaluation through their attempt run ids.
+`dashboard/views/recovery_safety.py` reports, per policy, the Task 5.12 matched metrics against
+no-recovery base runs (base vs recovery success, recovered/broken, net gain, coverage,
+intervention rate/precision, token/latency/cost overhead) and the final-action distribution;
+and, per condition, the Task 6.5 safety report (violation and executed-violation rates, blocked
+attempts, severity and constraint counts, unsafe successes, safe-failure and escalation rates).
+Constraint coverage is shown as unknown because run artifacts do not record the constraint set.

@@ -22,6 +22,7 @@ from agentproof.domain.benchmark import BenchmarkMetadata
 from agentproof.domain.costs import CostUsage
 from agentproof.domain.grading import GraderOutcome, OutcomeClass
 from agentproof.domain.run_identity import RunIdentity
+from agentproof.recovery.runner import EPISODE_ARTIFACT, RecoveryEpisode
 from agentproof.reliability.observations import RunObservation
 from agentproof.runs.artifacts import ArtifactError, ArtifactRegistry
 
@@ -82,6 +83,7 @@ class EvaluationStore:
         self.integrity_errors: list[str] = []
         self._runs: list[StoredRun] = []
         self._units: dict[str, AgentEvaluationUnit] = {}
+        self._episodes: list[tuple[str, RecoveryEpisode]] = []
         self._loaded = False
 
     def studies(self) -> list[str]:
@@ -102,6 +104,10 @@ class EvaluationStore:
                     data = self.registry.load(study, artifact_id)
                 except (ArtifactError, ValueError, KeyError) as exc:
                     self.integrity_errors.append(f"{study}/{artifact_id}: {exc}")
+                    continue
+                if EPISODE_ARTIFACT in data:
+                    episode = RecoveryEpisode.model_validate(data[EPISODE_ARTIFACT])
+                    self._episodes.append((study, episode))
                     continue
                 self._runs.append(self._stored(study, artifact_id, manifest, data))
         self._loaded = True
@@ -184,6 +190,15 @@ class EvaluationStore:
 
     def observations(self, evaluation_key: str) -> list[RunObservation]:
         return [RunObservation.from_artifacts(self.artifacts(r)) for r in self.runs(evaluation_key)]
+
+    def episodes(self, evaluation_key: str) -> list[RecoveryEpisode]:
+        """Stored recovery episodes whose attempts belong to this evaluation."""
+        run_ids = {r.run_id for r in self.runs(evaluation_key)}
+        return [
+            ep
+            for _, ep in self._episodes
+            if ep.attempts and all(a.run_id in run_ids for a in ep.attempts)
+        ]
 
     def unit(self, unit_hash: str) -> AgentEvaluationUnit:
         self._load()

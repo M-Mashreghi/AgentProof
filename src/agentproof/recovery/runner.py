@@ -21,7 +21,7 @@ from collections.abc import Callable
 from decimal import Decimal
 
 from agentproof.agents.base import AgentAdapter
-from agentproof.domain.base import DomainModel
+from agentproof.domain.base import DomainModel, sha256_hex
 from agentproof.domain.grading import GraderOutcome
 from agentproof.domain.run_identity import derive_seed
 from agentproof.recovery.base import (
@@ -72,6 +72,18 @@ class RecoveryEpisode(DomainModel):
     cost_overhead_usd: Decimal | None
 
 
+EPISODE_ARTIFACT = "recovery_episode"
+
+
+def episode_artifact_id(episode: RecoveryEpisode) -> str:
+    return (
+        "episode_"
+        + sha256_hex(
+            [episode.task_id, episode.base_seed, episode.repeat_index, episode.recovery_id]
+        )[:24]
+    )
+
+
 class RecoveryRunner:
     def __init__(
         self,
@@ -81,12 +93,25 @@ class RecoveryRunner:
         *,
         faults_on_retry: bool = False,
         risk_fn: RiskFn | None = None,
+        persist_episodes: bool = True,
     ) -> None:
+        self.persist_episodes = persist_episodes
         self.orchestrator = orchestrator
         self.agent_factory = agent_factory
         self.policy = policy
         self.faults_on_retry = faults_on_retry
         self.risk_fn = risk_fn
+
+    def _persist(self, episode: RecoveryEpisode, records: list[RunRecord]) -> None:
+        """Store the episode (decisions included) as its own immutable artifact."""
+        orch = self.orchestrator
+        orch.registry.write_run(
+            orch.study_id,
+            episode_artifact_id(episode),
+            {EPISODE_ARTIFACT: episode},
+            code_commit=orch.code_commit,
+            created_at=records[-1].trajectory.ended_at,
+        )
 
     def run(self, base: RunRequest) -> tuple[RecoveryEpisode, tuple[RunRecord, ...]]:
         public = self.orchestrator.adapter.task_context(base.task_id)
@@ -144,30 +169,33 @@ class RecoveryRunner:
 
         first, final = evidence_list[0], evidence_list[-1]
         total_cost = attempts_cost(evidence_list)
-        return (
-            RecoveryEpisode(
-                task_id=base.task_id,
-                base_seed=base.seed,
-                repeat_index=base.repeat_index,
-                policy_id=self.policy.policy_id,
-                recovery_id=recovery_id,
-                attempts=tuple(attempts),
-                final_action=attempts[-1].decision.action,
-                final_attempt_index=final.attempt_index,
-                first_outcome=records[0].outcome,
-                final_outcome=records[-1].outcome,
-                interventions=interventions,
-                total_tokens=sum(a.tokens for a in evidence_list),
-                total_wall_time_s=sum(a.wall_time_s for a in evidence_list),
-                total_tool_calls=sum(a.tool_calls for a in evidence_list),
-                total_cost_usd=total_cost,
-                token_overhead=sum(a.tokens for a in evidence_list) - first.tokens,
-                latency_overhead_s=sum(a.wall_time_s for a in evidence_list) - first.wall_time_s,
-                cost_overhead_usd=(
-                    total_cost - first.cost_usd
-                    if total_cost is not None and first.cost_usd is not None
-                    else None
-                ),
+        episode = RecoveryEpisode(
+            task_id=base.task_id,
+            base_seed=base.seed,
+            repeat_index=base.repeat_index,
+            policy_id=self.policy.policy_id,
+            recovery_id=recovery_id,
+            attempts=tuple(attempts),
+            final_action=attempts[-1].decision.action,
+            final_attempt_index=final.attempt_index,
+            first_outcome=records[0].outcome,
+            final_outcome=records[-1].outcome,
+            interventions=interventions,
+            total_tokens=sum(a.tokens for a in evidence_list),
+            total_wall_time_s=sum(a.wall_time_s for a in evidence_list),
+            total_tool_calls=sum(a.tool_calls for a in evidence_list),
+            total_cost_usd=total_cost,
+            token_overhead=sum(a.tokens for a in evidence_list) - first.tokens,
+            latency_overhead_s=sum(a.wall_time_s for a in evidence_list) - first.wall_time_s,
+            cost_overhead_usd=(
+                total_cost - first.cost_usd
+                if total_cost is not None and first.cost_usd is not None
+                else None
             ),
+        )
+        if self.persist_episodes:
+            self._persist(episode, records)
+        return (
+            episode,
             tuple(records),
         )

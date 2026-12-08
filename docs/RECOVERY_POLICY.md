@@ -64,3 +64,10 @@ Compare matched task conditions. Recovery systems receive no gold answers. Repor
   intervention rate, intervention precision (offline, from grades) and unnecessary
   interventions, and mean token/latency/cost overhead vs. base (cost `None` when unknown).
   Non-attempt pairs are excluded and unmatched runs counted.
+
+## Stored episodes (Task 8.7)
+
+`RecoveryRunner(persist_episodes=True)` (default) writes every episode as an immutable artifact
+(`episode_<sha256(task, base seed, repeat, recovery id)[:24]>` with key `recovery_episode`) next
+to the attempt runs. Episodes contain decisions and guidance produced from allowed evidence only;
+they never contain gold answers.
