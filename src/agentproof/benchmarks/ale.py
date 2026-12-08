@@ -73,6 +73,7 @@ def assert_publishable(access_tier: str) -> None:
 class ALEAdapter(ExternalBenchmarkAdapter):
     adapter_id = "ale"
     adapter_version = 1
+    declares_write_tools = True
     supported_capabilities = frozenset(
         {
             Capability.ENVIRONMENT_SNAPSHOT,

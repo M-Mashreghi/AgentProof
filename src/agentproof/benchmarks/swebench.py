@@ -370,6 +370,7 @@ class SweWorkspace(Environment):
 class SweBenchAdapter(FileTaskAdapter):
     adapter_id = "swebench"
     adapter_version = 1
+    declares_write_tools = True
     supported_capabilities = frozenset(
         {
             Capability.DETERMINISTIC_RESET,

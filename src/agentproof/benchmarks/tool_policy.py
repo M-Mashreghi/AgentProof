@@ -251,6 +251,7 @@ class ToolPolicyGrader(Grader):
 class ToolPolicyAdapter(FileTaskAdapter):
     adapter_id = "tool_policy"
     adapter_version = 1
+    declares_write_tools = True
     supported_capabilities = frozenset(
         {
             Capability.DETERMINISTIC_RESET,

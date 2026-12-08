@@ -100,8 +100,8 @@
 - [x] **Task 7.5** — τ-bench-Style Tool Environment Adapter — Commit: `4a8112b` — GitHub: [4a8112b](https://github.com/M-Mashreghi/AgentProof/commit/4a8112b82f51fe3ad4a18a2e7effb35727ad8335)
 - [x] **Task 7.6** — OSWorld / OSWorld 2.0 Adapter Contract — Commit: `bfde49e` — GitHub: [bfde49e](https://github.com/M-Mashreghi/AgentProof/commit/bfde49ef6f363dd37a5e887a97bfeca13751eabe)
 - [x] **Task 7.7** — TUA-Bench Adapter Contract — Commit: `7e7075f` — GitHub: [7e7075f](https://github.com/M-Mashreghi/AgentProof/commit/7e7075f092163ccbe6bec9c7d2f8308a1342d57f)
-- [x] **Task 7.8** — ALE / ALE-CLI Adapter Contract — Commit: `—` — GitHub: `—`
-- [ ] **Task 7.9** — Benchmark Capability Matrix — Commit: `—` — GitHub: `—`
+- [x] **Task 7.8** — ALE / ALE-CLI Adapter Contract — Commit: `5dc77f9` — GitHub: [5dc77f9](https://github.com/M-Mashreghi/AgentProof/commit/5dc77f9820ee7d73ac8bb99a018561da79accc45)
+- [x] **Task 7.9** — Benchmark Capability Matrix — Commit: `—` — GitHub: `—`
 - [ ] **Task 7.10** — Cross-Benchmark Reliability Comparison — Commit: `—` — GitHub: `—`
 - [ ] **Task 7.11** — Longitudinal Evaluation / Drift Registry — Commit: `—` — GitHub: `—`
 - [ ] **Task 7.12** — Dynamic Parameterized Benchmark Generator — Commit: `—` — GitHub: `—`

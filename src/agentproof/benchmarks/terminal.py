@@ -61,6 +61,7 @@ SHELL_TOOL = ToolSpec(
 class TerminalBenchAdapter(ExternalBenchmarkAdapter):
     adapter_id = "terminal"
     adapter_version = 1
+    declares_write_tools = True
     supported_capabilities = frozenset(
         {
             Capability.ENVIRONMENT_SNAPSHOT,

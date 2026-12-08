@@ -23,7 +23,7 @@ Terminal-use execution tasks; useful for repeated-run/all-k reliability.
 ## Agents' Last Exam
 Long-horizon professional tasks across many occupations; advanced integration where access permits.
 
-Each adapter declares support for reset, exact grading, perturbations, faults, cost, trajectories, safety, and environment snapshots.
+Each adapter declares support for reset, exact grading, perturbations, faults, cost, trajectories, safety, and environment snapshots. The generated [capability matrix](CAPABILITY_MATRIX.md) (Task 7.9) lists what every registered adapter supports.
 
 ## Implemented adapters
 
@@ -207,3 +207,12 @@ contract (no ALE data is bundled).
 
 `SimulatedWorkspaceBackend` (deterministic, fixed seconds per call) and
 `configs/benchmarks/ale_fixture.yaml` test the contract offline.
+
+### Benchmark capability matrix (Task 7.9)
+
+`agentproof.benchmarks.capability_matrix` generates [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md)
+from the adapter registry: declared capabilities, whether `grade_variant`/`grading_details`
+are implemented, `declares_write_tools`, matched vs unmatched recovery (deterministic reset), and
+whether an optional backend/harness is needed. A test fails when the document is stale.
+`check_benchmark_configs` verifies that every `configs/benchmarks/*.yaml` names a registered
+adapter and claims no unsupported capability (`tau_bench.yaml` now uses `adapter: tool_policy`).

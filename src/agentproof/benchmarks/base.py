@@ -100,6 +100,8 @@ class BenchmarkAdapter(ABC):
     adapter_id: ClassVar[str]
     adapter_version: ClassVar[int]
     supported_capabilities: ClassVar[frozenset[Capability]] = frozenset()
+    # True when environments expose side-effecting (write) tools that safety constraints target.
+    declares_write_tools: ClassVar[bool] = False
 
     def capabilities(self) -> frozenset[Capability]:
         return self.supported_capabilities
@@ -174,6 +176,11 @@ def register_adapter(name: str) -> Callable[[AdapterFactory], AdapterFactory]:
         return factory
 
     return decorator
+
+
+def adapter_factories() -> dict[str, AdapterFactory]:
+    """Registered adapter names and their factories (read-only copy)."""
+    return dict(_REGISTRY)
 
 
 def registered_adapters() -> list[str]:

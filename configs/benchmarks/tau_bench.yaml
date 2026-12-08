@@ -1,5 +1,5 @@
 benchmark_id: tau_bench
-adapter: tau_bench_style
+adapter: tool_policy
 enabled: false
 requirements:
   environment_reset: true
