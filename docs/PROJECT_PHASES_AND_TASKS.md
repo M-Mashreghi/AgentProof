@@ -2118,7 +2118,7 @@ Every task must preserve benchmark integrity, independent repeated runs, hidden-
 ---
 ### Task 9.4: Baseline-vs-Candidate Paired Diff Engine
 
-**Status:** `[ ]` Not Started  
+**Status:** `[x]` Completed\
 **Depends on:** `3.11, 4.12, 9.3`
 
 **Task Contract**
@@ -2127,14 +2127,14 @@ Every task must preserve benchmark integrity, independent repeated runs, hidden-
 - Never hide regressions behind one weighted score.
 
 **Definition of Done**
-- [ ] Implementation exists.
-- [ ] Relevant tests pass.
-- [ ] Compatibility/matching checks pass.
-- [ ] Docs/task status are synchronized.
-- [ ] `git diff --check` passes.
-- [ ] Dedicated `task(9.4): ...` commit exists.
-- [ ] Push is verified when `origin` exists.
-- [ ] Claude stops before next task.
+- [x] Implementation exists.
+- [x] Relevant tests pass.
+- [x] Compatibility/matching checks pass.
+- [x] Docs/task status are synchronized.
+- [x] `git diff --check` passes.
+- [x] Dedicated `task(9.4): ...` commit exists.
+- [x] Push is verified when `origin` exists.
+- [x] Claude stops before next task.
 
 ---
 ### Task 9.5: Release Gate Policy Engine

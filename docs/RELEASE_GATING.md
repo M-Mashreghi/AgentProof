@@ -54,3 +54,30 @@ A gate can require both a magnitude threshold and statistical evidence, but the 
   existing version with different content. `load_golden_set` re-verifies the hash.
 - `contamination_warnings(set, corpus)` flags exact or ≥50% word-5-gram overlap
   between a case instruction and any training / prompt-tuning / few-shot text.
+
+## Paired diff engine (Task 9.4)
+
+`agentproof.gates.diff.paired_diff(baseline, candidate)` takes two `SideEvidence`
+records (benchmark metadata, clean condition key, `RunObservation`s, optional
+golden-set hash, pricing table id, per-task critical safety violations, per-task
+recovery success) and returns a `PairedDiff`:
+
+- **Compatibility first.** Different benchmark/adapter/environment/grader versions,
+  golden-set hash, clean condition, perturbation/fault condition schedule, or
+  runs-per-cell policy make the diff `compatible=False` with explicit
+  `not_evaluable_reasons`; every metric is then `not_evaluable`.
+- **Matched cells only.** Metrics use the intersection of `(task, condition)` cells;
+  `coverage` lists matched / baseline-only / candidate-only tasks.
+- **Separate dimensions.** `success_rate` (clean), `all_k` (clean; cells with
+  grader/environment errors are not evaluable), `robustness` (non-clean conditions),
+  `recovery`, `infra_error_rate`, `new_critical_safety_violations`,
+  `cost_per_success` (relative; unknown cost or different pricing tables →
+  not evaluable), `p95_latency` (relative). Percentage-point metrics carry a
+  deterministic task-level bootstrap CI of paired task deltas.
+- **Task deltas.** Each matched task records success delta, all-k flip, and new
+  critical safety violations; `regressed_tasks` lists every task that got worse even
+  when the aggregate is flat.
+- `metric_values()` exposes gate-facing names (`success_rate_delta_pp`,
+  `all_k_delta_pp`, `robustness_delta_pp`, `new_critical_safety_violations`,
+  `cost_per_success_relative_change`, `p95_latency_relative_change`, `task_coverage`, ...),
+  with `None` for anything not evaluable.
