@@ -65,8 +65,8 @@
 
 - [x] **Task 5.1** — Failure Evidence / Taxonomy Model — Commit: `54810ce` — GitHub: [54810ce](https://github.com/M-Mashreghi/AgentProof/commit/54810ce9829dd47feb7856fe6250d1fd1825a140)
 - [x] **Task 5.2** — Rule-Based Failure Diagnostics — Commit: `b17e5dc` — GitHub: [b17e5dc](https://github.com/M-Mashreghi/AgentProof/commit/b17e5dcd79b76c0567932d08f972adac0a9d18bb)
-- [x] **Task 5.3** — Optional LLM-Assisted Failure Classifier — Commit: `—` — GitHub: `—`
-- [ ] **Task 5.4** — Human Review / Adjudication Schema — Commit: `—` — GitHub: `—`
+- [x] **Task 5.3** — Optional LLM-Assisted Failure Classifier — Commit: `17c5919` — GitHub: [17c5919](https://github.com/M-Mashreghi/AgentProof/commit/17c5919b0b3a6ab196e822970bf020e8c7baa66d)
+- [x] **Task 5.4** — Human Review / Adjudication Schema — Commit: `—` — GitHub: `—`
 - [ ] **Task 5.5** — Partial-Trajectory Failure-Prediction Features — Commit: `—` — GitHub: `—`
 - [ ] **Task 5.6** — Offline Failure Predictor Baseline — Commit: `—` — GitHub: `—`
 - [ ] **Task 5.7** — Checkpointed Risk Estimation — Commit: `—` — GitHub: `—`

@@ -50,3 +50,12 @@ Classification cites trajectory event ids. LLM-assisted classification is option
   (hallucinated success, constraint violation, grader/environment), or the rule label
   disagrees. Prompt and response hashes are recorded; `review_queue` orders flagged cases
   high-impact first, then lowest confidence.
+- **Human review / adjudication (Task 5.4)** — `agentproof.failures.review` (schema v1).
+  `ReviewLedger` keeps automatic suggestions (rule / LLM labels) separate from human
+  `ReviewerDecision`s; human results are new `source=human` labels and never overwrite the
+  automatic record or the automatic grader outcome. Items cover failure labels and
+  ambiguous/contested grading outcomes. `blinded_view` shows only the task id and redacted
+  trajectory (no condition ids, agent-unit hash, or suggestions); the ledger can require
+  blinded decisions (default) and a minimum number of independent reviewers (default 2).
+  Unanimous decisions become `confirmed`; disagreement requires an adjudicator who is not one
+  of the reviewers (`adjudicated`). Agreement rate and all decisions are recorded.
