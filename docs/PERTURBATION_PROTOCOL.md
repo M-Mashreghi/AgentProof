@@ -34,3 +34,12 @@ Validate invariants before evaluation.
   `inputs.context_notes` key. Bank sentences carry no numbers/ids/quoted strings and any
   sentence sharing a word with the task is filtered out, so required information and grader
   truth are unchanged; the original text is kept verbatim.
+- **Invariant validator (Task 4.9)** — `perturbations.invariants.validate_variant` (v1)
+  returns an `InvariantReport` with named violations; `admit(reports)` raises
+  `InvariantError` if any variant is blocked. Checks: provenance (task ref, gold ref,
+  benchmark metadata), declared vs real `changed_fields`, a family-specific semantic check
+  (families without a context-level check are blocked), grader-state rules, an optional
+  deterministic reference check (reference still passes preserving variants and must fail
+  semantics-changing ones; grading is repeated to confirm determinism), and optional
+  same-seed regeneration. Reports carry benchmark/environment/adapter/grader versions,
+  grader fingerprint, and gold hash, never gold values.
