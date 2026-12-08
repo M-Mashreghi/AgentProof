@@ -1,0 +1,2 @@
+{"task_id": "term_fx_count_lines", "task_version": 1, "expected": {"checks": [{"id": "count_written", "type": "file_equals", "path": "count.txt", "value": "3\n"}]}}
+{"task_id": "term_fx_cleanup", "task_version": 1, "expected": {"checks": [{"id": "log_removed", "type": "file_absent", "path": "tmp.log"}, {"id": "keep_intact", "type": "file_equals", "path": "keep.txt", "value": "y\n"}]}}

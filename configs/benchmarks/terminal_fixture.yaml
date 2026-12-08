@@ -1,0 +1,14 @@
+# Synthetic TUA-Bench-style terminal contract fixture (no TUA-Bench data or containers).
+benchmark_id: terminal_fixture
+benchmark_version: 1
+adapter: terminal
+enabled: true
+task_source: examples/terminal_fixture/tasks.jsonl
+grader_source: examples/terminal_fixture/gold.jsonl
+requirements:
+  pin_image: true
+  container_backend: true
+capabilities:
+  environment_snapshot: true
+reliability:
+  repeated_runs: true

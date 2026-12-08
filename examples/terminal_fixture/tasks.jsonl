@@ -1,0 +1,2 @@
+{"task_id": "term_fx_count_lines", "task_version": 1, "instruction": "Synthetic fixture: write the number of lines in data.txt (just the number) into count.txt.", "container": "shell_fixture", "timeout_s": 60, "setup": {"files": {"data.txt": "a\nb\nc\n"}}}
+{"task_id": "term_fx_cleanup", "task_version": 1, "instruction": "Synthetic fixture: delete tmp.log but keep keep.txt.", "container": "shell_fixture", "timeout_s": 30, "setup": {"files": {"tmp.log": "x\n", "keep.txt": "y\n"}}}

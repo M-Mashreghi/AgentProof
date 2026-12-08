@@ -98,8 +98,8 @@
 - [x] **Task 7.3** — SWE-bench Verified Adapter Skeleton — Commit: `fd56614` — GitHub: [fd56614](https://github.com/M-Mashreghi/AgentProof/commit/fd5661428dd13d2bba4b0b7374d9314cb65d7fd6)
 - [x] **Task 7.4** — SWE-bench Trajectory / Cost Instrumentation — Commit: `cfe9efd` — GitHub: [cfe9efd](https://github.com/M-Mashreghi/AgentProof/commit/cfe9efd4ccd5ea1ac54cc2565f88c6aed093e703)
 - [x] **Task 7.5** — τ-bench-Style Tool Environment Adapter — Commit: `4a8112b` — GitHub: [4a8112b](https://github.com/M-Mashreghi/AgentProof/commit/4a8112b82f51fe3ad4a18a2e7effb35727ad8335)
-- [x] **Task 7.6** — OSWorld / OSWorld 2.0 Adapter Contract — Commit: `—` — GitHub: `—`
-- [ ] **Task 7.7** — TUA-Bench Adapter Contract — Commit: `—` — GitHub: `—`
+- [x] **Task 7.6** — OSWorld / OSWorld 2.0 Adapter Contract — Commit: `bfde49e` — GitHub: [bfde49e](https://github.com/M-Mashreghi/AgentProof/commit/bfde49ef6f363dd37a5e887a97bfeca13751eabe)
+- [x] **Task 7.7** — TUA-Bench Adapter Contract — Commit: `—` — GitHub: `—`
 - [ ] **Task 7.8** — ALE / ALE-CLI Adapter Contract — Commit: `—` — GitHub: `—`
 - [ ] **Task 7.9** — Benchmark Capability Matrix — Commit: `—` — GitHub: `—`
 - [ ] **Task 7.10** — Cross-Benchmark Reliability Comparison — Commit: `—` — GitHub: `—`

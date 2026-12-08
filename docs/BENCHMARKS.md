@@ -171,3 +171,18 @@ missing backend raises an `AdapterError` naming it as an optional dependency.
 `GuiObservation` records with screenshot/accessibility-tree hashes, never raw pixels.
 `SimulatedDesktopBackend` (a toy offline text editor) tests the contract with
 `configs/benchmarks/osworld_fixture.yaml`; it is not OSWorld and contains no OSWorld data.
+
+### TUA-Bench terminal adapter contract (`adapter: terminal`, Task 7.7)
+
+`TerminalBenchAdapter` is an optional terminal-use integration on the external-backend
+contract. It requires `requirements.pin_image` and `reliability.repeated_runs`; every task's
+public `container` must equal the backend's pinned image id and declare a positive `timeout_s`.
+The only tool is `shell_exec(command)` → `{stdout, stderr, exit_code}` (output truncated to 4000
+characters). Grading is execution-based on the final container state.
+
+`terminal_reliability(observations, ks)` reports per task pass@1, pass^k (all-k) and the
+all-runs indicator from independent repeated runs, excluding environment/grader errors from
+attempts — terminal tasks are often flaky, so single-run accuracy alone is never reported.
+`SimulatedShellBackend` is an offline in-memory sandbox shell (unknown commands exit 127) with an
+optional seeded transient-failure rate; fixture: `configs/benchmarks/terminal_fixture.yaml`. It
+is not TUA-Bench and contains no TUA-Bench data.

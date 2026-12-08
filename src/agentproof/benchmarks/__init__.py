@@ -25,12 +25,14 @@ from agentproof.benchmarks.gaia import GaiaAdapter
 from agentproof.benchmarks.osworld import OSWorldAdapter
 from agentproof.benchmarks.swebench import SweBenchAdapter
 from agentproof.benchmarks.synthetic import SyntheticBenchmarkAdapter, SyntheticEnvironment
+from agentproof.benchmarks.terminal import TerminalBenchAdapter
 from agentproof.benchmarks.tool_policy import ToolPolicyAdapter
 
 __all__ = [
     "GaiaAdapter",
     "OSWorldAdapter",
     "SweBenchAdapter",
+    "TerminalBenchAdapter",
     "ToolPolicyAdapter",
     "CustomTaskAdapter",
     "FileTaskAdapter",
