@@ -44,11 +44,11 @@
 - [x] **Task 3.9** — Loop / Retry / Tool-Churn Diagnostics — Commit: `8ff0af0` — GitHub: [8ff0af0](https://github.com/M-Mashreghi/AgentProof/commit/8ff0af01184af2480eefb54fb1a8db4d85d5b541)
 - [x] **Task 3.10** — Per-Task Reliability Profile — Commit: `d6c5d31` — GitHub: [d6c5d31](https://github.com/M-Mashreghi/AgentProof/commit/d6c5d3159e39d95df1c3af91231c0d0688f38f0d)
 - [x] **Task 3.11** — Benchmark Reliability Summary — Commit: `9322037` — GitHub: [9322037](https://github.com/M-Mashreghi/AgentProof/commit/932203734f7f39bfbfd01b9b732146008cd4baf5)
-- [x] **Task 3.12** — Deterministic Multi-Run Regression Fixture — Commit: `—` — GitHub: `—`
+- [x] **Task 3.12** — Deterministic Multi-Run Regression Fixture — Commit: `01b3d5a` — GitHub: [01b3d5a](https://github.com/M-Mashreghi/AgentProof/commit/01b3d5ad1288e035d4c4db2ab787a837c89f8b8b)
 
 ## Phase 4 — Predictability, Perturbations & Fault Robustness
 
-- [ ] **Task 4.1** — Self-Reported Confidence Protocol — Commit: `—` — GitHub: `—`
+- [x] **Task 4.1** — Self-Reported Confidence Protocol — Commit: `—` — GitHub: `—`
 - [ ] **Task 4.2** — Brier & Calibration Metrics — Commit: `—` — GitHub: `—`
 - [ ] **Task 4.3** — Success Discrimination AUROC — Commit: `—` — GitHub: `—`
 - [ ] **Task 4.4** — Risk-Coverage / Selective Prediction — Commit: `—` — GitHub: `—`
