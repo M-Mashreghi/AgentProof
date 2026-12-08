@@ -2310,13 +2310,13 @@ Every task must preserve benchmark integrity, independent repeated runs, hidden-
 
 | Phase | Tasks | Completed |
 |---|---:|---:|
-| 1 — Foundation, Benchmark Integrity & Research Protocol | 12 | 0 |
-| 2 — Benchmark / Agent Adapters, Grading & Run Orchestration | 12 | 0 |
-| 3 — Multi-Run Evaluation, Trajectories & Consistency | 12 | 0 |
-| 4 — Predictability, Perturbations & Fault Robustness | 12 | 0 |
-| 5 — Failure Analysis, Recovery & Selective Intervention | 12 | 0 |
-| 6 — Cost, Safety, Statistics & Comparative Evaluation | 12 | 0 |
-| 7 — Real Benchmark Integrations & Longitudinal Tracking | 12 | 0 |
-| 8 — Dashboard, CLI, CI/CD & Portfolio Release | 12 | 0 |
-| 9 — Production Trace Integration, Release Gating & Incident Learning | 12 | 0 |
-| **Total** | **108** | **0** |
+| 1 — Foundation, Benchmark Integrity & Research Protocol | 12 | 12 |
+| 2 — Benchmark / Agent Adapters, Grading & Run Orchestration | 12 | 12 |
+| 3 — Multi-Run Evaluation, Trajectories & Consistency | 12 | 12 |
+| 4 — Predictability, Perturbations & Fault Robustness | 12 | 12 |
+| 5 — Failure Analysis, Recovery & Selective Intervention | 12 | 12 |
+| 6 — Cost, Safety, Statistics & Comparative Evaluation | 12 | 12 |
+| 7 — Real Benchmark Integrations & Longitudinal Tracking | 12 | 12 |
+| 8 — Dashboard, CLI, CI/CD & Portfolio Release | 12 | 12 |
+| 9 — Production Trace Integration, Release Gating & Incident Learning | 12 | 12 |
+| **Total** | **108** | **108** |

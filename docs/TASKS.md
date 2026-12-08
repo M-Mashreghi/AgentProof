@@ -134,4 +134,4 @@
 - [x] **Task 9.9** — Incident Import / Redaction / Minimization Workflow — Commit: `18211b5` — GitHub: [18211b5](https://github.com/M-Mashreghi/AgentProof/commit/18211b5d6404dc14f595a189002d2b2d1a9ac772)
 - [x] **Task 9.10** — Incident-to-Eval Regression Loop — Commit: `db872a8` — GitHub: [db872a8](https://github.com/M-Mashreghi/AgentProof/commit/db872a848618435f196182b036333515d8489aca)
 - [x] **Task 9.11** — GitHub PR / CI Release-Gate Reporter — Commit: `f1e234e` — GitHub: [f1e234e](https://github.com/M-Mashreghi/AgentProof/commit/f1e234e58e5a486e06df7f0b5ac85c6625c9afb6)
-- [x] **Task 9.12** — Shadow / Canary Evaluation & Production Learning Report — Commit: `—` — GitHub: `—`
+- [x] **Task 9.12** — Shadow / Canary Evaluation & Production Learning Report — Commit: `955cece` — GitHub: [955cece](https://github.com/M-Mashreghi/AgentProof/commit/955cece2cf87820dd83b2af031653ab762541943)
