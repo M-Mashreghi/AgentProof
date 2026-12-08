@@ -40,3 +40,13 @@ Classification cites trajectory event ids. LLM-assisted classification is option
   causes. Grader/environment/ambiguous outcomes get non-agent categories; an agent failure
   with no matching rule becomes `ambiguous_unknown` with `needs_review`. Rules never read
   gold state.
+- **Optional LLM-assisted classifier (Task 5.3)** — `agentproof.failures.assisted`
+  (prompt v1). Backends implement `complete(prompt) -> str`; no networked backend ships
+  (`ScriptedBackend` is deterministic for tests). `redact_trajectory` keeps only event
+  index/type/tool/action/error type/retry index/latency and final-output keys (no values,
+  hashes, attributes, or gold). Responses must name taxonomy categories and cite existing
+  event ids; invalid responses become `ambiguous_unknown` + `needs_review`. Labels are
+  `needs_review` when confidence < `min_confidence` (0.7), the category is high-impact
+  (hallucinated success, constraint violation, grader/environment), or the rule label
+  disagrees. Prompt and response hashes are recorded; `review_queue` orders flagged cases
+  high-impact first, then lowest confidence.
