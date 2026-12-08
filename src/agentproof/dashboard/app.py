@@ -13,9 +13,10 @@ import streamlit as st
 
 from agentproof.dashboard.store import EvaluationStore, EvaluationSummary
 from agentproof.dashboard.views.capability import capability_view, conditions, run_drilldown
+from agentproof.dashboard.views.trajectories import compare_runs, event_rows
 from agentproof.reliability.observations import RunObservation
 
-TAB_LABELS = ["Integrity", "Capability & multi-run"]
+TAB_LABELS = ["Integrity", "Capability & multi-run", "Trajectory comparison"]
 
 
 def integrity_rows(summary: EvaluationSummary) -> list[dict[str, str]]:
@@ -65,6 +66,8 @@ def main() -> None:
         st.write({"outcomes": summary.outcome_counts})
     with tabs[1]:
         render_capability(observations)
+    with tabs[2]:
+        render_trajectories(observations)
 
 
 def render_capability(observations: list[RunObservation]) -> None:
@@ -80,6 +83,31 @@ def render_capability(observations: list[RunObservation]) -> None:
     st.dataframe(list(view.task_rows), hide_index=True)
     task = st.selectbox("Repeated-run drilldown", [r["task_id"] for r in view.task_rows])
     st.dataframe(run_drilldown(observations, task, condition), hide_index=True)
+
+
+def render_trajectories(observations: list[RunObservation]) -> None:
+    st.caption("Observable actions, tools, errors and resources only; no chain-of-thought.")
+    runs = {o.run_id: o for o in observations if o.trajectory is not None}
+    if len(runs) < 2:
+        st.info("Need at least two runs with trajectories.")
+        return
+    ids = sorted(runs, key=lambda r: (runs[r].task_id, runs[r].condition_key, runs[r].repeat_index))
+
+    def label(run_id: str) -> str:
+        o = runs[run_id]
+        return f"{o.task_id} · {o.condition_key} · #{o.repeat_index} · {o.outcome.value}"
+
+    left = st.selectbox("Left run", ids, format_func=label, key="traj_left")
+    right = st.selectbox("Right run", ids, index=1, format_func=label, key="traj_right")
+    cmp = compare_runs(runs[left], runs[right])
+    st.write({"edit_similarity": cmp.edit_similarity, "lcs_similarity": cmp.lcs_similarity})
+    st.dataframe(list(cmp.alignment), hide_index=True)
+    st.dataframe(list(cmp.tool_counts), hide_index=True)
+    st.dataframe(list(cmp.diagnostics), hide_index=True)
+    st.dataframe(list(cmp.resources), hide_index=True)
+    trajectory = runs[left].trajectory
+    if trajectory is not None:
+        st.dataframe(event_rows(trajectory), hide_index=True)
 
 
 if __name__ == "__main__":

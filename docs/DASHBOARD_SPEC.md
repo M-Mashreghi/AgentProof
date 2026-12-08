@@ -38,3 +38,12 @@ all-runs indicator, outcome/output agreement, distinct outputs and resource CVs 
 runs counted, never zero), a histogram of per-task success rates, and a repeated-run drilldown
 (repeat, seed, outcome, resources and a final-output hash). Environment/grader errors are shown
 as runs but are not attempts.
+
+### Trajectory comparison tab (Task 8.3)
+
+`dashboard/views/trajectories.py` compares two runs by observable behaviour only: an
+edit-distance alignment of normalized action sequences (match / substitute / insert / delete)
+with edit and LCS similarity, per-tool call counts and deltas, loop/retry diagnostics and flags,
+and resource deltas (tokens, tool calls/errors, retries, wall time, cost). Event rows show
+types, tool names, truncated argument/result hashes, error types, retry indices, latency and
+tokens — never prompts, payloads or hidden reasoning.
