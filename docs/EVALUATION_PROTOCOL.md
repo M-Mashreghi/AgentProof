@@ -30,3 +30,8 @@ Negative/null results and benchmark defects remain in the report.
   flags `test_peeking` when a selection uses or follows test-split evaluations of that kind,
   and discloses per-kind search breadth with a Bonferroni per-comparison alpha.
   `holm_adjust` gives Holm–Bonferroni adjusted p-values; `registry_hash` fingerprints the log.
+- **Stratification (Task 6.9)** — `agentproof.reliability.stratify`: a predeclared, hashed
+  `StratumSpec` over agent-visible metadata/inputs or `instruction_words` (categorical labels
+  or fixed numeric edges; result- or gold-like fields are refused). `stratify` reports per
+  stratum the task and run counts, the uniform task-mean metric, a `low_sample` flag below
+  `min_tasks`, and an `unknown` stratum for tasks missing the field.

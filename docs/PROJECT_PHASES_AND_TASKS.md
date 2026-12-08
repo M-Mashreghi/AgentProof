@@ -1457,7 +1457,7 @@ Every task must preserve benchmark integrity, independent repeated runs, hidden-
 ---
 ### Task 6.9: Task Difficulty / Length Stratification
 
-**Status:** `[ ]` Not Started  
+**Status:** `[x]` Completed\
 **Depends on:** `6.8`
 
 **Task Contract**
@@ -1466,14 +1466,14 @@ Every task must preserve benchmark integrity, independent repeated runs, hidden-
 - Add deterministic tests/fixtures and run applicable integrity checks.
 
 **Definition of Done**
-- [ ] Implementation exists.
-- [ ] Relevant tests pass.
-- [ ] Benchmark/run/reliability invariants pass where applicable.
-- [ ] Docs/task status are synchronized.
-- [ ] `git diff --check` passes.
-- [ ] Dedicated `task(6.9): ...` commit exists.
-- [ ] Push is verified when `origin` exists.
-- [ ] Claude stops before next task.
+- [x] Implementation exists.
+- [x] Relevant tests pass.
+- [x] Benchmark/run/reliability invariants pass where applicable.
+- [x] Docs/task status are synchronized.
+- [x] `git diff --check` passes.
+- [x] Dedicated `task(6.9): ...` commit exists.
+- [x] Push is verified when `origin` exists.
+- [x] Claude stops before next task.
 
 ---
 ### Task 6.10: Benchmark / Grader Quality Audit

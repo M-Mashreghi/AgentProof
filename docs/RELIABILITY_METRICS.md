@@ -73,3 +73,8 @@ objectives (capability, consistency, cost, latency) instead of a single weighted
 
 Benchmark-level intervals use `statistics.bootstrap.bootstrap_tasks` (task resampling, runs
 nested in tasks). Run-level resampling across tasks is not used.
+
+## Stratified reporting (Task 6.9)
+
+Per-stratum metrics (`reliability.stratify`) keep task/run counts and low-sample flags;
+strata come from predeclared metadata, never from outcomes.
