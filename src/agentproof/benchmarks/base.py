@@ -20,7 +20,12 @@ from typing import Any, ClassVar
 
 from agentproof.config.models import BenchmarkCapabilities, BenchmarkConfig
 from agentproof.domain.base import DomainModel, Identifier, Sha256Hex, sha256_hex
-from agentproof.domain.benchmark import BenchmarkMetadata, PublicTaskContext, TaskRef
+from agentproof.domain.benchmark import (
+    BenchmarkMetadata,
+    HiddenGraderState,
+    PublicTaskContext,
+    TaskRef,
+)
 from agentproof.domain.grading import GraderOutcome
 from agentproof.domain.trajectory import RunTrajectory
 
@@ -125,6 +130,10 @@ class BenchmarkAdapter(ABC):
     def grade(self, submission: RunSubmission) -> GraderOutcome:
         self.require(Capability.EXACT_GRADER)
         raise NotImplementedError  # pragma: no cover - adapters declaring the grader override
+
+    def grade_variant(self, submission: RunSubmission, hidden: HiddenGraderState) -> GraderOutcome:
+        """Grade against validated gold of a semantics-changing variant (optional)."""
+        raise UnsupportedCapabilityError(f"{self.adapter_id} cannot grade semantic variants")
 
     def cleanup(self) -> None:  # noqa: B027 - optional hook, default no-op
         """Release resources held by the adapter."""

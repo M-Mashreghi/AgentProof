@@ -96,3 +96,13 @@ class FileTaskAdapter(BenchmarkAdapter):
             hidden=hidden,
             output=submission.final_output,
         )
+
+    def grade_variant(self, submission: RunSubmission, hidden: HiddenGraderState) -> GraderOutcome:
+        if hidden.ref != submission.task:
+            raise AdapterError("variant gold belongs to a different task")
+        return self.grader.grade(
+            task_id=submission.task.task_id,
+            run_id=submission.run_id,
+            hidden=hidden,
+            output=submission.final_output,
+        )

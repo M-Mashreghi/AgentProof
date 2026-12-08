@@ -43,3 +43,12 @@ Validate invariants before evaluation.
   semantics-changing ones; grading is repeated to confirm determinism), and optional
   same-seed regeneration. Reports carry benchmark/environment/adapter/grader versions,
   grader fingerprint, and gold hash, never gold values.
+- **Matched robustness study (Task 4.10)** — `evaluation.robustness.MatchedRobustnessStudy`
+  builds a `RobustnessPlan` with a `baseline` arm plus one arm per generator. All arms share
+  the same tasks and the same K run seeds per task; each (task, arm) variant has a
+  deterministic perturbation seed. Every variant must pass `validate_variant`; if any arm
+  fails for a task, that task is dropped from **all** arms (recorded in `excluded`), so arms
+  are never compared on different task subsets. `SingleRunOrchestrator(variants=plan.variant_map())`
+  serves the variant context to the agent, records the `perturbation` condition artifact, and
+  grades semantics-changing variants against their validated gold via
+  `BenchmarkAdapter.grade_variant` (gold never reaches the agent).

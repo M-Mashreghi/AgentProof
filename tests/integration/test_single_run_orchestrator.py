@@ -62,6 +62,7 @@ def test_successful_run_end_to_end(tmp_path):
         "grade",
         "cost",
         "isolation",
+        "perturbation",
     }
     assert RunTrajectory.model_validate(loaded["trajectory"]) == record.trajectory
     # Hidden gold never lands in agent-visible artifacts.

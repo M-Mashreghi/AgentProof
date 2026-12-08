@@ -83,3 +83,10 @@ cache to prove the guard works.
 `ScheduleReport` lists each request's status (`completed`, `timed_out`,
 `skipped_budget`, `isolation_violation`, `error`), all attempts, the stop reason, known
 cost, and the number of runs with unknown cost.
+
+## Perturbation artifact (Task 4.10)
+
+Every run now writes a `perturbation` artifact: the full `PerturbationCondition` for a
+perturbed run (generator/version, family, semantic class, seed, changed fields, invariant,
+grader update id), or `{"perturbation_id": "baseline"}`. The `task_context` artifact holds
+the exact variant context the agent saw. Variant gold is never written.

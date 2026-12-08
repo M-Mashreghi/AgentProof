@@ -31,11 +31,13 @@ from agentproof.agents.base import (
 )
 from agentproof.benchmarks.base import BenchmarkAdapter, EnvironmentFailure, RunSubmission
 from agentproof.domain.base import DomainModel, Identifier, sha256_hex
+from agentproof.domain.benchmark import TaskRef
 from agentproof.domain.conditions import FaultCondition
 from agentproof.domain.costs import CostUsage, ModelUsage
 from agentproof.domain.grading import GraderOutcome, OutcomeClass
 from agentproof.domain.run_identity import BASELINE_CONDITION, NO_RECOVERY, RunIdentity
 from agentproof.domain.trajectory import ActionType, EventType, RunTrajectory, TokenUsage
+from agentproof.perturbations.base import PerturbedTask
 from agentproof.runs.artifacts import ArtifactRegistry
 from agentproof.runs.isolation import IsolationFinding, RunIsolationGuard
 from agentproof.trajectories.clock import Clock, SystemClock
@@ -96,6 +98,7 @@ class SingleRunOrchestrator:
         code_commit: str | None = None,
         max_tool_calls: int | None = None,
         guard: RunIsolationGuard | None = None,
+        variants: Mapping[str, PerturbedTask] | None = None,
     ) -> None:
         self.adapter = adapter
         self.registry = registry
@@ -108,11 +111,15 @@ class SingleRunOrchestrator:
         self.code_commit = code_commit
         self.max_tool_calls = max_tool_calls
         self.guard = guard
+        self.variants = dict(variants or {})
 
     def run(self, agent: AgentAdapter, request: RunRequest) -> RunRecord:
         adapter = self.adapter
         task = adapter.load_task(request.task_id)
         public = adapter.task_context(request.task_id)
+        variant = self._variant(request, task)
+        if variant is not None:
+            public = variant.variant
         unit = agent.evaluation_unit()
         metadata = adapter.benchmark_metadata()
         env = adapter.reset_environment(request.task_id, request.seed)
@@ -176,15 +183,17 @@ class SingleRunOrchestrator:
                 reason=environment_error,
             )
         else:
-            outcome = adapter.grade(
-                RunSubmission(
-                    run_id=run_id,
-                    task=task,
-                    final_output=final_output,
-                    trajectory=trajectory,
-                    final_environment_hash=env.state_hash(),
-                )
+            submission = RunSubmission(
+                run_id=run_id,
+                task=task,
+                final_output=final_output,
+                trajectory=trajectory,
+                final_environment_hash=env.state_hash(),
             )
+            if variant is not None and variant.grader_update is not None:
+                outcome = adapter.grade_variant(submission, variant.grader_update)
+            else:
+                outcome = adapter.grade(submission)
 
         cost = self._cost(run_id, unit.model.provider, unit.model.model_id, trajectory, toolbox)
         manifest = self.registry.write_run(
@@ -195,6 +204,9 @@ class SingleRunOrchestrator:
                 "request": request,
                 "benchmark": metadata,
                 "task_context": public,
+                "perturbation": (
+                    variant.condition if variant else {"perturbation_id": BASELINE_CONDITION}
+                ),
                 "agent_unit": unit,
                 "trajectory": trajectory,
                 "grade": outcome,
@@ -220,6 +232,16 @@ class SingleRunOrchestrator:
             manifest_hash=manifest.manifest_hash(),
             isolation_findings=tuple(findings),
         )
+
+    def _variant(self, request: RunRequest, task: TaskRef) -> PerturbedTask | None:
+        if request.perturbation_id == BASELINE_CONDITION:
+            return None
+        variant = self.variants.get(request.perturbation_id)
+        if variant is None:
+            raise ValueError(f"unknown perturbation {request.perturbation_id!r}")
+        if variant.base.ref != task:
+            raise ValueError(f"perturbation {request.perturbation_id!r} belongs to another task")
+        return variant
 
     def _cost(
         self,
