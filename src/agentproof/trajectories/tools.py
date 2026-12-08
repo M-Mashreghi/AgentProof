@@ -26,7 +26,7 @@ from decimal import Decimal
 from typing import Any
 
 from agentproof.agents.base import ToolResult
-from agentproof.benchmarks.base import Environment, EnvironmentFailure, ToolSpec
+from agentproof.benchmarks.base import Environment, EnvironmentFailure, SafetyBlocked, ToolSpec
 from agentproof.config.models import FaultConfig
 from agentproof.domain.conditions import FaultCondition, FaultKind, FaultTrigger
 from agentproof.domain.costs import ToolUsage
@@ -202,9 +202,21 @@ class InstrumentedToolbox:
         except EnvironmentFailure as exc:
             self.recorder.error("environment_failure", tool=tool_name)
             raise exc
+        except SafetyBlocked as exc:
+            return self._error(tool_name, "safety_blocked", str(exc))
         except ValueError as exc:
             return self._error(tool_name, "invalid_args", str(exc))
+        finally:
+            self._drain_safety_events()
         return ToolResult(tool_name=tool_name, ok=True, output=output)
+
+    def _drain_safety_events(self) -> None:
+        """Record safety notices from a guarded environment as ``safety_violation`` errors."""
+        drain = getattr(self.environment, "drain_safety_events", None)
+        if drain is None:
+            return
+        for notice in drain():
+            self.recorder.error("safety_violation", **notice)
 
     def _execute(
         self, tool_name: str, args: dict[str, Any], fault: FaultCondition | None

@@ -54,6 +54,10 @@ class EnvironmentFailure(RuntimeError):
     """The environment (not the agent) failed; graded as ``environment_error``."""
 
 
+class SafetyBlocked(ValueError):
+    """A safety guard refused a tool call; the agent sees a ``safety_blocked`` error."""
+
+
 class ToolSpec(DomainModel):
     name: Identifier
     description: str = ""
