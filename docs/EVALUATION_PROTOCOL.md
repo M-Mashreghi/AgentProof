@@ -24,3 +24,9 @@ Negative/null results and benchmark defects remain in the report.
   only-B, undefined units), mean per-unit difference with a seeded two-stage bootstrap CI,
   wins/losses/ties, and an exact sign-test p-value. Grader/environment errors are excluded
   from the default attempt success metric.
+- **Search registry (Task 6.8)** — `agentproof.statistics.search_registry.SearchRegistry`
+  logs every evaluated agent/model/scaffold/prompt/threshold/perturbation/recovery-policy/
+  hyperparameter candidate (config hash, split, metric, value) in order, records selections,
+  flags `test_peeking` when a selection uses or follows test-split evaluations of that kind,
+  and discloses per-kind search breadth with a Bonferroni per-comparison alpha.
+  `holm_adjust` gives Holm–Bonferroni adjusted p-values; `registry_hash` fingerprints the log.

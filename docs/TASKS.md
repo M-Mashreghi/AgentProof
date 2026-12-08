@@ -84,8 +84,8 @@
 - [x] **Task 6.4** — Safety Constraint & Sandbox Guard — Commit: `15351ab` — GitHub: [15351ab](https://github.com/M-Mashreghi/AgentProof/commit/15351abe2101c1fba123bac2265a7ef183b7f7b9)
 - [x] **Task 6.5** — Safety Violation Metrics — Commit: `2789866` — GitHub: [2789866](https://github.com/M-Mashreghi/AgentProof/commit/2789866c31533f8476a364a9e7bfdd3a2dd81a7f)
 - [x] **Task 6.6** — Task-Level Bootstrap Confidence Intervals — Commit: `b84e8ba` — GitHub: [b84e8ba](https://github.com/M-Mashreghi/AgentProof/commit/b84e8bac9393dea6bd35cc28774c557ac189d1db)
-- [x] **Task 6.7** — Paired Agent / Policy Comparison — Commit: `—` — GitHub: `—`
-- [ ] **Task 6.8** — Multiple-Comparison / Search Registry — Commit: `—` — GitHub: `—`
+- [x] **Task 6.7** — Paired Agent / Policy Comparison — Commit: `8045f71` — GitHub: [8045f71](https://github.com/M-Mashreghi/AgentProof/commit/8045f71e65a393327f139b04d59cac16873a0056)
+- [x] **Task 6.8** — Multiple-Comparison / Search Registry — Commit: `—` — GitHub: `—`
 - [ ] **Task 6.9** — Task Difficulty / Length Stratification — Commit: `—` — GitHub: `—`
 - [ ] **Task 6.10** — Benchmark / Grader Quality Audit — Commit: `—` — GitHub: `—`
 - [ ] **Task 6.11** — Model-vs-Scaffold Comparison — Commit: `—` — GitHub: `—`
