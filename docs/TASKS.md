@@ -52,8 +52,8 @@
 - [x] **Task 4.2** — Brier & Calibration Metrics — Commit: `da18385` — GitHub: [da18385](https://github.com/M-Mashreghi/AgentProof/commit/da18385593b654710f6d2a6911b4a9a96e66a8de)
 - [x] **Task 4.3** — Success Discrimination AUROC — Commit: `a050655` — GitHub: [a050655](https://github.com/M-Mashreghi/AgentProof/commit/a050655b66298c747131b7682a8dd54670242b67)
 - [x] **Task 4.4** — Risk-Coverage / Selective Prediction — Commit: `0109aef` — GitHub: [0109aef](https://github.com/M-Mashreghi/AgentProof/commit/0109aef13d72e529169f20c6191704eaae85081b)
-- [x] **Task 4.5** — PerturbationGenerator Interface — Commit: `—` — GitHub: `—`
-- [ ] **Task 4.6** — Prompt Paraphrase Perturbations — Commit: `—` — GitHub: `—`
+- [x] **Task 4.5** — PerturbationGenerator Interface — Commit: `0d16219` — GitHub: [0d16219](https://github.com/M-Mashreghi/AgentProof/commit/0d16219593c19cff286c2b1f52446cc897aa1f3d)
+- [x] **Task 4.6** — Prompt Paraphrase Perturbations — Commit: `—` — GitHub: `—`
 - [ ] **Task 4.7** — Structural Input Perturbations — Commit: `—` — GitHub: `—`
 - [ ] **Task 4.8** — Distractor / Irrelevant Context Perturbations — Commit: `—` — GitHub: `—`
 - [ ] **Task 4.9** — Perturbation Invariant Validator — Commit: `—` — GitHub: `—`

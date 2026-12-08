@@ -21,3 +21,6 @@ Validate invariants before evaluation.
   task reference or nothing at all, derives `changed_fields` from the actual diff
   (including key-order-only changes), forbids grader updates for semantics-preserving
   generators, and requires new grader state for semantics-changing ones.
+- **Prompt paraphrases (Task 4.6)** — `perturbations.paraphrase.TemplateParaphrase` (v1):
+  deterministic seed-selected synonym and framing rules; numbers, ids (e.g. `C-42`), and
+  quoted strings are protected and any variant that alters them is rejected.
