@@ -190,6 +190,65 @@ def demo(
     )
 
 
+@app.command()
+def gate(
+    policy: Annotated[Path, typer.Option("--policy")] = Path("configs/gates/pr_gate.yaml"),
+    aggregates: Annotated[
+        Path | None, typer.Option("--aggregates", help="Baseline/candidate aggregate JSON.")
+    ] = None,
+    baseline_artifacts: Annotated[Path | None, typer.Option("--baseline-artifacts")] = None,
+    candidate_artifacts: Annotated[Path | None, typer.Option("--candidate-artifacts")] = None,
+    study_id: Annotated[str | None, typer.Option("--study-id")] = None,
+    clean_condition: Annotated[str, typer.Option("--clean-condition")] = (
+        "p=baseline;f=baseline;r=none"
+    ),
+    critical_task: Annotated[list[str] | None, typer.Option("--critical-task")] = None,
+    baseline_safety: Annotated[Path | None, typer.Option("--baseline-safety")] = None,
+    candidate_safety: Annotated[Path | None, typer.Option("--candidate-safety")] = None,
+    candidate: Annotated[str, typer.Option("--candidate")] = "candidate",
+    baseline: Annotated[str, typer.Option("--baseline")] = "baseline",
+    suite: Annotated[str, typer.Option("--suite")] = "default",
+    report_dir: Annotated[Path, typer.Option("--report-dir")] = Path("reports/gate"),
+    github: Annotated[bool, typer.Option("--github", help="Write GitHub Actions outputs.")] = False,
+    allow_not_evaluable: Annotated[bool, typer.Option("--allow-not-evaluable")] = False,
+) -> None:
+    """Baseline-vs-candidate release gate: exit 2 = BLOCK, 3 = evaluation failure."""
+    from agentproof.gates.runner import run_gate
+    from agentproof.reporting.github import publish_to_actions
+    from agentproof.reporting.release_report import exit_code, write_release_report
+
+    report = run_gate(
+        policy,
+        candidate=candidate,
+        baseline=baseline,
+        suite=suite,
+        aggregates=aggregates,
+        baseline_artifacts=baseline_artifacts,
+        candidate_artifacts=candidate_artifacts,
+        study_id=study_id,
+        clean_condition=clean_condition,
+        critical_tasks=tuple(critical_task or ()),
+        baseline_safety=baseline_safety,
+        candidate_safety=candidate_safety,
+    )
+    js, md = write_release_report(report, report_dir)
+    if github:
+        for line in publish_to_actions(report, fail_on_not_evaluable=not allow_not_evaluable):
+            typer.echo(line)
+    _emit(
+        {
+            "status": report.status.value,
+            "report_json": str(js),
+            "report_md": str(md),
+            "blocking_reasons": list(report.blocking_reasons),
+            "evaluation_error": report.evaluation_error,
+        }
+    )
+    code = exit_code(report, fail_on_not_evaluable=not allow_not_evaluable)
+    if code:
+        raise typer.Exit(code)
+
+
 @app.command("release-audit")
 def release_audit(
     root: Annotated[Path, typer.Option("--root", help="Repository root.")] = Path("."),

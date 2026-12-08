@@ -2265,7 +2265,7 @@ Every task must preserve benchmark integrity, independent repeated runs, hidden-
 ---
 ### Task 9.11: GitHub PR / CI Release-Gate Reporter
 
-**Status:** `[ ]` Not Started  
+**Status:** `[x]` Completed\
 **Depends on:** `8.10, 9.5`
 
 **Task Contract**
@@ -2274,14 +2274,14 @@ Every task must preserve benchmark integrity, independent repeated runs, hidden-
 - Keep provider-neutral core output so GitHub reporting is an adapter, not the gate engine itself.
 
 **Definition of Done**
-- [ ] Implementation exists.
-- [ ] Relevant tests pass.
-- [ ] PASS/WARN/BLOCK/infrastructure-exit behavior is deterministic.
-- [ ] Docs/task status are synchronized.
-- [ ] `git diff --check` passes.
-- [ ] Dedicated `task(9.11): ...` commit exists.
-- [ ] Push is verified when `origin` exists.
-- [ ] Claude stops before next task.
+- [x] Implementation exists.
+- [x] Relevant tests pass.
+- [x] PASS/WARN/BLOCK/infrastructure-exit behavior is deterministic.
+- [x] Docs/task status are synchronized.
+- [x] `git diff --check` passes.
+- [x] Dedicated `task(9.11): ...` commit exists.
+- [x] Push is verified when `origin` exists.
+- [x] Claude stops before next task.
 
 ---
 ### Task 9.12: Shadow / Canary Evaluation & Production Learning Report

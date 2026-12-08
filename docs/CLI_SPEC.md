@@ -67,3 +67,25 @@ agentproof dashboard --out data/runs                                   # prints 
 answers, private data/traces, missing license, unlisted screenshots, unmarked
 percentage claims, and version drift. Prints JSON (`passed`, `blocking`, `warnings`);
 exit `0` when nothing blocks, `4` (integrity) otherwise. See `docs/RELEASE_CHECKLIST.md`.
+
+## `agentproof gate` (Task 9.11)
+
+```bash
+# aggregate snapshot (no task-level evidence)
+agentproof gate --aggregates examples/baseline_candidate_fixture.json \
+  --policy configs/gates/pr_gate.yaml --report-dir reports/gate
+
+# immutable artifact roots (paired task diff)
+agentproof gate --baseline-artifacts data/runs/main --candidate-artifacts data/runs/pr \
+  --study-id eval --critical-task support_2 \
+  --baseline-safety safety_main.json --candidate-safety safety_pr.json \
+  --candidate pr-184 --baseline main@abc123 --suite supportops-critical --github
+```
+
+Writes `release_gate.json` (machine-readable) and `release_gate.md` (PR summary).
+Exit `0` PASS/WARN, `2` BLOCK (configured blocking rule → candidate regression),
+`3` evaluation/infrastructure failure or NOT_EVALUABLE (use
+`--allow-not-evaluable` to report it without failing). `--github` writes
+`$GITHUB_STEP_SUMMARY`, `$GITHUB_OUTPUT` (`status`, `exit_code`, `blocking_count`,
+`evaluation_failure`, `policy_hash`) and prints `::error`/`::warning` annotations; it
+makes no API calls.
