@@ -68,3 +68,8 @@ overhead against matched base runs. Dimension: recovery (overhead also feeds eco
 
 Comparisons across systems use `costs.pareto.pareto_frontier` over separately visible
 objectives (capability, consistency, cost, latency) instead of a single weighted ranking.
+
+## Uncertainty (Task 6.6)
+
+Benchmark-level intervals use `statistics.bootstrap.bootstrap_tasks` (task resampling, runs
+nested in tasks). Run-level resampling across tasks is not used.

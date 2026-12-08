@@ -10,3 +10,11 @@
 8. Economics: cost/task, cost/success, tool usage, latency.
 
 Negative/null results and benchmark defects remain in the report.
+
+## Statistics implementation (Phase 6)
+
+- **Task-level bootstrap (Task 6.6)** — `agentproof.statistics.bootstrap.bootstrap_tasks`
+  resamples tasks with replacement and, by default, each drawn task's own runs (two-stage,
+  runs stay nested in tasks), recomputes the per-task metric, averages over tasks (uniform
+  weights), and returns a seeded percentile CI. Tasks with an undefined metric are excluded
+  and listed. `bootstrap_metric` is the single-stage version for precomputed per-task values.
