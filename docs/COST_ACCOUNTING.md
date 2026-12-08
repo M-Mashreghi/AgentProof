@@ -24,3 +24,12 @@ Unknown component costs make the run total `None` (status `partial`/`unknown`).
   input is explicitly `discounted`, `same_as_input`, or `unknown`; reasoning tokens may be
   billed as output. `versioned_id` and `table_hash()` identify the snapshot. The example
   table `examples/pricing_table_example.yaml` is illustrative and contains no real prices.
+- **Cost calculator (Task 6.2)** — `agentproof.costs.calculator`: `model_cost(usage, price)`
+  prices uncached input, cached input (by declared semantics), output, and reasoning tokens
+  (included in output, priced separately, or unknown), listing every missing dimension;
+  `CostCalculator` combines date-looked-up model prices, a per-call tool/API price table
+  (unlisted tools are unknown), and an optional runtime rate per wall-clock second.
+  `model_cost_fn(...)`, `tool_prices`, and `pricing_table_id` plug into
+  `SingleRunOrchestrator`; `breakdown(cost_usage, trajectory, date)` returns per-component
+  lines, the cost of retried tool calls, the known subtotal, and the total (`None` unless all
+  components are known).
