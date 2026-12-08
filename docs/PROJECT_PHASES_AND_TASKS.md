@@ -2223,7 +2223,7 @@ Every task must preserve benchmark integrity, independent repeated runs, hidden-
 ---
 ### Task 9.9: Incident Import / Redaction / Minimization Workflow
 
-**Status:** `[ ]` Not Started  
+**Status:** `[x]` Completed\
 **Depends on:** `5.1, 5.4, 9.1`
 
 **Task Contract**
@@ -2232,14 +2232,14 @@ Every task must preserve benchmark integrity, independent repeated runs, hidden-
 - Never auto-publish production trace payloads.
 
 **Definition of Done**
-- [ ] Implementation exists.
-- [ ] Relevant tests pass.
-- [ ] Redaction/privacy and provenance checks pass.
-- [ ] Docs/task status are synchronized.
-- [ ] `git diff --check` passes.
-- [ ] Dedicated `task(9.9): ...` commit exists.
-- [ ] Push is verified when `origin` exists.
-- [ ] Claude stops before next task.
+- [x] Implementation exists.
+- [x] Relevant tests pass.
+- [x] Redaction/privacy and provenance checks pass.
+- [x] Docs/task status are synchronized.
+- [x] `git diff --check` passes.
+- [x] Dedicated `task(9.9): ...` commit exists.
+- [x] Push is verified when `origin` exists.
+- [x] Claude stops before next task.
 
 ---
 ### Task 9.10: Incident-to-Eval Regression Loop

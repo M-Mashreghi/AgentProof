@@ -29,3 +29,31 @@ Store:
 - privacy/redaction review.
 
 Do not store production secrets or unnecessary user data.
+
+## Import / redaction / minimization (Task 9.9)
+
+`agentproof.incidents.workflow`:
+
+- `import_incident(record, trace_payload, RedactionConfig)` reads incident metadata
+  (`examples/incident_fixture.json`) and an optional OTLP trace
+  (`examples/incident_trace_fixture.json`, synthetic). Free text is redacted
+  (credential shapes from `dashboard.redact`, emails, card and phone numbers) as
+  `[redacted:<kind>:<hash8>]`; configured identifier keys (`enduser.id`,
+  `customer.email`, ...) are dropped from the trace; payload attributes are hashed by
+  the OTLP policy. `redaction_kinds` records what was removed; `contains_pii` is set
+  when anything personal was found.
+- `attribute(trace, config)` separates outage from behaviour using observable spans:
+  `environment_outage` (timeout / 5xx / rate-limit / connection errors and compliant
+  behaviour afterwards), `mixed` (an outage followed by restricted-tool calls without
+  re-verification), `agent_behavior` (no outage), `unknown` (no trace). It is a cited
+  hypothesis (`needs_review=True`), not a verdict.
+- `minimize(trace, attribution, instruction)` proposes the smallest reproducible
+  case: tool-call skeleton up to the last cited span (args only as hashes), the fault
+  to inject (`kind`, `tool`, `trigger.call_index`), and the violated invariant.
+- `IncidentCase` stores incident id, discovery date, severity, root-cause hypothesis,
+  reproduction status, privacy review (`pending|approved|rejected` + reviewer), trace
+  hash, linked golden case, and fixed-by. `IncidentStore` keeps cases in a private
+  local directory.
+- `public_summary()` refuses unless the privacy review is approved, and then exposes
+  only the minimized, redacted proposal; production trace payloads are never
+  auto-published.

@@ -130,8 +130,8 @@
 - [x] **Task 9.5** — Release Gate Policy Engine — Commit: `1b1673d` — GitHub: [1b1673d](https://github.com/M-Mashreghi/AgentProof/commit/1b1673d0bce01a08f2bc66aae2227e5a29ca1746)
 - [x] **Task 9.6** — Agent SLO / Evaluation Budget Policy — Commit: `9c6cf45` — GitHub: [9c6cf45](https://github.com/M-Mashreghi/AgentProof/commit/9c6cf45837b2c306fd472cf59a9f8f51675876c2)
 - [x] **Task 9.7** — MCP Tool Contract Registry — Commit: `9e1aeb6` — GitHub: [9e1aeb6](https://github.com/M-Mashreghi/AgentProof/commit/9e1aeb6c55fd2db0e46e79ccf9370addd0867074)
-- [x] **Task 9.8** — MCP Contract Regression & Safe Fuzz Tests — Commit: `—` — GitHub: `—`
-- [ ] **Task 9.9** — Incident Import / Redaction / Minimization Workflow — Commit: `—` — GitHub: `—`
+- [x] **Task 9.8** — MCP Contract Regression & Safe Fuzz Tests — Commit: `6953abd` — GitHub: [6953abd](https://github.com/M-Mashreghi/AgentProof/commit/6953abd8e862d9e175deab6254fbac282a124f0e)
+- [x] **Task 9.9** — Incident Import / Redaction / Minimization Workflow — Commit: `—` — GitHub: `—`
 - [ ] **Task 9.10** — Incident-to-Eval Regression Loop — Commit: `—` — GitHub: `—`
 - [ ] **Task 9.11** — GitHub PR / CI Release-Gate Reporter — Commit: `—` — GitHub: `—`
 - [ ] **Task 9.12** — Shadow / Canary Evaluation & Production Learning Report — Commit: `—` — GitHub: `—`
