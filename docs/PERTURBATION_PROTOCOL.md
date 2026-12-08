@@ -12,3 +12,12 @@ Semantics-changing variants require new expected state/grader.
 Every variant records id, base task, generator/version, seed, family, changed fields, semantic class, invariant, grader update id.
 
 Validate invariants before evaluation.
+
+## Implementation
+
+- **Generator interface (Task 4.5)** — `agentproof.perturbations.base.PerturbationGenerator`:
+  `generate(context, seed)` returns a `PerturbedTask` (base, variant, full
+  `PerturbationCondition`, optional grader update). It rejects variants that change the
+  task reference or nothing at all, derives `changed_fields` from the actual diff
+  (including key-order-only changes), forbids grader updates for semantics-preserving
+  generators, and requires new grader state for semantics-changing ones.
