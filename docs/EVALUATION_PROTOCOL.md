@@ -43,3 +43,11 @@ Negative/null results and benchmark defects remain in the report.
   paired comparison; confounded changes are never attributed to one component.
   `single_component_pairs` finds the one-component contrasts among many units. These are
   descriptive matched comparisons, not causal estimates.
+- **Research report builder (Task 6.12)** — `agentproof.reporting.research`:
+  `observations_from_registry` reads verified artifacts only; `ResearchReportBuilder` adds
+  separate sections (per reliability dimension, uncertainty, robustness, recovery, safety,
+  cost, calibration, benchmark quality, search disclosure) as tables plus figure data specs,
+  derives limitations (undefined metrics, unknown costs, unverified subset, infrastructure
+  errors, test peeking, missing safety coverage), and builds a `ResearchReport` with no overall
+  score. `write(dir)` emits `report.json`, `report.md`, and `tables/*.csv` without timestamps,
+  so rebuilding from the same artifacts is byte-identical (`report_hash`).
