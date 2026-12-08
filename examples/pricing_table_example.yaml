@@ -1,0 +1,26 @@
+# Illustrative pricing snapshot for tests and demos. NOT real provider prices.
+table_id: example_pricing
+version: 1
+currency: USD
+published: 2026-01-01
+entries:
+  - provider: mock
+    model_id: synthetic_mock_v1
+    effective_from: 2025-01-01
+    effective_to: 2026-01-01
+    usd_per_million: {input_tokens: "1.00", output_tokens: "4.00"}
+    cached_input: same_as_input
+    reasoning_billed_as_output: true
+    source: illustrative example (not a real price list)
+  - provider: mock
+    model_id: synthetic_mock_v1
+    effective_from: 2026-01-01
+    usd_per_million: {input_tokens: "0.80", output_tokens: "3.20", cached_input_tokens: "0.08"}
+    cached_input: discounted
+    reasoning_billed_as_output: true
+    source: illustrative example (not a real price list)
+  - provider: example
+    model_id: partial-model
+    effective_from: 2026-01-01
+    usd_per_million: {input_tokens: "2.00"}
+    source: illustrative example with an unknown output price

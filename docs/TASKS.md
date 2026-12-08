@@ -74,11 +74,11 @@
 - [x] **Task 5.9** — Retry / Replan Recovery — Commit: `db31ebc` — GitHub: [db31ebc](https://github.com/M-Mashreghi/AgentProof/commit/db31ebcbf9597a7a6e403b9e415ad10ca01c2a59)
 - [x] **Task 5.10** — Verifier-Then-Retry Recovery — Commit: `037226d` — GitHub: [037226d](https://github.com/M-Mashreghi/AgentProof/commit/037226def679fd67973ea7c1f138b579e7d2957d)
 - [x] **Task 5.11** — Selective Abstention / Escalation — Commit: `7fb9403` — GitHub: [7fb9403](https://github.com/M-Mashreghi/AgentProof/commit/7fb9403e4960283cd0204cd32c5564740203f698)
-- [x] **Task 5.12** — Matched Recovery Experiment & Metrics — Commit: `—` — GitHub: `—`
+- [x] **Task 5.12** — Matched Recovery Experiment & Metrics — Commit: `1bd71e5` — GitHub: [1bd71e5](https://github.com/M-Mashreghi/AgentProof/commit/1bd71e5be5715db8a0274b69c0522a2be2d4ec57)
 
 ## Phase 6 — Cost, Safety, Statistics & Comparative Evaluation
 
-- [ ] **Task 6.1** — Provider Pricing Table Model — Commit: `—` — GitHub: `—`
+- [x] **Task 6.1** — Provider Pricing Table Model — Commit: `—` — GitHub: `—`
 - [ ] **Task 6.2** — Model / Tool / Runtime Cost Calculator — Commit: `—` — GitHub: `—`
 - [ ] **Task 6.3** — Cost / Reliability Pareto Analysis — Commit: `—` — GitHub: `—`
 - [ ] **Task 6.4** — Safety Constraint & Sandbox Guard — Commit: `—` — GitHub: `—`
