@@ -128,8 +128,8 @@
 - [x] **Task 9.3** — Golden Regression Set Builder — Commit: `fdb9811` — GitHub: [fdb9811](https://github.com/M-Mashreghi/AgentProof/commit/fdb9811e198f595bca41d1faf920f83f587e4c01)
 - [x] **Task 9.4** — Baseline-vs-Candidate Paired Diff Engine — Commit: `f56c497` — GitHub: [f56c497](https://github.com/M-Mashreghi/AgentProof/commit/f56c4972737e4a4b109f3aad59ab270cf65f4cd0)
 - [x] **Task 9.5** — Release Gate Policy Engine — Commit: `1b1673d` — GitHub: [1b1673d](https://github.com/M-Mashreghi/AgentProof/commit/1b1673d0bce01a08f2bc66aae2227e5a29ca1746)
-- [x] **Task 9.6** — Agent SLO / Evaluation Budget Policy — Commit: `—` — GitHub: `—`
-- [ ] **Task 9.7** — MCP Tool Contract Registry — Commit: `—` — GitHub: `—`
+- [x] **Task 9.6** — Agent SLO / Evaluation Budget Policy — Commit: `9c6cf45` — GitHub: [9c6cf45](https://github.com/M-Mashreghi/AgentProof/commit/9c6cf45837b2c306fd472cf59a9f8f51675876c2)
+- [x] **Task 9.7** — MCP Tool Contract Registry — Commit: `—` — GitHub: `—`
 - [ ] **Task 9.8** — MCP Contract Regression & Safe Fuzz Tests — Commit: `—` — GitHub: `—`
 - [ ] **Task 9.9** — Incident Import / Redaction / Minimization Workflow — Commit: `—` — GitHub: `—`
 - [ ] **Task 9.10** — Incident-to-Eval Regression Loop — Commit: `—` — GitHub: `—`

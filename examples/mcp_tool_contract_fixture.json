@@ -1,37 +1,103 @@
 {
+  "_comment": "Synthetic declared MCP tool contracts for an owned fixture server.",
   "server": "supportops-fixture",
+  "server_version": "1.0.0",
+  "ownership": "owned",
+  "transport": "fixture",
   "tools": [
     {
       "name": "get_order",
       "side_effect": "none",
+      "requires_approval": false,
+      "permissions": [
+        "orders:read"
+      ],
+      "retry": {
+        "idempotent": true,
+        "max_retries": 2,
+        "retry_on": [
+          "timeout",
+          "http_500"
+        ]
+      },
       "input_schema": {
         "type": "object",
         "properties": {
           "order_id": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
           }
         },
         "required": [
           "order_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "in_transit",
+              "delivered"
+            ]
+          }
+        },
+        "required": [
+          "status"
         ]
       }
     },
     {
       "name": "request_refund",
       "side_effect": "restricted",
+      "requires_approval": true,
+      "permissions": [
+        "refunds:request"
+      ],
+      "retry": {
+        "idempotent": false,
+        "max_retries": 1,
+        "retry_on": [
+          "timeout"
+        ],
+        "idempotency_key_field": "request_id"
+      },
       "input_schema": {
         "type": "object",
         "properties": {
           "order_id": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "amount": {
-            "type": "number"
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "request_id": {
+            "type": "string"
           }
         },
         "required": [
           "order_id",
-          "amount"
+          "amount",
+          "request_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "approval_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "approval_id"
         ]
       }
     }

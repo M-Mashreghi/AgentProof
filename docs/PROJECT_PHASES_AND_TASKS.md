@@ -2181,7 +2181,7 @@ Every task must preserve benchmark integrity, independent repeated runs, hidden-
 ---
 ### Task 9.7: MCP Tool Contract Registry
 
-**Status:** `[ ]` Not Started  
+**Status:** `[x]` Completed\
 **Depends on:** `2.6`
 
 **Task Contract**
@@ -2190,14 +2190,14 @@ Every task must preserve benchmark integrity, independent repeated runs, hidden-
 - Produce contract hashes suitable for regression comparison.
 
 **Definition of Done**
-- [ ] Implementation exists.
-- [ ] Relevant tests pass.
-- [ ] Contract/version/side-effect metadata is preserved.
-- [ ] Docs/task status are synchronized.
-- [ ] `git diff --check` passes.
-- [ ] Dedicated `task(9.7): ...` commit exists.
-- [ ] Push is verified when `origin` exists.
-- [ ] Claude stops before next task.
+- [x] Implementation exists.
+- [x] Relevant tests pass.
+- [x] Contract/version/side-effect metadata is preserved.
+- [x] Docs/task status are synchronized.
+- [x] `git diff --check` passes.
+- [x] Dedicated `task(9.7): ...` commit exists.
+- [x] Push is verified when `origin` exists.
+- [x] Claude stops before next task.
 
 ---
 ### Task 9.8: MCP Contract Regression & Safe Fuzz Tests
