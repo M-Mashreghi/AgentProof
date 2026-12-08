@@ -13,6 +13,7 @@ from pathlib import Path
 import streamlit as st
 
 from agentproof.dashboard.store import EvaluationStore, EvaluationSummary
+from agentproof.dashboard.views.audit import run_audit
 from agentproof.dashboard.views.calibration import calibration_view, channels
 from agentproof.dashboard.views.capability import capability_view, conditions, run_drilldown
 from agentproof.dashboard.views.economics import cost_rows, drift_rows, frontier_groups
@@ -34,6 +35,7 @@ TAB_LABELS = [
     "Failure explorer",
     "Recovery & safety",
     "Cost, Pareto & drift",
+    "Run audit",
 ]
 
 
@@ -96,6 +98,8 @@ def main() -> None:
         render_recovery_safety(store, key)
     with tabs[7]:
         render_economics(store, key, observations)
+    with tabs[8]:
+        render_audit(store, key)
 
 
 def render_capability(observations: list[RunObservation]) -> None:
@@ -233,6 +237,24 @@ def render_economics(store: EvaluationStore, key: str, observations: list[RunObs
         st.dataframe(rows, hide_index=True)
     else:
         st.caption(f"No drift registry at `{registry}`.")
+
+
+def render_audit(store: EvaluationStore, key: str) -> None:
+    runs = {r.artifact_id: r for r in store.runs(key)}
+
+    def label(artifact_id: str) -> str:
+        r = runs[artifact_id]
+        return f"{r.task_id} · {r.condition_key} · #{r.repeat_index} · {r.outcome.value}"
+
+    artifact_id = st.selectbox("Run", list(runs), format_func=label, key="audit_run")
+    audit = run_audit(store, runs[artifact_id])
+    st.dataframe([c.model_dump() for c in audit.checks], hide_index=True)
+    for name, section in audit.sections.items():
+        with st.expander(name, expanded=name in ("identity", "manifest")):
+            st.json(section)
+    st.download_button(
+        "Download audit JSON", audit.to_json(), file_name=f"{artifact_id}_audit.json"
+    )
 
 
 if __name__ == "__main__":

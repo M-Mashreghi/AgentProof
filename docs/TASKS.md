@@ -115,8 +115,8 @@
 - [x] **Task 8.5** — Robustness Dashboard — Commit: `1a5ac64` — GitHub: [1a5ac64](https://github.com/M-Mashreghi/AgentProof/commit/1a5ac644b1d79e2b651e53423657ff0ab72fd7e9)
 - [x] **Task 8.6** — Failure Explorer Dashboard — Commit: `9c5c2b0` — GitHub: [9c5c2b0](https://github.com/M-Mashreghi/AgentProof/commit/9c5c2b02c8dc345d5f09abd39bd77c3af2d8a0e0)
 - [x] **Task 8.7** — Recovery / Safety Dashboard — Commit: `7896dad` — GitHub: [7896dad](https://github.com/M-Mashreghi/AgentProof/commit/7896dadef34e8c62060d9460c712d07975e821a8)
-- [x] **Task 8.8** — Cost / Pareto / Drift Dashboard — Commit: `—` — GitHub: `—`
-- [ ] **Task 8.9** — Full Run Audit Trail — Commit: `—` — GitHub: `—`
+- [x] **Task 8.8** — Cost / Pareto / Drift Dashboard — Commit: `9b1693b` — GitHub: [9b1693b](https://github.com/M-Mashreghi/AgentProof/commit/9b1693bb50fc4ca69b0d592b2ec7a6a849eb3218)
+- [x] **Task 8.9** — Full Run Audit Trail — Commit: `—` — GitHub: `—`
 - [ ] **Task 8.10** — Typer CLI & End-to-End Fixture Demo — Commit: `—` — GitHub: `—`
 - [ ] **Task 8.11** — GitHub Actions CI & Clean-Clone Reproduction — Commit: `—` — GitHub: `—`
 - [ ] **Task 8.12** — Secrets / Benchmark Privacy / Portfolio Release Audit — Commit: `—` — GitHub: `—`

@@ -105,3 +105,16 @@ Constraint coverage is shown as unknown because run artifacts do not record the 
   No weighting: each system is marked `frontier`, `dominated by …` or `incomplete: …`;
 - drift rows from the `DriftRegistry` at `AGENTPROOF_DRIFT_REGISTRY` (default
   `data/drift_registry.jsonl`): reliability and cost change events with their classification.
+
+### Run audit tab (Task 8.9)
+
+`dashboard/views/audit.py` builds a `RunAudit` for one stored run: manifest hash, layout version,
+creation time, code commit and per-file hashes; identity (task ref, environment hash, agent unit
+hash, seed, repeat, perturbation/fault/recovery ids, condition key); agent components (model,
+scaffold, system-prompt id/version/hash, tool names and schema hash, memory, reasoning, recovery
+policy, confidence channel, per-component hashes); benchmark/adapter/environment/grader
+versions; request and fault conditions; perturbation provenance; public task-context and
+trajectory hashes with event counts; grader outcome (reason scrubbed); cost lines with pricing
+table; recovery attempt, grading details and isolation findings. Checks recompute the run id,
+agent unit hash, benchmark/task match and cost run id, and confirm no gold keys in agent-visible
+artifacts; tampered artifacts fail to load. The tab offers the audit as canonical JSON.
