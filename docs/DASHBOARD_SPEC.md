@@ -12,3 +12,19 @@
 10. **Incident Regression Set** — incidents converted to golden tests.
 11. **Longitudinal Drift** — agent/model/scaffold version changes over stable slices.
 12. **Run Audit** — exact task/env/agent/prompt/tool hashes, seed, conditions, grader, cost, commit.
+
+## Implementation notes
+
+### Run / evaluation selector (Task 8.1)
+
+- `agentproof.dashboard.store.EvaluationStore(root)` is a read-only view over immutable run
+  artifacts. Every run is loaded through `ArtifactRegistry` (all files re-hashed); runs that fail
+  verification are reported as integrity errors and excluded. The store never writes.
+- An *evaluation* is one study × pinned benchmark version × agent evaluation unit. Each
+  `EvaluationSummary` carries the integrity metadata a viewer needs: benchmark, adapter,
+  environment and grader versions, agent label, unit hash and per-component hashes, run/task
+  counts, runs per task, conditions, seeds, code commits and pricing tables.
+- `src/agentproof/dashboard/app.py` is the Streamlit shell (`streamlit run
+  src/agentproof/dashboard/app.py`, artifact root from `AGENTPROOF_ARTIFACTS`, default
+  `data/runs`): a sidebar evaluation selector and an integrity table. Dashboard logic lives in
+  typed view-model modules; Streamlit is treated as untyped by mypy.

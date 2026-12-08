@@ -59,3 +59,10 @@ python_version = "3.11"
 mypy_path = "src"
 packages = ["agentproof"]
 strict = true
+
+[[tool.mypy.overrides]]
+# Streamlit's type stubs import numpy's (Python 3.12-only syntax under our 3.11 target);
+# treat the UI toolkit as untyped. Dashboard logic lives in typed view-model modules.
+module = ["streamlit", "streamlit.*"]
+follow_imports = "skip"
+ignore_missing_imports = true

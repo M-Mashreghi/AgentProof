@@ -1,0 +1,64 @@
+"""Streamlit dashboard entry point (Task 8.1 shell; tabs added in Tasks 8.2–8.9).
+
+Run with ``streamlit run src/agentproof/dashboard/app.py`` (artifact root from
+``AGENTPROOF_ARTIFACTS``, default ``data/runs``). The app is read-only: it
+renders view models computed from immutable run artifacts.
+"""
+
+from __future__ import annotations
+
+import os
+
+import streamlit as st
+
+from agentproof.dashboard.store import EvaluationStore, EvaluationSummary
+
+TABS: list[tuple[str, str]] = []  # (label, renderer module) — filled by later tasks
+
+
+def integrity_rows(summary: EvaluationSummary) -> list[dict[str, str]]:
+    rows = [
+        {"field": "study", "value": summary.study_id},
+        {"field": "benchmark", "value": summary.benchmark},
+        {"field": "adapter", "value": summary.adapter},
+        {"field": "environment_version", "value": str(summary.environment_version)},
+        {"field": "grader", "value": summary.grader},
+        {"field": "agent", "value": summary.agent_label},
+        {"field": "agent_unit_hash", "value": summary.agent_unit_hash},
+        {"field": "runs", "value": str(summary.n_runs)},
+        {"field": "tasks", "value": str(summary.n_tasks)},
+        {"field": "runs_per_task", "value": "{}–{}".format(*summary.runs_per_task)},
+        {"field": "conditions", "value": ", ".join(summary.conditions)},
+        {"field": "code_commits", "value": ", ".join(summary.code_commits)},
+        {"field": "pricing_tables", "value": ", ".join(summary.pricing_tables)},
+    ]
+    rows += [
+        {"field": f"component:{name}", "value": h[:16]}
+        for name, h in sorted(summary.agent_components.items())
+    ]
+    return rows
+
+
+def main() -> None:
+    st.set_page_config(page_title="AgentProof", layout="wide")
+    root = os.environ.get("AGENTPROOF_ARTIFACTS", "data/runs")
+    store = EvaluationStore(root)
+    st.title("AgentProof reliability dashboard")
+    st.caption(f"Read-only view over immutable run artifacts in `{root}`.")
+    evaluations = store.evaluations()
+    if store.integrity_errors:
+        st.error(f"{len(store.integrity_errors)} artifact integrity errors (runs excluded)")
+        st.dataframe([{"error": e} for e in store.integrity_errors])
+    if not evaluations:
+        st.info("No evaluations found. Run `agentproof demo` to create fixture artifacts.")
+        return
+    labels = {e.key: f"{e.study_id} · {e.benchmark} · {e.agent_label}" for e in evaluations}
+    key = st.sidebar.selectbox("Evaluation", options=list(labels), format_func=lambda k: labels[k])
+    summary = next(e for e in evaluations if e.key == key)
+    st.subheader("Evaluation integrity")
+    st.dataframe(integrity_rows(summary), hide_index=True)
+    st.write({"outcomes": summary.outcome_counts})
+
+
+if __name__ == "__main__":
+    main()
