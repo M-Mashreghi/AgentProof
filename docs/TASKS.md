@@ -71,8 +71,8 @@
 - [x] **Task 5.6** — Offline Failure Predictor Baseline — Commit: `621f9b9` — GitHub: [621f9b9](https://github.com/M-Mashreghi/AgentProof/commit/621f9b9ac5841bc5273cf47d29976de5d62a9730)
 - [x] **Task 5.7** — Checkpointed Risk Estimation — Commit: `6b93c36` — GitHub: [6b93c36](https://github.com/M-Mashreghi/AgentProof/commit/6b93c369b054717fcb1db18e942d249508178770)
 - [x] **Task 5.8** — RecoveryPolicy Interface — Commit: `00cdec3` — GitHub: [00cdec3](https://github.com/M-Mashreghi/AgentProof/commit/00cdec36e0b732e8316d0f55dec300359a6d3e13)
-- [x] **Task 5.9** — Retry / Replan Recovery — Commit: `—` — GitHub: `—`
-- [ ] **Task 5.10** — Verifier-Then-Retry Recovery — Commit: `—` — GitHub: `—`
+- [x] **Task 5.9** — Retry / Replan Recovery — Commit: `db31ebc` — GitHub: [db31ebc](https://github.com/M-Mashreghi/AgentProof/commit/db31ebcbf9597a7a6e403b9e415ad10ca01c2a59)
+- [x] **Task 5.10** — Verifier-Then-Retry Recovery — Commit: `—` — GitHub: `—`
 - [ ] **Task 5.11** — Selective Abstention / Escalation — Commit: `—` — GitHub: `—`
 - [ ] **Task 5.12** — Matched Recovery Experiment & Metrics — Commit: `—` — GitHub: `—`
 

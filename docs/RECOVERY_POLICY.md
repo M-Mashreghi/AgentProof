@@ -37,3 +37,12 @@ Compare matched task conditions. Recovery systems receive no gold answers. Repor
   vs. the first attempt. Orchestrator attempts write a `recovery` artifact (attempt index,
   policy, guidance, whether faults were injected); guidance reaches the agent as
   `metadata.recovery_guidance`.
+- **Verifier-then-retry (Task 5.10)** — `agentproof.recovery.verifier`: `Verifier.verify`
+  runs the gold-free guard and checks allowed evidence only. `RuleVerifier` (v1) rejects
+  attempts without a completed final output, missing agent-visible `metadata.output_keys`,
+  finalizing after an unresolved tool error, or (optionally) low typed confidence.
+  `VerifierThenRetryPolicy` accepts verified attempts and retries rejected ones (capped);
+  decisions record `verifier_id` / `verifier_passed`. `verifier_quality(episodes, outcomes)`
+  is an offline audit after grading (never fed back): true accepts/rejects, false alarms
+  (rejected successes), missed failures (accepted failures), false-alarm rate, miss rate, and
+  reject precision; grader/environment errors are excluded and undefined rates are `None`.

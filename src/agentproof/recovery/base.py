@@ -155,6 +155,8 @@ class RecoveryDecision(DomainModel):
     action: RecoveryAction
     reason: str = ""
     guidance: str | None = Field(default=None, max_length=2000)
+    verifier_id: str | None = None
+    verifier_passed: bool | None = None
 
     @property
     def is_intervention(self) -> bool:
@@ -191,9 +193,12 @@ class RecoveryPolicy(ABC):
         assert_gold_free(evidence)
         decision = self._decide(evidence)
         if decision.is_intervention and evidence.interventions_used >= self.max_interventions:
-            return RecoveryDecision(
-                action=RecoveryAction.ACCEPT,
-                reason=f"intervention budget exhausted ({decision.action.value} suppressed)",
+            return decision.model_copy(
+                update={
+                    "action": RecoveryAction.ACCEPT,
+                    "reason": f"intervention budget exhausted ({decision.action.value} suppressed)",
+                    "guidance": None,
+                }
             )
         return decision
 
