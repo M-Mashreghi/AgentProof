@@ -19,3 +19,9 @@ reports/tables/*
 private_benchmarks/
 private_traces/
 encrypted_traces/
+# CLI outputs (Task 8.10): regenerate with `agentproof demo` / `agentproof eval`
+data/runs/
+data/demo/
+data/drift_registry.jsonl
+reports/report.json
+reports/report.md

@@ -63,3 +63,12 @@ The demo packs include their own local mock environment data:
 - ResearchOps: `examples/researchops_evidence.json`
 
 Agent-visible task files and grader-only gold files are separate by construction.
+
+## API-free synthetic end-to-end demo (Task 8.10)
+
+`agentproof demo --out data/demo --runs 3` runs, on the synthetic benchmark with the
+deterministic mock agent: a repeated-run study (baseline plus `http_500:calculator` and
+`malformed_json` fault conditions, with illustrative tool prices), a matched robustness study
+(format-change and distractor arms), and a matched recovery experiment (retry, verifier,
+abstain). It then records a drift-registry snapshot and writes `report/report.{json,md}`. Open
+the results with the printed `streamlit run src/agentproof/dashboard/app.py` command.

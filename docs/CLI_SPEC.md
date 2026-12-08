@@ -33,3 +33,30 @@ agentproof report --evaluation eval_2026_10_23
 - `4`: privacy/benchmark-integrity guard failure.
 
 Exact codes are implementation contracts and must be tested.
+
+## Implemented commands (Task 8.10) — `src/agentproof/cli.py`, `src/agentproof/pipeline.py`
+
+All commands are API-free: they run the deterministic mock agent (an `--agent` config must use
+provider `mock`) and write or read immutable artifacts that the dashboard opens directly.
+
+```bash
+agentproof eval --benchmark configs/benchmarks/synthetic.yaml --out data/runs --study-id eval \
+  --runs 5 --fault http_500:calculator --fault malformed_json [--agent configs/agents/example_agent.yaml]
+agentproof robustness --out data/runs --study-id robustness --runs 3   # format + distractor arms
+agentproof recovery --out data/runs --study-id recovery --policy retry --policy abstain
+agentproof reliability --out data/runs [--study-id eval]               # per-condition JSON
+agentproof report --out data/runs --report-dir reports                 # report.json + report.md
+agentproof demo --out data/demo --runs 3                               # all of the above
+agentproof dashboard --out data/runs                                   # prints the streamlit command
+```
+
+- Faults are `kind[:target]` with transport kinds (`timeout`, `http_500`, `rate_limit`, …) or
+  payload kinds (`malformed_json`, `missing_optional_field`, …).
+- Recovery policies: `retry`, `replan`, `verifier`, `abstain`, each matched to no-recovery base
+  runs under a persistent fault.
+- Reports list every dimension separately (capability, consistency, economics, robustness,
+  recovery, safety, cost) and never a single aggregate score.
+- `demo` refuses a non-empty output directory, and also writes a drift-registry snapshot.
+- Exit codes: `0` success; `3` configuration/infrastructure failure (unknown config, fault kind,
+  policy, non-mock provider); `4` artifact-integrity failure (tampered or incomplete runs).
+  `2` stays reserved for release-gate BLOCK (Phase 9).
