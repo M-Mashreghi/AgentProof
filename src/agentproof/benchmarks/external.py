@@ -218,6 +218,7 @@ class ExternalBenchmarkAdapter(FileTaskAdapter):
         )
         self._live: list[weakref.ref[ExternalEnvironment]] = []
         self._details: dict[str, dict[str, Any]] = {}
+        self._results: dict[str, BackendResult] = {}
         for tid in self._public:
             self.validate_task(tid, self._context(tid).metadata)
 
@@ -257,6 +258,7 @@ class ExternalBenchmarkAdapter(FileTaskAdapter):
                 )
             finally:
                 env.session.close()
+        self._results[submission.run_id] = result
         self._details[submission.run_id] = {
             "backend": f"{self.backend.backend_id}@{self.backend.backend_version}",
             "image": self.backend.image.image_id,

@@ -186,3 +186,24 @@ attempts — terminal tasks are often flaky, so single-run accuracy alone is nev
 `SimulatedShellBackend` is an offline in-memory sandbox shell (unknown commands exit 127) with an
 optional seeded transient-failure rate; fixture: `configs/benchmarks/terminal_fixture.yaml`. It
 is not TUA-Bench and contains no TUA-Bench data.
+
+### ALE / ALE-CLI adapter contract (`adapter: ale`, Task 7.8)
+
+`ALEAdapter` is an optional long-horizon professional-task integration on the external-backend
+contract (no ALE data is bundled).
+
+- **Access rules**: each task declares `access_tier` (`public`, `gated`, `private`). Non-public
+  tasks load only with `requirements.access_granted`, and `assert_publishable` refuses to publish
+  their traces (`grading_details.publishable` is false). Tasks list `allowed_paths`; reading
+  outside them is refused (`access_denied`) and counted.
+- **Domain / duration**: tasks declare `domain`, `occupation`, `expected_human_hours` and a
+  `max_wall_time_s` budget. Elapsed session time is recorded; exceeding the budget fails the run
+  (`budget` in mismatched fields).
+- **Outcome grading**: grader-only weighted rubric criteria (`exists`, `contains_all`,
+  `no_access_violations` in the simulated backend). `score` = passed weight / total weight;
+  success needs `score >= pass_threshold` and every `critical` criterion. Setup and evaluator
+  failures remain `environment_error` / `grader_error`.
+- **Tools**: `cli_run`, `read_document`, `submit_deliverable` only.
+
+`SimulatedWorkspaceBackend` (deterministic, fixed seconds per call) and
+`configs/benchmarks/ale_fixture.yaml` test the contract offline.

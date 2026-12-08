@@ -1,5 +1,6 @@
 """Benchmark adapters."""
 
+from agentproof.benchmarks.ale import ALEAdapter
 from agentproof.benchmarks.base import (
     AdapterError,
     BenchmarkAdapter,
@@ -29,6 +30,7 @@ from agentproof.benchmarks.terminal import TerminalBenchAdapter
 from agentproof.benchmarks.tool_policy import ToolPolicyAdapter
 
 __all__ = [
+    "ALEAdapter",
     "GaiaAdapter",
     "OSWorldAdapter",
     "SweBenchAdapter",

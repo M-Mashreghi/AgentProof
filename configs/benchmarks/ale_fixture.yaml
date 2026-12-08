@@ -1,0 +1,15 @@
+# Synthetic ALE-style long-horizon contract fixture (no ALE data). Gated tasks load only with
+# access_granted; their traces are never publishable.
+benchmark_id: ale_fixture
+benchmark_version: 1
+adapter: ale
+enabled: true
+task_source: examples/ale_fixture/tasks.jsonl
+grader_source: examples/ale_fixture/gold.jsonl
+requirements:
+  access_granted: true
+  workspace_backend: true
+capabilities:
+  environment_snapshot: true
+reliability:
+  repeated_runs: true

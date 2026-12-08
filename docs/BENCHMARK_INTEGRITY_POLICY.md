@@ -27,3 +27,10 @@ sources.
 Every reported study should include `grading.audit.audit_benchmark` output: infrastructure
 errors, ambiguous outcomes, invalid tasks, reset failures, grader quality status, and
 verified-subset status stay visible next to agent metrics.
+
+## Access-tiered benchmarks (Task 7.8)
+
+Gated or private benchmark tasks (e.g. ALE-style long-horizon tasks) load only when the
+benchmark config sets `requirements.access_granted`, and their traces are never publishable:
+`agentproof.benchmarks.ale.assert_publishable` raises `PublicationError` for any non-public
+tier, and the run's `grading_details.publishable` flag records the tier for exporters.
