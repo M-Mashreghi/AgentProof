@@ -66,3 +66,11 @@ Classification cites trajectory event ids. LLM-assisted classification is option
   only; final output, final confidence, end time, and total length are never used.
   Confidence features record their channel. `feature_row` adds run/task/condition ids and
   the `eventual_failure` label (`None` for grader/environment errors).
+- **Offline failure predictor (Task 5.6)** — `agentproof.prediction.model`
+  (`logistic_irls` v1): deterministic L2 logistic regression (pure-Python Newton/IRLS) on
+  the causal feature set. `grouped_split` keeps all runs of a task on one side; standardisation
+  uses training rows only; `LeakageError` blocks task overlap, mixed checkpoints, mixed
+  confidence channels, unknown/non-causal features, and unsupported feature versions;
+  unlabelled (non-attempt) rows are dropped. The `FailurePredictor` card records
+  checkpoint, train/test tasks, coefficients, and test base rate / AUROC (risk vs. failure) /
+  Brier, which stay `None` when undefined.

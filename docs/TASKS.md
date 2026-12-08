@@ -67,8 +67,8 @@
 - [x] **Task 5.2** — Rule-Based Failure Diagnostics — Commit: `b17e5dc` — GitHub: [b17e5dc](https://github.com/M-Mashreghi/AgentProof/commit/b17e5dcd79b76c0567932d08f972adac0a9d18bb)
 - [x] **Task 5.3** — Optional LLM-Assisted Failure Classifier — Commit: `17c5919` — GitHub: [17c5919](https://github.com/M-Mashreghi/AgentProof/commit/17c5919b0b3a6ab196e822970bf020e8c7baa66d)
 - [x] **Task 5.4** — Human Review / Adjudication Schema — Commit: `eae5d8f` — GitHub: [eae5d8f](https://github.com/M-Mashreghi/AgentProof/commit/eae5d8f750abfd1d5c67f2721080316f79363931)
-- [x] **Task 5.5** — Partial-Trajectory Failure-Prediction Features — Commit: `—` — GitHub: `—`
-- [ ] **Task 5.6** — Offline Failure Predictor Baseline — Commit: `—` — GitHub: `—`
+- [x] **Task 5.5** — Partial-Trajectory Failure-Prediction Features — Commit: `6963847` — GitHub: [6963847](https://github.com/M-Mashreghi/AgentProof/commit/6963847ba89434946405d9a5bd03a0ed6927772f)
+- [x] **Task 5.6** — Offline Failure Predictor Baseline — Commit: `—` — GitHub: `—`
 - [ ] **Task 5.7** — Checkpointed Risk Estimation — Commit: `—` — GitHub: `—`
 - [ ] **Task 5.8** — RecoveryPolicy Interface — Commit: `—` — GitHub: `—`
 - [ ] **Task 5.9** — Retry / Replan Recovery — Commit: `—` — GitHub: `—`
