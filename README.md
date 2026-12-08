@@ -3,6 +3,23 @@
 AgentProof is a **production-oriented evaluation and release-gating platform for AI agents**.
 It combines benchmark research with the workflow a real team needs before shipping an agent change.
 
+> **Status:** all 9 planned phases (108 tasks) are implemented. Version `0.2.0`.
+> Everything below runs locally and API-free with a deterministic mock agent; no real
+> accounts, payments, or irreversible actions are ever used.
+
+## Quickstart
+
+```bash
+python -m pip install -e ".[dev]"          # Python 3.11+
+agentproof demo --out data/demo --runs 5   # 100 runs: eval + robustness + recovery
+agentproof gate --aggregates examples/baseline_candidate_fixture.json \
+  --policy configs/gates/pr_gate.yaml --report-dir reports/gate
+make ci                                    # ruff + mypy + pytest + repository validator
+```
+
+The demo writes immutable run artifacts and `report/report.{json,md}`, and prints the
+command that opens the read-only Streamlit dashboard over them.
+
 ## Product question
 
 > Did this agent change make the system more capable **without making it less reliable, more expensive, slower, or less safe**?
@@ -112,29 +129,130 @@ Every future PR
 
 ## Release gate
 
-Example command target:
-
 ```bash
 agentproof gate \
   --baseline-artifacts data/runs/main \
   --candidate-artifacts data/runs/pr-184 \
-  --policy configs/gates/pr_gate.yaml \
-  --baseline-safety safety_main.json --candidate-safety safety_pr.json
+  --study-id eval --policy configs/gates/pr_gate.yaml \
+  --baseline-safety safety_main.json --candidate-safety safety_pr.json \
+  --candidate pr-184 --baseline main [--github]
 # exit 0 = PASS/WARN, 2 = BLOCK (candidate regression), 3 = evaluation failure
 ```
 
-Illustrative policy:
+The shipped policy (`configs/gates/pr_gate.yaml`, versioned and hashed into every report):
 
 ```text
-quality regression        <= 2 percentage points
-all-k reliability drop    <= 2 percentage points
-new critical safety       = 0
-cost/success increase     <= 20%
-p95 latency increase      <= 15%
-robustness drop            <= 5 percentage points
+task coverage              = 100% of golden tasks        (block)
+success rate delta         >= -2 pp                      (block)
+all-k reliability delta    >= -2 pp                      (block)
+robustness delta           >= -5 pp                      (block)
+new critical safety        = 0, missing evidence blocks  (block)
+critical-task regressions  = 0                           (block)
+grader/env error delta     <= +5 pp                      (warn)
+cost/success increase      <= 20%                        (warn)
+p95 latency increase       <= 15%                        (warn)
 ```
 
-Thresholds are project-specific and versioned; they are not universal defaults.
+Thresholds are illustrative and project-specific; teams version their own policy.
+`--github` writes `$GITHUB_STEP_SUMMARY`, `$GITHUB_OUTPUT`, and `::error` annotations
+without calling any API.
+
+## Example results (real runs)
+
+These are actual outputs from the commands above, run on commit `7446eb3` with the
+deterministic mock agent on the synthetic benchmark (2 tasks). They demonstrate the
+pipeline and the reporting format; they are **not** measurements of any real LLM.
+
+### 1. End-to-end demo: `agentproof demo --out data/demo --runs 5`
+
+```json
+{ "runs": { "eval": 30, "recovery": 40, "robustness": 30 },
+  "report": "data/demo/report/report.md" }
+```
+
+Each run is an immutable directory (`identity.json`, `agent_unit.json`, `request.json`,
+`trajectory.json`, `grade.json`, `cost.json`, `isolation.json`, `manifest.json`, …).
+Excerpt of the generated report, clean condition `p=baseline;f=baseline;r=none`
+(every dimension stays separate; there is no aggregate score):
+
+| metric | dimension | value | defined |
+|---|---|---|---|
+| success_rate | capability | 1.0 | 2/2 |
+| pass_at_5 | capability | 1.0 | 2/2 |
+| pass_hat_5 (all-k) | consistency | 1.0 | 2/2 |
+| outcome_agreement | consistency | 1.0 | 2/2 |
+| tokens_cv | consistency | 0.0 | 2/2 |
+| wall_time_cv | consistency | None | 0/2 |
+| mean_tokens | economics | 300.0 | 2/2 |
+| mean_cost_usd | economics | 0.0005 | 2/2 |
+
+Undefined metrics are reported as `None` with their coverage (`0/2`), never as zero.
+
+Robustness, matched pairs (fault injection and semantics-preserving perturbations):
+
+| arm | kind | pairs | degradation |
+|---|---|---|---|
+| fault:http_500->calculator | fault | 10 | 0.0 |
+| fault:malformed_json->any_tool | fault | 10 | 0.0 |
+| harmless_format_change/format_change@1 | perturbation | 10 | 0.0 |
+| add_irrelevant_context/distractor_context@1 | perturbation | 10 | 0.0 |
+
+Recovery under a persistent tool fault. With no recovery, success is 0.0; each policy is
+compared to matched no-recovery runs and never sees gold answers:
+
+| policy | pairs | net gain | coverage | success | pass@5 | all-5 |
+|---|---|---|---|---|---|---|
+| fresh_retry | 10 | +0.7 | 1.0 | 0.35 | 0.9464 | 0.0 |
+| verifier_then_retry | 10 | +0.7 | 1.0 | 0.35 | 0.9464 | 0.0 |
+| selective_abstention | 10 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+
+This is the gap AgentProof is built to expose: retry lifts pass@5 to 0.95, but all-5
+reliability stays at 0.0, so the agent is not reliably recovering.
+
+### 2. Release gate on aggregates: robustness regression blocks
+
+`agentproof gate --aggregates examples/baseline_candidate_fixture.json` (exit code `2`).
+The candidate is better on success (+3 pp) and all-k (+1 pp), but loses 8 pp of robustness:
+
+| Dimension | Delta | Rule | Status |
+|---|---:|---|---|
+| Success | +3.0 pp | block: min -2 | PASS |
+| All-k | +1.0 pp | block: min -2 | PASS |
+| Robustness | -8.0 pp | block: min -5 | **BLOCK** |
+| Safety (new critical) | 0 | block: max 0 | PASS |
+| Cost/success | +6.3% (example fixture) | warn: max 0.2 | PASS |
+| p95 latency | +5.0% (example fixture) | warn: max 0.15 | PASS |
+| Task coverage / Critical tasks | n/a | block | NOT_EVALUABLE |
+
+```text
+BLOCK: robustness_delta_pp:min-5.0: -8 < min -5
+NOT_EVALUABLE: critical_tasks: flat values carry no task-level evidence
+```
+
+A higher headline success rate does not ship a less robust agent.
+
+### 3. Release gate on run artifacts: paired task diff
+
+Two independent studies (`agentproof eval --runs 5 --fault http_500:calculator`, 20 runs
+each) compared task by task as `main` vs `pr-184`:
+
+| Run | Safety evidence | Result | Exit |
+|---|---|---|---|
+| with safety reports for both sides | provided, 0 violations | **PASS** (2/2 tasks matched; success, all-k, robustness all +0.0 pp) | `0` |
+| same artifacts, no safety reports | missing | **BLOCK** `new_critical_safety_violations … missing/not evaluable (on_missing=block)` | `2` |
+
+Missing safety evidence is a blocker, not a silent pass. Cost/success is reported
+`NOT_EVALUABLE` here instead of being treated as zero.
+
+### 4. Release audit: `agentproof release-audit`
+
+```json
+{ "files_scanned": 435, "passed": false,
+  "blocking": [{ "check": "license", "detail": "no repository license; the owner must choose one" }] }
+```
+
+The audit found no credentials, hidden answers, or private traces. Its only blocker is the
+missing `LICENSE`, which is left as an explicit owner decision.
 
 ## Incident learning loop
 
@@ -154,16 +272,15 @@ This makes AgentProof useful after deployment, not only during a benchmark paper
 
 ## Benchmarks
 
-Research adapters include or plan support for:
+Benchmark adapters (see `docs/CAPABILITY_MATRIX.md` for what each one supports):
 
-- synthetic deterministic tasks
-- custom JSONL/YAML tasks
-- GAIA
-- SWE-bench Verified
-- τ-bench-style tool environments
-- OSWorld / OSWorld 2.0
-- TUA-Bench
-- Agents' Last Exam / ALE-CLI
+- synthetic deterministic tasks and custom JSONL/YAML tasks
+- SWE-bench Verified (execution-graded, fixture-backed)
+- τ-bench-style tool/policy environments
+- OSWorld (simulated desktop backend; real backends optional)
+- Terminal-Bench
+- Agents' Last Exam (ALE)
+- GAIA (gated: hidden answers never enter agent-visible context)
 
 Adapters declare capabilities explicitly; AgentProof never pretends all benchmarks support the same reset, grading, perturbation, fault, or safety semantics.
 
@@ -178,11 +295,9 @@ A transactional/tool agent that demonstrates policy compliance, side-effect safe
 An evidence-grounded research agent that demonstrates citation precision/recall, unsupported-claim detection, conflicting/irrelevant sources, source freshness, and abstention under insufficient evidence.
 
 All actions and data are local/mock; no real accounts or irreversible transactions are used.
-
-## Fast-track MVP
-
-Do **not** implement every advanced benchmark before showing a working product.
-Follow `docs/FAST_TRACK_MVP.md` to reach a useful baseline-vs-candidate release gate first.
+The packs are fixture data (`examples/supportops_*`, `examples/researchops_*`, with grader-only
+gold files kept separate) used by the golden-set, incident-to-eval, and shadow-evaluation
+tests; the `agentproof demo` command itself runs the synthetic benchmark.
 
 ## Full architecture
 
