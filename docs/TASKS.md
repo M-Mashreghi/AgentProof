@@ -110,8 +110,8 @@
 
 - [x] **Task 8.1** — Streamlit Run / Evaluation Selector — Commit: `e3eeb8a` — GitHub: [e3eeb8a](https://github.com/M-Mashreghi/AgentProof/commit/e3eeb8a27b6441557299318560c9eeff73727469)
 - [x] **Task 8.2** — Capability & Multi-Run Dashboard — Commit: `a803676` — GitHub: [a803676](https://github.com/M-Mashreghi/AgentProof/commit/a80367626a7b3642004c8984bb150b052ff7a834)
-- [x] **Task 8.3** — Trajectory Comparison Dashboard — Commit: `—` — GitHub: `—`
-- [ ] **Task 8.4** — Predictability / Calibration Dashboard — Commit: `—` — GitHub: `—`
+- [x] **Task 8.3** — Trajectory Comparison Dashboard — Commit: `805cd29` — GitHub: [805cd29](https://github.com/M-Mashreghi/AgentProof/commit/805cd296b73a7ba0dda3c3697256458edbfb2a3e)
+- [x] **Task 8.4** — Predictability / Calibration Dashboard — Commit: `—` — GitHub: `—`
 - [ ] **Task 8.5** — Robustness Dashboard — Commit: `—` — GitHub: `—`
 - [ ] **Task 8.6** — Failure Explorer Dashboard — Commit: `—` — GitHub: `—`
 - [ ] **Task 8.7** — Recovery / Safety Dashboard — Commit: `—` — GitHub: `—`

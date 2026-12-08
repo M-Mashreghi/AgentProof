@@ -12,11 +12,12 @@ import os
 import streamlit as st
 
 from agentproof.dashboard.store import EvaluationStore, EvaluationSummary
+from agentproof.dashboard.views.calibration import calibration_view, channels
 from agentproof.dashboard.views.capability import capability_view, conditions, run_drilldown
 from agentproof.dashboard.views.trajectories import compare_runs, event_rows
 from agentproof.reliability.observations import RunObservation
 
-TAB_LABELS = ["Integrity", "Capability & multi-run", "Trajectory comparison"]
+TAB_LABELS = ["Integrity", "Capability & multi-run", "Trajectory comparison", "Predictability"]
 
 
 def integrity_rows(summary: EvaluationSummary) -> list[dict[str, str]]:
@@ -68,6 +69,8 @@ def main() -> None:
         render_capability(observations)
     with tabs[2]:
         render_trajectories(observations)
+    with tabs[3]:
+        render_calibration(observations)
 
 
 def render_capability(observations: list[RunObservation]) -> None:
@@ -108,6 +111,26 @@ def render_trajectories(observations: list[RunObservation]) -> None:
     trajectory = runs[left].trajectory
     if trajectory is not None:
         st.dataframe(event_rows(trajectory), hide_index=True)
+
+
+def render_calibration(observations: list[RunObservation]) -> None:
+    available = channels(observations)
+    if not available:
+        st.info("No typed confidence channel recorded for this evaluation.")
+        return
+    channel = st.selectbox("Confidence channel (never pooled)", available, key="cal_channel")
+    condition = st.selectbox("Condition", conditions(observations), key="cal_condition")
+    view = calibration_view(observations, channel, condition)
+    for warning in view.warnings:
+        st.warning(warning)
+    st.write(view.counts)
+    st.write(view.scores)
+    st.dataframe(list(view.bins), hide_index=True)
+    st.line_chart(
+        {"risk": [r["risk"] for r in view.risk_coverage]},
+        x_label="accepted (ordered by confidence)",
+    )
+    st.dataframe(list(view.abstention), hide_index=True)
 
 
 if __name__ == "__main__":

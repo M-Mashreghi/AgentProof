@@ -47,3 +47,12 @@ with edit and LCS similarity, per-tool call counts and deltas, loop/retry diagno
 and resource deltas (tokens, tool calls/errors, retries, wall time, cost). Event rows show
 types, tool names, truncated argument/result hashes, error types, retry indices, latency and
 tokens — never prompts, payloads or hidden reasoning.
+
+### Predictability / calibration tab (Task 8.4)
+
+`dashboard/views/calibration.py` analyses one typed confidence channel at a time (channels are
+never pooled) for one condition: sample counts (attempts, with confidence, missing, successes,
+failures), Brier, ECE, MCE, over-confidence, reliability-diagram bins, AUROC with status, the
+risk-coverage curve with AURC/E-AURC, and an abstention simulation (threshold chosen on
+validation tasks, applied to held-out tasks) for several target risks. Fewer than 30 samples,
+missing confidences and undefined AUROC are shown as warnings.
