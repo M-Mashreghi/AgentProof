@@ -68,3 +68,14 @@ counts and token/cost overhead. A task × arm heatmap shows per-task degradation
 provenance table lists generators, families, semantic class, perturbation seeds and fault
 triggers/seeds. Semantics-changing arms are labelled and never pooled; there is no overall
 robustness score.
+
+### Failure explorer tab (Task 8.6)
+
+`dashboard/views/failures.py` lists non-success runs (outcome, failure source, rule-based
+primary category) and, for one run, shows the grader outcome (class, failure source,
+grader@version, reason, mismatched field names — never expected values), the attribution
+(agent / grader / environment / ambiguous; grader and environment errors get no agent failure
+label), the rule label's primary and contributing categories with cited evidence events (marked
+in the observable event table) and the review state from a `ReviewLedger` (open/adjudicated,
+decision count, agreement, verdict). Free text passes through `dashboard.redact.scrub`, which
+masks common credential shapes.

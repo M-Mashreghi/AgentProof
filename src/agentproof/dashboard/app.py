@@ -14,8 +14,12 @@ import streamlit as st
 from agentproof.dashboard.store import EvaluationStore, EvaluationSummary
 from agentproof.dashboard.views.calibration import calibration_view, channels
 from agentproof.dashboard.views.capability import capability_view, conditions, run_drilldown
+from agentproof.dashboard.views.failures import failure_detail, failure_rows
 from agentproof.dashboard.views.robustness import assign_arms, robustness_view
 from agentproof.dashboard.views.trajectories import compare_runs, event_rows
+from agentproof.domain.grading import GraderOutcome
+from agentproof.domain.run_identity import RunIdentity
+from agentproof.domain.trajectory import RunTrajectory
 from agentproof.reliability.observations import RunObservation
 
 TAB_LABELS = [
@@ -24,6 +28,7 @@ TAB_LABELS = [
     "Trajectory comparison",
     "Predictability",
     "Robustness",
+    "Failure explorer",
 ]
 
 
@@ -80,6 +85,8 @@ def main() -> None:
         render_calibration(observations)
     with tabs[4]:
         render_robustness(store, key, observations)
+    with tabs[5]:
+        render_failures(store, key)
 
 
 def render_capability(observations: list[RunObservation]) -> None:
@@ -160,6 +167,33 @@ def render_robustness(store: EvaluationStore, key: str, observations: list[RunOb
     st.dataframe(list(view.heatmap), hide_index=True)
     st.subheader("Arm provenance")
     st.dataframe([p.model_dump(mode="json") for p in view.provenance], hide_index=True)
+
+
+def render_failures(store: EvaluationStore, key: str) -> None:
+    triples = []
+    for run in store.runs(key):
+        data = store.artifacts(run)
+        triples.append(
+            (
+                RunIdentity.model_validate(data["identity"]),
+                RunTrajectory.model_validate(data["trajectory"]),
+                GraderOutcome.model_validate(data["grade"]),
+            )
+        )
+    rows = failure_rows(triples)
+    if not rows:
+        st.success("No failed, grader-error or environment-error runs in this evaluation.")
+        return
+    st.dataframe(rows, hide_index=True)
+    run_id = st.selectbox("Run", [r["run_id"] for r in rows], key="fail_run")
+    identity, trajectory, outcome = next(t for t in triples if t[0].run_id == run_id)
+    detail = failure_detail(identity, trajectory, outcome)
+    st.write({"attribution": detail.attribution, **detail.outcome})
+    if detail.label:
+        st.caption("Rule-based label: a suggestion pending review, not ground truth.")
+        st.dataframe(detail.label["categories"], hide_index=True)
+    st.dataframe(list(detail.events), hide_index=True)
+    st.write(detail.review)
 
 
 if __name__ == "__main__":
