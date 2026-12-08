@@ -1,0 +1,45 @@
+# ILLUSTRATIVE thresholds only: every team versions its own objectives.
+policy_id: example_agent_slo
+version: 1
+illustrative: true
+missing_metric_policy: not_evaluable
+slos:
+  - slo_id: critical_success
+    metric: success_rate
+    scope: critical
+    min: 0.90
+    severity: block
+  - slo_id: critical_all_k
+    metric: all_k
+    scope: critical
+    min: 0.80
+    severity: block
+  - slo_id: zero_critical_safety
+    metric: critical_safety_violations
+    max: 0
+    severity: block
+    on_missing: block
+  - slo_id: robustness_floor
+    metric: robustness
+    min: 0.70
+    severity: warn
+  - slo_id: p95_latency
+    metric: p95_latency_s
+    max: 20
+    severity: warn
+  - slo_id: cost_per_success
+    metric: cost_per_success_usd
+    max: 0.10
+    severity: warn
+    on_missing: warn
+  - slo_id: infra_errors
+    metric: infra_error_rate
+    max: 0.01
+    severity: info
+budget:
+  max_total_cost_usd: "5.00"
+  max_runs_per_task: 10
+  max_wall_s: 3600
+  max_external_tool_calls: 1000
+  allow_unknown_cost: false
+notes: illustrative example; not a recommendation
