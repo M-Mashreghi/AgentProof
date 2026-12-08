@@ -108,8 +108,8 @@
 
 ## Phase 8 — Dashboard, CLI, CI/CD & Portfolio Release
 
-- [x] **Task 8.1** — Streamlit Run / Evaluation Selector — Commit: `—` — GitHub: `—`
-- [ ] **Task 8.2** — Capability & Multi-Run Dashboard — Commit: `—` — GitHub: `—`
+- [x] **Task 8.1** — Streamlit Run / Evaluation Selector — Commit: `e3eeb8a` — GitHub: [e3eeb8a](https://github.com/M-Mashreghi/AgentProof/commit/e3eeb8a27b6441557299318560c9eeff73727469)
+- [x] **Task 8.2** — Capability & Multi-Run Dashboard — Commit: `—` — GitHub: `—`
 - [ ] **Task 8.3** — Trajectory Comparison Dashboard — Commit: `—` — GitHub: `—`
 - [ ] **Task 8.4** — Predictability / Calibration Dashboard — Commit: `—` — GitHub: `—`
 - [ ] **Task 8.5** — Robustness Dashboard — Commit: `—` — GitHub: `—`

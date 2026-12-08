@@ -12,8 +12,10 @@ import os
 import streamlit as st
 
 from agentproof.dashboard.store import EvaluationStore, EvaluationSummary
+from agentproof.dashboard.views.capability import capability_view, conditions, run_drilldown
+from agentproof.reliability.observations import RunObservation
 
-TABS: list[tuple[str, str]] = []  # (label, renderer module) — filled by later tasks
+TAB_LABELS = ["Integrity", "Capability & multi-run"]
 
 
 def integrity_rows(summary: EvaluationSummary) -> list[dict[str, str]]:
@@ -55,9 +57,29 @@ def main() -> None:
     labels = {e.key: f"{e.study_id} · {e.benchmark} · {e.agent_label}" for e in evaluations}
     key = st.sidebar.selectbox("Evaluation", options=list(labels), format_func=lambda k: labels[k])
     summary = next(e for e in evaluations if e.key == key)
-    st.subheader("Evaluation integrity")
-    st.dataframe(integrity_rows(summary), hide_index=True)
-    st.write({"outcomes": summary.outcome_counts})
+    observations = store.observations(key)
+    tabs = st.tabs(TAB_LABELS)
+    with tabs[0]:
+        st.subheader("Evaluation integrity")
+        st.dataframe(integrity_rows(summary), hide_index=True)
+        st.write({"outcomes": summary.outcome_counts})
+    with tabs[1]:
+        render_capability(observations)
+
+
+def render_capability(observations: list[RunObservation]) -> None:
+    condition = st.selectbox("Condition", conditions(observations), key="cap_condition")
+    view = capability_view(observations, condition)
+    st.caption("Each metric keeps its reliability dimension; no single aggregate score.")
+    st.dataframe(list(view.metric_rows), hide_index=True)
+    st.bar_chart(
+        {r["success_rate_bin"]: r["tasks"] for r in view.success_histogram},
+        x_label="per-task success rate",
+        y_label="tasks",
+    )
+    st.dataframe(list(view.task_rows), hide_index=True)
+    task = st.selectbox("Repeated-run drilldown", [r["task_id"] for r in view.task_rows])
+    st.dataframe(run_drilldown(observations, task, condition), hide_index=True)
 
 
 if __name__ == "__main__":

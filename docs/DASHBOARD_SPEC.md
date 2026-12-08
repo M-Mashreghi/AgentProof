@@ -28,3 +28,13 @@
   src/agentproof/dashboard/app.py`, artifact root from `AGENTPROOF_ARTIFACTS`, default
   `data/runs`): a sidebar evaluation selector and an integrity table. Dashboard logic lives in
   typed view-model modules; Streamlit is treated as untyped by mypy.
+
+### Capability & multi-run tab (Task 8.2)
+
+`dashboard/views/capability.py` builds the tab from Phase 3 task profiles for one condition:
+a metric table (each metric with its reliability dimension, value, defined-task count and
+weighting — no aggregate score), per-task rows with success rate, pass@k, pass^k, the
+all-runs indicator, outcome/output agreement, distinct outputs and resource CVs (unknown-cost
+runs counted, never zero), a histogram of per-task success rates, and a repeated-run drilldown
+(repeat, seed, outcome, resources and a final-output hash). Environment/grader errors are shown
+as runs but are not attempts.
