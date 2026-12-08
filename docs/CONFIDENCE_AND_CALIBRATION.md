@@ -21,3 +21,7 @@ Failure predictor features may include tool errors, repeated actions, plan chang
   out-of-range values without clamping; `extract_confidence` requires the confidence to
   be recorded once, on the expected typed channel, before the run terminates (so it can
   never be produced after grading). Missing confidence stays missing.
+- **Brier & calibration (Task 4.2)** — `agentproof.reliability.calibration`: pairs from
+  agent attempts on one typed channel (mixed channels are rejected; missing confidence is
+  counted); Brier score, equal-width reliability bins (count, mean confidence, success
+  rate), ECE-style weighted gap with its bin count, maximum gap, and overconfidence.

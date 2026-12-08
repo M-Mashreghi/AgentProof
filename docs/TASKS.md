@@ -48,8 +48,8 @@
 
 ## Phase 4 — Predictability, Perturbations & Fault Robustness
 
-- [x] **Task 4.1** — Self-Reported Confidence Protocol — Commit: `—` — GitHub: `—`
-- [ ] **Task 4.2** — Brier & Calibration Metrics — Commit: `—` — GitHub: `—`
+- [x] **Task 4.1** — Self-Reported Confidence Protocol — Commit: `9f50d47` — GitHub: [9f50d47](https://github.com/M-Mashreghi/AgentProof/commit/9f50d4769c2131fb9ee7346b55dddef47a90639e)
+- [x] **Task 4.2** — Brier & Calibration Metrics — Commit: `—` — GitHub: `—`
 - [ ] **Task 4.3** — Success Discrimination AUROC — Commit: `—` — GitHub: `—`
 - [ ] **Task 4.4** — Risk-Coverage / Selective Prediction — Commit: `—` — GitHub: `—`
 - [ ] **Task 4.5** — PerturbationGenerator Interface — Commit: `—` — GitHub: `—`
