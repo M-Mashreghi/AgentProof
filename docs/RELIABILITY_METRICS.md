@@ -28,3 +28,6 @@ never 0.
 - **Resource consistency (Task 3.5)** — `reliability.resource_consistency`: mean, std,
   and CV of tokens, tool calls, retries, wall time, and cost (cost stats are `None` if any
   run's cost is unknown).
+- **Action-distribution similarity (Task 3.7)** — `reliability.action_distribution`:
+  1 − Jensen–Shannon divergence (base 2) between per-run normalized action-count
+  distributions, averaged over run pairs (order ignored).
