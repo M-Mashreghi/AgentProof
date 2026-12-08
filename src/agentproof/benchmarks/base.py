@@ -139,6 +139,10 @@ class BenchmarkAdapter(ABC):
         """Grade against validated gold of a semantics-changing variant (optional)."""
         raise UnsupportedCapabilityError(f"{self.adapter_id} cannot grade semantic variants")
 
+    def grading_details(self, run_id: str) -> dict[str, Any] | None:
+        """Grader-side diagnostics for a graded run (no gold values), or ``None``."""
+        return None
+
     def cleanup(self) -> None:  # noqa: B027 - optional hook, default no-op
         """Release resources held by the adapter."""
 

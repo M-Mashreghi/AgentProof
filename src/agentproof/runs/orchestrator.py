@@ -237,6 +237,9 @@ class SingleRunOrchestrator:
         }
         if recovery is not None:
             artifacts["recovery"] = recovery
+        details = adapter.grading_details(run_id) if environment_error is None else None
+        if details is not None:
+            artifacts["grading_details"] = details
         manifest = self.registry.write_run(
             self.study_id,
             artifact_id,

@@ -163,6 +163,28 @@ class HarnessResult(DomainModel):
     error: str = ""
 
     @property
+    def stage(self) -> str:
+        if not self.setup_ok:
+            return "setup_failed"
+        if not self.patch_applied:
+            return "patch_failed"
+        if not self.tests_ran:
+            return "tests_not_run"
+        return "resolved" if self.resolved else "unresolved"
+
+    def summary(self) -> dict[str, Any]:
+        """Counts only: hidden test identifiers never leave the grader."""
+        return {
+            "stage": self.stage,
+            "fail_to_pass_passed": sum(self.fail_to_pass.values()),
+            "fail_to_pass_total": len(self.fail_to_pass),
+            "pass_to_pass_passed": sum(self.pass_to_pass.values()),
+            "pass_to_pass_total": len(self.pass_to_pass),
+            "harness_runtime_s": self.runtime_s,
+            "log_hash": self.log_hash,
+        }
+
+    @property
     def resolved(self) -> bool:
         return (
             self.setup_ok
@@ -402,7 +424,17 @@ class SweBenchAdapter(FileTaskAdapter):
                 if not ctx.metadata.get(key):
                     raise AdapterError(f"instance {tid!r} lacks {key}")
             commits[tid] = str(ctx.metadata["base_commit"])
-        self.grader = SweHarnessGrader(harness, commits)
+        self.swe_grader = SweHarnessGrader(harness, commits)
+        self.grader = self.swe_grader
+
+    def grading_details(self, run_id: str) -> dict[str, Any] | None:
+        result = self.swe_grader.last_result.get(run_id)
+        details: dict[str, Any] = {
+            "harness_id": self.harness.harness_id,
+            "harness_version": self.harness.harness_version,
+        }
+        details.update(result.summary() if result else {"stage": "no_patch"})
+        return details
 
     def reset_environment(self, task_id: str, seed: int) -> Environment:
         ctx = self._context(task_id)

@@ -98,3 +98,25 @@ images or the official harness: users supply a local export split into an agent-
   failing FAIL_TO_PASS/PASS_TO_PASS test → `agent_failure`; all pass → `agent_success`.
 - `FixtureHarness` is an offline deterministic harness over `examples/swebench_fixture/`
   (synthetic, not SWE-bench data; config `configs/benchmarks/swebench_fixture.yaml`).
+
+### SWE-bench trajectory / cost instrumentation (Task 7.4)
+
+`agentproof.benchmarks.swebench_instrumentation.instrument_swebench_run(artifacts)` builds a
+`SweRunReport` from one stored run (the `ArtifactRegistry.load` output; nothing is re-run):
+
+- patch statistics (`patch_sha256`, files changed, lines added/removed);
+- harness stage and hidden-test pass **counts** (`fail_to_pass`, `pass_to_pass` as
+  `(passed, total)`; test identifiers never leave the grader) and harness runtime;
+- agent wall time, model calls, token usage, cost and cost status (unknown stays `None`),
+  per-tool call counts, error and retry events;
+- provenance: benchmark id/version, adapter, environment version and hash, task version,
+  grader and harness id@version, agent unit hash, model, scaffold, seed and pricing table.
+
+Stages separate who failed: `environment_error`, `setup_failed` (infrastructure) and
+`tests_not_run` (grader/harness) are not agent-attributable; `no_patch`, `patch_failed` and
+`unresolved` are agent failures; `resolved` is success. `summarize_swebench` reports stage
+counts and a resolve rate over agent-attributable runs only.
+
+The orchestrator now stores an optional `grading_details` artifact when the adapter's
+`grading_details(run_id)` hook returns diagnostics (default `None`, so other adapters are
+unchanged). The SWE-bench adapter uses it for the harness summary.

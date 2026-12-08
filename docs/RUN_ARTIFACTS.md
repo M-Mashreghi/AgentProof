@@ -90,3 +90,10 @@ Every run now writes a `perturbation` artifact: the full `PerturbationCondition`
 perturbed run (generator/version, family, semantic class, seed, changed fields, invariant,
 grader update id), or `{"perturbation_id": "baseline"}`. The `task_context` artifact holds
 the exact variant context the agent saw. Variant gold is never written.
+
+## Grading-details artifact (Task 7.4)
+
+When `BenchmarkAdapter.grading_details(run_id)` returns a mapping, the orchestrator stores it as
+the `grading_details` artifact. It carries grader-side diagnostics (for SWE-bench: harness
+id/version, stage, hidden-test pass counts, runtime, log hash) and never gold values or hidden
+test identifiers. Adapters without diagnostics write no such artifact.
