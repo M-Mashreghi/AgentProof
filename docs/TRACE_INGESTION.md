@@ -64,3 +64,26 @@ Trace adapters support:
 
 Fixtures: `examples/otlp_trace_fixture.json`, `examples/otlp_genai_fixture.json`
 (synthetic). Tests: `tests/trace_ingest/test_otlp_ingest.py`.
+
+## OpenAI compatibility profile (Task 9.2)
+
+`agentproof.trace_ingest.openai_profile.ingest_openai_otlp` reads OpenAI Agents
+SDK-style OTLP exports (`configs/traces/openai_otlp.yaml`). It only rewrites
+attributes and then calls the generic `ingest_otlp`; the resulting traces carry
+`source.profile = "openai_otlp"` but use the same `NormalizedSpan` / trace store.
+
+| OpenAI span data type | Operation | Notes |
+|---|---|---|
+| `agent` | `agent` | `agent.name` → `gen_ai.agent.name` |
+| `generation`, `response` | `model` | `model`, `usage.*_tokens` → GenAI keys |
+| `function` | `tool` | `function.name` → tool; `function.input/output` hashed as tool payloads |
+| `mcp_tools` | `tool` | tool name `mcp_list_tools`, `openai.mcp.server` kept |
+| `handoff` | `handoff` | `openai.handoff.from_agent/to_agent`; becomes an `action` trajectory event |
+| `guardrail`, `custom` | `other` | `openai.guardrail.triggered` kept |
+
+The span type is read from the first present key in `type_keys` (exporters differ, so
+this list is configuration). Expected fields that are absent (agent name, model,
+usage, tool name, handoff target, status) are listed in the span's `unavailable`
+tuple; missing usage is `None`, never zero. Fixture:
+`examples/openai_otlp_fixture.json` (synthetic). Tests:
+`tests/trace_ingest/test_openai_profile.py`.

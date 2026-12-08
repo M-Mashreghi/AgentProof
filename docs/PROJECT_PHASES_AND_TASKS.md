@@ -2076,7 +2076,7 @@ Every task must preserve benchmark integrity, independent repeated runs, hidden-
 ---
 ### Task 9.2: OpenAI OTLP Trace Compatibility Profile
 
-**Status:** `[ ]` Not Started  
+**Status:** `[x]` Completed\
 **Depends on:** `9.1`
 
 **Task Contract**
@@ -2085,14 +2085,14 @@ Every task must preserve benchmark integrity, independent repeated runs, hidden-
 - Add fixture tests for agent and tool span normalization.
 
 **Definition of Done**
-- [ ] Implementation exists.
-- [ ] Relevant tests pass.
-- [ ] Vendor-profile mapping is versioned and loss is documented.
-- [ ] Docs/task status are synchronized.
-- [ ] `git diff --check` passes.
-- [ ] Dedicated `task(9.2): ...` commit exists.
-- [ ] Push is verified when `origin` exists.
-- [ ] Claude stops before next task.
+- [x] Implementation exists.
+- [x] Relevant tests pass.
+- [x] Vendor-profile mapping is versioned and loss is documented.
+- [x] Docs/task status are synchronized.
+- [x] `git diff --check` passes.
+- [x] Dedicated `task(9.2): ...` commit exists.
+- [x] Push is verified when `origin` exists.
+- [x] Claude stops before next task.
 
 ---
 ### Task 9.3: Golden Regression Set Builder

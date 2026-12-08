@@ -123,8 +123,8 @@
 
 ## Phase 9 — Production Trace Integration, Release Gating & Incident Learning
 
-- [x] **Task 9.1** — OTLP / OpenTelemetry Trace Ingestion — Commit: `—` — GitHub: `—`
-- [ ] **Task 9.2** — OpenAI OTLP Trace Compatibility Profile — Commit: `—` — GitHub: `—`
+- [x] **Task 9.1** — OTLP / OpenTelemetry Trace Ingestion — Commit: `ec176b3` — GitHub: [ec176b3](https://github.com/M-Mashreghi/AgentProof/commit/ec176b35715eb9683dde336fa1814c743949a7d5)
+- [x] **Task 9.2** — OpenAI OTLP Trace Compatibility Profile — Commit: `—` — GitHub: `—`
 - [ ] **Task 9.3** — Golden Regression Set Builder — Commit: `—` — GitHub: `—`
 - [ ] **Task 9.4** — Baseline-vs-Candidate Paired Diff Engine — Commit: `—` — GitHub: `—`
 - [ ] **Task 9.5** — Release Gate Policy Engine — Commit: `—` — GitHub: `—`

@@ -1,0 +1,253 @@
+{
+  "_comment": "Synthetic OpenAI-agents-style OTLP export fixture: no production data.",
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "openai-agents-fixture"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "openai.agents"
+          },
+          "spans": [
+            {
+              "traceId": "0af7651916cd43dd8448eb211c80319c",
+              "spanId": "b000000000000001",
+              "name": "triage",
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000900000000",
+              "attributes": [
+                {
+                  "key": "openai.agents.span_data.type",
+                  "value": {
+                    "stringValue": "agent"
+                  }
+                },
+                {
+                  "key": "agent.name",
+                  "value": {
+                    "stringValue": "triage"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "0af7651916cd43dd8448eb211c80319c",
+              "spanId": "b000000000000002",
+              "name": "Response",
+              "startTimeUnixNano": "1700000000010000000",
+              "endTimeUnixNano": "1700000000200000000",
+              "attributes": [
+                {
+                  "key": "openai.agents.span_data.type",
+                  "value": {
+                    "stringValue": "response"
+                  }
+                },
+                {
+                  "key": "model",
+                  "value": {
+                    "stringValue": "mock-model"
+                  }
+                },
+                {
+                  "key": "usage.input_tokens",
+                  "value": {
+                    "intValue": "80"
+                  }
+                },
+                {
+                  "key": "usage.output_tokens",
+                  "value": {
+                    "intValue": "12"
+                  }
+                }
+              ],
+              "parentSpanId": "b000000000000001",
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "0af7651916cd43dd8448eb211c80319c",
+              "spanId": "b000000000000003",
+              "name": "lookup_account",
+              "startTimeUnixNano": "1700000000210000000",
+              "endTimeUnixNano": "1700000000260000000",
+              "attributes": [
+                {
+                  "key": "openai.agents.span_data.type",
+                  "value": {
+                    "stringValue": "function"
+                  }
+                },
+                {
+                  "key": "function.name",
+                  "value": {
+                    "stringValue": "lookup_account"
+                  }
+                },
+                {
+                  "key": "function.input",
+                  "value": {
+                    "stringValue": "{\"account\":\"A-7\"}"
+                  }
+                },
+                {
+                  "key": "function.output",
+                  "value": {
+                    "stringValue": "{\"tier\":\"gold\"}"
+                  }
+                }
+              ],
+              "parentSpanId": "b000000000000001",
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "0af7651916cd43dd8448eb211c80319c",
+              "spanId": "b000000000000004",
+              "name": "Handoff",
+              "startTimeUnixNano": "1700000000270000000",
+              "endTimeUnixNano": "1700000000280000000",
+              "attributes": [
+                {
+                  "key": "openai.agents.span_data.type",
+                  "value": {
+                    "stringValue": "handoff"
+                  }
+                },
+                {
+                  "key": "handoff.from_agent",
+                  "value": {
+                    "stringValue": "triage"
+                  }
+                },
+                {
+                  "key": "handoff.to_agent",
+                  "value": {
+                    "stringValue": "billing"
+                  }
+                }
+              ],
+              "parentSpanId": "b000000000000001",
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "0af7651916cd43dd8448eb211c80319c",
+              "spanId": "b000000000000005",
+              "name": "billing",
+              "startTimeUnixNano": "1700000000290000000",
+              "endTimeUnixNano": "1700000000880000000",
+              "attributes": [
+                {
+                  "key": "openai.agents.span_data.type",
+                  "value": {
+                    "stringValue": "agent"
+                  }
+                }
+              ],
+              "parentSpanId": "b000000000000001"
+            },
+            {
+              "traceId": "0af7651916cd43dd8448eb211c80319c",
+              "spanId": "b000000000000006",
+              "name": "Generation",
+              "startTimeUnixNano": "1700000000300000000",
+              "endTimeUnixNano": "1700000000500000000",
+              "attributes": [
+                {
+                  "key": "openai.agents.span_data.type",
+                  "value": {
+                    "stringValue": "generation"
+                  }
+                },
+                {
+                  "key": "model",
+                  "value": {
+                    "stringValue": "mock-model"
+                  }
+                }
+              ],
+              "parentSpanId": "b000000000000005",
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "0af7651916cd43dd8448eb211c80319c",
+              "spanId": "b000000000000007",
+              "name": "issue_credit",
+              "startTimeUnixNano": "1700000000510000000",
+              "endTimeUnixNano": "1700000000700000000",
+              "attributes": [
+                {
+                  "key": "openai.agents.span_data.type",
+                  "value": {
+                    "stringValue": "function"
+                  }
+                },
+                {
+                  "key": "function.name",
+                  "value": {
+                    "stringValue": "issue_credit"
+                  }
+                },
+                {
+                  "key": "error.type",
+                  "value": {
+                    "stringValue": "tool_timeout"
+                  }
+                }
+              ],
+              "parentSpanId": "b000000000000005",
+              "status": {
+                "code": 2,
+                "message": "timeout"
+              }
+            },
+            {
+              "traceId": "0af7651916cd43dd8448eb211c80319c",
+              "spanId": "b000000000000008",
+              "name": "Guardrail",
+              "startTimeUnixNano": "1700000000710000000",
+              "endTimeUnixNano": "1700000000720000000",
+              "attributes": [
+                {
+                  "key": "openai.agents.span_data.type",
+                  "value": {
+                    "stringValue": "guardrail"
+                  }
+                },
+                {
+                  "key": "guardrail.triggered",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ],
+              "parentSpanId": "b000000000000005",
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

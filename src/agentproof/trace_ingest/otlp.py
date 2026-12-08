@@ -320,6 +320,8 @@ def _opt_str(value: ATTR | None) -> str | None:
 def ingest_otlp(
     payload: Mapping[str, Any] | str | bytes,
     config: TraceIngestConfig | None = None,
+    *,
+    profile: str = "otlp_json",
 ) -> list[IngestedTrace]:
     """Parse an OTLP JSON export into one :class:`IngestedTrace` per trace id."""
     config = config or TraceIngestConfig()
@@ -410,6 +412,7 @@ def ingest_otlp(
                 source=SourceProfile(
                     adapter=config.adapter,
                     adapter_version=config.version,
+                    profile=profile,
                     source_sha256=source_sha,
                     config_sha256=sha256_hex(config),
                     resource=resources.get(trace_id, {}),
@@ -504,6 +507,17 @@ def to_trajectory(
                         },
                     )
                 )
+        elif span.operation is SpanOperation.HANDOFF:
+            pending.append(
+                (
+                    span.start_ns,
+                    order * 3,
+                    {
+                        "event_type": EventType.ACTION,
+                        "attributes": base,
+                    },
+                )
+            )
         if span.status is SpanStatus.ERROR:
             pending.append(
                 (

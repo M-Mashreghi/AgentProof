@@ -2,3 +2,10 @@ adapter: openai_otlp_profile
 base_adapter: configs/traces/otlp.yaml
 version: 1
 map_agent_tool_spans: true
+# Attribute keys inspected (in order) for the OpenAI Agents SDK span-data type
+# (agent, generation, response, function, mcp_tools, handoff, guardrail, custom).
+# Exporters differ; extend this list rather than forking the trace store.
+type_keys:
+  - openai.agents.span_data.type
+  - openai.span.type
+  - span_data.type
