@@ -50,3 +50,10 @@ never 0.
   agent, manual clock): run ids, outcome/action/output hashes, and rounded summary metrics.
   `tests/regression/test_multirun_regression.py` fails with a field-level diff on any
   drift; regenerate intentionally with `python scripts/update_multirun_fixture.py`.
+
+## Robustness degradation (Task 4.12)
+
+`reliability.robustness.robustness_report` reports, per perturbation or fault arm, the
+matched-pair degradation against the baseline arm (same task, repeat, seed; agent attempts
+only), per-task deltas, paired outcome counts, and resource overhead. Dimension: robustness.
+Semantics-changing perturbation arms are labelled and not pooled with preserving arms.

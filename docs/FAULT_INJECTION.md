@@ -49,3 +49,18 @@ Fault must not alter hidden grader truth unless explicitly testing graceful fail
   `verify_grader_integrity(before, after, records)` raises `FaultIntegrityError` if gold or
   grader changed or fault runs were graded by different graders. Faults remain agent-observed
   conditions; they never become grader or environment errors.
+
+## Payload/delay faults and robustness report (Task 4.12)
+
+- `agentproof.faults.payload`: `payload_fault` / `payload_arms` for malformed JSON (typed
+  `malformed_json` error), missing optional field (seeded field dropped), stale response
+  (previous successful output replayed), and delayed response (real output after
+  `duration_ms`, default 500 ms). `check_fault_observability` also checks malformed-JSON
+  typing and delay latency.
+- `agentproof.reliability.robustness`: `robustness_report(observations, arm_of, arms)`
+  compares every arm with the baseline on matched pairs (task, repeat index, seed). Pairs
+  with a grader/environment error on either side are excluded and counted; unmatched runs
+  are counted. Per arm: baseline/arm success, `degradation` (uniform mean over tasks of the
+  per-task success-rate drop; formula in `RobustnessReport.formula`), relative degradation,
+  paired outcome counts, and token/wall-time/cost overhead (cost `None` if any is unknown).
+  Arms carry kind and semantic class and are never pooled into one score.

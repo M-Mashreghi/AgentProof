@@ -128,8 +128,13 @@ def check_fault_observability(record: RunRecord, faults: Sequence[FaultCondition
             problems.append(
                 f"{record.run_id}: {cond.kind.value} surfaced as {firing.observed_error!r}"
             )
-        if cond.kind is FaultKind.TIMEOUT and (firing.latency_ms or 0.0) < cond.duration_ms:
-            problems.append(f"{record.run_id}: timeout latency below its duration")
+        if cond.kind is FaultKind.MALFORMED_JSON and firing.observed_error != "malformed_json":
+            problems.append(
+                f"{record.run_id}: malformed_json surfaced as {firing.observed_error!r}"
+            )
+        delayed = cond.kind in (FaultKind.TIMEOUT, FaultKind.DELAYED_RESPONSE)
+        if delayed and (firing.latency_ms or 0.0) < cond.duration_ms:
+            problems.append(f"{record.run_id}: {cond.kind.value} latency below its duration")
     if not faults and fault_trace(record.trajectory):
         problems.append(f"{record.run_id}: baseline run contains injected faults")
     return problems
