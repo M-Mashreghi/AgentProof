@@ -60,3 +60,10 @@ agentproof dashboard --out data/runs                                   # prints 
 - Exit codes: `0` success; `3` configuration/infrastructure failure (unknown config, fault kind,
   policy, non-mock provider); `4` artifact-integrity failure (tampered or incomplete runs).
   `2` stays reserved for release-gate BLOCK (Phase 9).
+
+## `agentproof release-audit` (Task 8.12)
+
+`agentproof release-audit [--root .]` scans tracked files for credentials, hidden
+answers, private data/traces, missing license, unlisted screenshots, unmarked
+percentage claims, and version drift. Prints JSON (`passed`, `blocking`, `warnings`);
+exit `0` when nothing blocks, `4` (integrity) otherwise. See `docs/RELEASE_CHECKLIST.md`.

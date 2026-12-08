@@ -118,8 +118,8 @@
 - [x] **Task 8.8** — Cost / Pareto / Drift Dashboard — Commit: `9b1693b` — GitHub: [9b1693b](https://github.com/M-Mashreghi/AgentProof/commit/9b1693bb50fc4ca69b0d592b2ec7a6a849eb3218)
 - [x] **Task 8.9** — Full Run Audit Trail — Commit: `d4c2ef6` — GitHub: [d4c2ef6](https://github.com/M-Mashreghi/AgentProof/commit/d4c2ef6724444cf255836309e4dfddcff9a4a752)
 - [x] **Task 8.10** — Typer CLI & End-to-End Fixture Demo — Commit: `055c613` — GitHub: [055c613](https://github.com/M-Mashreghi/AgentProof/commit/055c613d484ea90988b37f4f5a3e08acc8886b0f)
-- [x] **Task 8.11** — GitHub Actions CI & Clean-Clone Reproduction — Commit: `—` — GitHub: `—`
-- [ ] **Task 8.12** — Secrets / Benchmark Privacy / Portfolio Release Audit — Commit: `—` — GitHub: `—`
+- [x] **Task 8.11** — GitHub Actions CI & Clean-Clone Reproduction — Commit: `4227de7` — GitHub: [4227de7](https://github.com/M-Mashreghi/AgentProof/commit/4227de77b4bb075cbdf8f48f5a1564a194a905ae)
+- [x] **Task 8.12** — Secrets / Benchmark Privacy / Portfolio Release Audit — Commit: `—` — GitHub: `—`
 
 ## Phase 9 — Production Trace Integration, Release Gating & Incident Learning
 

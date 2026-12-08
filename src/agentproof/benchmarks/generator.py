@@ -33,7 +33,7 @@ from typing import Any
 
 from agentproof.domain.base import DomainModel, canonical_json, sha256_hex
 
-TOKEN = re.compile(r"[a-z0-9]+")
+TOKEN = re.compile(r"[a-z0-9]+")  # release-audit: allow-fake-secret
 
 
 def tokens(text: str) -> set[str]:

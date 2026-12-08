@@ -40,3 +40,10 @@ tier, and the run's `grading_details.publishable` flag records the tier for expo
 Generated benchmarks are pinned by family id, family version and seed; their gold is computed,
 independently verified and audited before files are written, and near-duplicates of existing
 public corpora are rejected to limit contamination. Gold stays in a separate grader-only file.
+
+## Release audit (Task 8.12)
+
+`agentproof release-audit` blocks a public release when gold keys appear in
+agent-visible task sources, gated dataset files (e.g. GAIA) are committed, private
+trace/benchmark paths are tracked, or credential shapes are present. Fake test
+credentials must be explicitly marked `release-audit: allow-fake-secret`.

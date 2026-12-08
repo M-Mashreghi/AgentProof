@@ -190,6 +190,19 @@ def demo(
     )
 
 
+@app.command("release-audit")
+def release_audit(
+    root: Annotated[Path, typer.Option("--root", help="Repository root.")] = Path("."),
+) -> None:
+    """Audit tracked files for secrets, hidden answers, private data, license, claims."""
+    from agentproof.release_audit import run_release_audit, summary
+
+    audit = run_release_audit(root.resolve())
+    _emit(summary(audit))
+    if not audit.passed:
+        raise typer.Exit(EXIT_INTEGRITY)
+
+
 @app.command()
 def dashboard(out: OutDir = Path("data/runs")) -> None:
     """Print the command that opens the read-only dashboard over an artifact root."""

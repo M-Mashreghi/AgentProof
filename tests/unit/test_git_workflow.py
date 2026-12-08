@@ -137,7 +137,7 @@ def test_pre_commit_staging_rules(tmp_path):
     assert state.untracked == ("b.txt",)
     assert check_pre_commit(state).ok
 
-    (repo / ".env").write_text("SECRET=1\n")
+    (repo / ".env").write_text("SECRET=1\n")  # release-audit: allow-fake-secret
     git(repo, "add", "-f", ".env")
     report = check_pre_commit(inspect_repo(repo))
     assert any(".env" in e for e in report.errors)

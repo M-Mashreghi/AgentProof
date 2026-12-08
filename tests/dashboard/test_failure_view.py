@@ -16,7 +16,8 @@ IDENTITY = RunIdentity(
     agent_unit_hash="b" * 64,
     seed=1,
 )
-SECRET = "sk-" + "A1b2C3d4E5f6G7h8I9j0"
+SECRET = "sk-" + "A1b2C3d4E5f6G7h8I9j0"  # release-audit: allow-fake-secret
+LEAKY_REASON = f"mismatch; api_key={SECRET}"  # release-audit: allow-fake-secret
 
 
 def outcome(cls, reason="wrong value"):
@@ -39,9 +40,7 @@ def traj():
 
 
 def test_agent_failure_shows_label_evidence_and_scrubbed_reason():
-    detail = failure_detail(
-        IDENTITY, traj(), outcome(OutcomeClass.AGENT_FAILURE, f"mismatch; api_key={SECRET}")
-    )
+    detail = failure_detail(IDENTITY, traj(), outcome(OutcomeClass.AGENT_FAILURE, LEAKY_REASON))
     assert detail.attribution == "agent"
     assert detail.outcome["mismatched_fields"] == ["value"]
     assert SECRET not in json.dumps(detail.model_dump(mode="json"))
@@ -104,7 +103,11 @@ def test_failure_rows_skip_successes():
 
 
 def test_scrub_patterns():
-    text = f"Bearer abcdefghijklmnop123 and {SECRET} and AKIA1234567890ABCDEF password: hunter2"
+    # release-audit markers: these are deliberately fake credential shapes.
+    bearer = "Bearer abcdefghijklmnop123"  # release-audit: allow-fake-secret
+    aws = "AKIA1234567890ABCDEF"  # release-audit: allow-fake-secret
+    pwd = "password: hunter2"  # release-audit: allow-fake-secret
+    text = f"{bearer} and {SECRET} and {aws} {pwd}"
     clean = scrub(text)
     assert not find_secrets(clean) and "hunter2" not in clean and SECRET not in clean
     assert scrub("plain reason") == "plain reason"
