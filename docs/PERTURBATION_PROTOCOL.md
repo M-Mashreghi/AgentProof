@@ -29,3 +29,8 @@ Validate invariants before evaluation.
   bullet formatting with the same word sequence, and declared field renames
   (`metadata.schema_mapping`). Use only with adapters declaring
   `structural_perturbation`.
+- **Distractor context (Task 4.8)** — `perturbations.distractors.DistractorContext` (bank v1):
+  appends seed-chosen sentences from a fixed bank after the instruction or under a new
+  `inputs.context_notes` key. Bank sentences carry no numbers/ids/quoted strings and any
+  sentence sharing a word with the task is filtered out, so required information and grader
+  truth are unchanged; the original text is kept verbatim.
