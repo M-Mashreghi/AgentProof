@@ -59,3 +59,10 @@ Classification cites trajectory event ids. LLM-assisted classification is option
   blinded decisions (default) and a minimum number of independent reviewers (default 2).
   Unanimous decisions become `confirmed`; disagreement requires an adjudicator who is not one
   of the reviewers (`adjudicated`). Agreement rate and all decisions are recorded.
+- **Partial-trajectory features (Task 5.5)** — `agentproof.prediction.features` (v1).
+  `checkpoint_features(trajectory, checkpoint)` truncates the trajectory at an observable
+  checkpoint (first N events, N-th tool result, or events strictly before T seconds) and
+  computes error/repeat/retry/loop/elapsed/token/confidence features from visible events
+  only; final output, final confidence, end time, and total length are never used.
+  Confidence features record their channel. `feature_row` adds run/task/condition ids and
+  the `eventual_failure` label (`None` for grader/environment errors).
