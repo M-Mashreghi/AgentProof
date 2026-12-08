@@ -56,3 +56,15 @@ failures), Brier, ECE, MCE, over-confidence, reliability-diagram bins, AUROC wit
 risk-coverage curve with AURC/E-AURC, and an abstention simulation (threshold chosen on
 validation tasks, applied to held-out tasks) for several target risks. Fewer than 30 samples,
 missing confidences and undefined AUROC are shown as warnings.
+
+### Robustness tab (Task 8.5)
+
+`dashboard/views/robustness.py` derives arms from the stored `perturbation` and `request`
+artifacts (perturbation family and generator@version; fault kind and target), so the same arm
+is recognised across tasks even though perturbation ids are per task. Each arm is compared with
+the baseline on matched pairs (same task, repeat index, seed) using the Task 4.12 formula:
+pairs, excluded pairs, baseline/arm success, degradation, relative degradation, discordant
+counts and token/cost overhead. A task × arm heatmap shows per-task degradation, and a
+provenance table lists generators, families, semantic class, perturbation seeds and fault
+triggers/seeds. Semantics-changing arms are labelled and never pooled; there is no overall
+robustness score.

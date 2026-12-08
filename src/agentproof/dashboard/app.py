@@ -14,10 +14,17 @@ import streamlit as st
 from agentproof.dashboard.store import EvaluationStore, EvaluationSummary
 from agentproof.dashboard.views.calibration import calibration_view, channels
 from agentproof.dashboard.views.capability import capability_view, conditions, run_drilldown
+from agentproof.dashboard.views.robustness import assign_arms, robustness_view
 from agentproof.dashboard.views.trajectories import compare_runs, event_rows
 from agentproof.reliability.observations import RunObservation
 
-TAB_LABELS = ["Integrity", "Capability & multi-run", "Trajectory comparison", "Predictability"]
+TAB_LABELS = [
+    "Integrity",
+    "Capability & multi-run",
+    "Trajectory comparison",
+    "Predictability",
+    "Robustness",
+]
 
 
 def integrity_rows(summary: EvaluationSummary) -> list[dict[str, str]]:
@@ -71,6 +78,8 @@ def main() -> None:
         render_trajectories(observations)
     with tabs[3]:
         render_calibration(observations)
+    with tabs[4]:
+        render_robustness(store, key, observations)
 
 
 def render_capability(observations: list[RunObservation]) -> None:
@@ -131,6 +140,26 @@ def render_calibration(observations: list[RunObservation]) -> None:
         x_label="accepted (ordered by confidence)",
     )
     st.dataframe(list(view.abstention), hide_index=True)
+
+
+def render_robustness(store: EvaluationStore, key: str, observations: list[RunObservation]) -> None:
+    arm_of, provenance = assign_arms(store, key)
+    if len(provenance) < 2:
+        st.info("This evaluation has no perturbation or fault arms.")
+        return
+    try:
+        view = robustness_view(observations, arm_of, provenance)
+    except ValueError as exc:
+        st.warning(str(exc))
+        return
+    st.caption(view.formula)
+    for note in view.notes:
+        st.info(note)
+    st.dataframe(list(view.arms), hide_index=True)
+    st.subheader("Degradation heatmap (task × arm, baseline − arm success)")
+    st.dataframe(list(view.heatmap), hide_index=True)
+    st.subheader("Arm provenance")
+    st.dataframe([p.model_dump(mode="json") for p in view.provenance], hide_index=True)
 
 
 if __name__ == "__main__":
