@@ -26,7 +26,8 @@ def incident():
 
 
 def test_redact_text_and_objects():
-    text, kinds = redact_text("mail sam@mail.test card 4111 1111 1111 1111 token=abc123xyz")
+    fake = "token=abc123xyz"  # release-audit: allow-fake-secret
+    text, kinds = redact_text(f"mail sam@mail.test card 4111 1111 1111 1111 {fake}")
     assert "sam@mail.test" not in text and "4111" not in text and "abc123xyz" not in text
     assert {"email", "card_number", "assigned_secret"} <= set(kinds)
     obj, found = redact_obj({"user.id": "u-1", "note": ["call +1 555 123 4567"]}, ["user.id"])

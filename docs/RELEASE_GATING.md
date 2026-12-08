@@ -52,7 +52,7 @@ A gate can require both a magnitude threshold and statistical evidence, but the 
 - `GoldenSet.content_hash()` covers every case; `write_golden_set` writes
   `public.jsonl`, `hidden.jsonl` and `manifest.json`, and refuses to rewrite an
   existing version with different content. `load_golden_set` re-verifies the hash.
-- `contamination_warnings(set, corpus)` flags exact or ≥50% word-5-gram overlap
+- `contamination_warnings(set, corpus)` flags exact or ≥50% (default threshold) word-5-gram overlap
   between a case instruction and any training / prompt-tuning / few-shot text.
 
 ## Paired diff engine (Task 9.4)

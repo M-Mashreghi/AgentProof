@@ -57,3 +57,24 @@ Do not store production secrets or unnecessary user data.
 - `public_summary()` refuses unless the privacy review is approved, and then exposes
   only the minimized, redacted proposal; production trace payloads are never
   auto-published.
+
+## Regression loop (Task 9.10)
+
+`agentproof.incidents.regression_loop`:
+
+- `incident_to_golden_case(incident, case_id=, benchmark_id=, instruction=,
+  tool_names=, invariants=, reviewer=)` requires an **approved privacy review** and a
+  minimized proposal. The resulting `GoldenCase` (provenance `incident`, redacted,
+  critical when severity is high/critical) keeps the versioned `InvariantSpec`s and the
+  fault to inject in the hidden grader state (`invariant_version`), never in the
+  agent-visible input.
+- `InvariantSpec` kinds: `no_restricted_after_error_without_reverify`
+  (restricted tool called after an error before any verify tool) and
+  `max_tool_errors`. `check_invariant(trajectory, spec)` cites violating event ids.
+- `verify_fix(case, old=, new=, fixed_by=)` checks that the old configuration's
+  trajectory violates the invariant (reproduced) and the fixed candidate's satisfies
+  it (resolved). Missing trajectories mean "not verified", never assumed success.
+  `apply_verification` records reproduction status, golden linkage and — only when
+  verified — the fixed-by commit/version on both the case and the incident.
+- `RegressionLedger` (append-only JSONL) refuses a second case for the same incident
+  or the same normalized public input.

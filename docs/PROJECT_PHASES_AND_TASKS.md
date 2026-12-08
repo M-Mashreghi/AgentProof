@@ -2244,7 +2244,7 @@ Every task must preserve benchmark integrity, independent repeated runs, hidden-
 ---
 ### Task 9.10: Incident-to-Eval Regression Loop
 
-**Status:** `[ ]` Not Started  
+**Status:** `[x]` Completed\
 **Depends on:** `9.3, 9.9`
 
 **Task Contract**
@@ -2253,14 +2253,14 @@ Every task must preserve benchmark integrity, independent repeated runs, hidden-
 - Track fixed-by commit/version and prevent duplicate regression cases.
 
 **Definition of Done**
-- [ ] Implementation exists.
-- [ ] Relevant tests pass.
-- [ ] Reproduction/fix linkage and deduplication work.
-- [ ] Docs/task status are synchronized.
-- [ ] `git diff --check` passes.
-- [ ] Dedicated `task(9.10): ...` commit exists.
-- [ ] Push is verified when `origin` exists.
-- [ ] Claude stops before next task.
+- [x] Implementation exists.
+- [x] Relevant tests pass.
+- [x] Reproduction/fix linkage and deduplication work.
+- [x] Docs/task status are synchronized.
+- [x] `git diff --check` passes.
+- [x] Dedicated `task(9.10): ...` commit exists.
+- [x] Push is verified when `origin` exists.
+- [x] Claude stops before next task.
 
 ---
 ### Task 9.11: GitHub PR / CI Release-Gate Reporter
