@@ -17,3 +17,16 @@ Categories:
 - ambiguous/unknown
 
 Classification cites trajectory event ids. LLM-assisted classification is optional and reviewable.
+
+## Implementation (Phase 5)
+
+- **Failure evidence model (Task 5.1)** — `agentproof.domain.failures` (taxonomy v1):
+  `FailureCategory` (the 14 categories above), `CategoryEvidence` (category + cited
+  trajectory event ids + short rationale; only `ambiguous_unknown` may cite nothing),
+  and `FailureLabel` with a primary category, contributing causes, `LabelSource`
+  (rule / LLM-assisted / human, id + version), optional classifier confidence, and
+  `ReviewStatus`. Labels carry the full `RunIdentity` plus grader id/version and outcome.
+  Grader/environment/ambiguous outcomes may only use `grader_environment_failure` or
+  `ambiguous_unknown`; agent categories only explain `agent_failure`; successful runs get
+  no label; human labels must carry a review decision. `check_evidence(trajectory)` rejects
+  citations of events that do not exist.

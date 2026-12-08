@@ -59,11 +59,11 @@
 - [x] **Task 4.9** — Perturbation Invariant Validator — Commit: `46fc510` — GitHub: [46fc510](https://github.com/M-Mashreghi/AgentProof/commit/46fc510ed80d3149971de92e289008a617ce181b)
 - [x] **Task 4.10** — Matched Robustness Study Builder — Commit: `4a220f0` — GitHub: [4a220f0](https://github.com/M-Mashreghi/AgentProof/commit/4a220f0bb39c500b9e3abf3f9dc893a7d421c434)
 - [x] **Task 4.11** — Fault Injector & Transport Faults — Commit: `1c964af` — GitHub: [1c964af](https://github.com/M-Mashreghi/AgentProof/commit/1c964af9385dcf21d359de6293c719fdb742ae85)
-- [x] **Task 4.12** — Payload / Delay Faults & Robustness Report — Commit: `—` — GitHub: `—`
+- [x] **Task 4.12** — Payload / Delay Faults & Robustness Report — Commit: `a09c017` — GitHub: [a09c017](https://github.com/M-Mashreghi/AgentProof/commit/a09c0178f4e7b605db2f1abadc951026896a5c8b)
 
 ## Phase 5 — Failure Analysis, Recovery & Selective Intervention
 
-- [ ] **Task 5.1** — Failure Evidence / Taxonomy Model — Commit: `—` — GitHub: `—`
+- [x] **Task 5.1** — Failure Evidence / Taxonomy Model — Commit: `—` — GitHub: `—`
 - [ ] **Task 5.2** — Rule-Based Failure Diagnostics — Commit: `—` — GitHub: `—`
 - [ ] **Task 5.3** — Optional LLM-Assisted Failure Classifier — Commit: `—` — GitHub: `—`
 - [ ] **Task 5.4** — Human Review / Adjudication Schema — Commit: `—` — GitHub: `—`
