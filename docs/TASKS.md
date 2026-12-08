@@ -42,8 +42,8 @@
 - [x] **Task 3.7** — Trajectory Action-Distribution Similarity — Commit: `3f94ed0` — GitHub: [3f94ed0](https://github.com/M-Mashreghi/AgentProof/commit/3f94ed07d73a33e343809eec7acc4c5f868e69a9)
 - [x] **Task 3.8** — Trajectory Sequence Similarity — Commit: `17d4d3d` — GitHub: [17d4d3d](https://github.com/M-Mashreghi/AgentProof/commit/17d4d3d67ec63e7f17189c72a8fd83b81a84b44a)
 - [x] **Task 3.9** — Loop / Retry / Tool-Churn Diagnostics — Commit: `8ff0af0` — GitHub: [8ff0af0](https://github.com/M-Mashreghi/AgentProof/commit/8ff0af01184af2480eefb54fb1a8db4d85d5b541)
-- [x] **Task 3.10** — Per-Task Reliability Profile — Commit: `—` — GitHub: `—`
-- [ ] **Task 3.11** — Benchmark Reliability Summary — Commit: `—` — GitHub: `—`
+- [x] **Task 3.10** — Per-Task Reliability Profile — Commit: `d6c5d31` — GitHub: [d6c5d31](https://github.com/M-Mashreghi/AgentProof/commit/d6c5d3159e39d95df1c3af91231c0d0688f38f0d)
+- [x] **Task 3.11** — Benchmark Reliability Summary — Commit: `—` — GitHub: `—`
 - [ ] **Task 3.12** — Deterministic Multi-Run Regression Fixture — Commit: `—` — GitHub: `—`
 
 ## Phase 4 — Predictability, Perturbations & Fault Robustness

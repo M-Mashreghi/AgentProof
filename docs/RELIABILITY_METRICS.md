@@ -41,3 +41,7 @@ never 0.
 - **Per-task profile (Task 3.10)** — `reliability.profile.task_profile`: one task and one
   condition; capability, all-k, outcome consistency, resource consistency, trajectory
   similarity, and per-run diagnostics stay separate fields (no single score).
+- **Benchmark summary (Task 3.11)** — `reliability.summary.summarize`: per metric, the
+  dimension, per-task values (bootstrap-ready), weighted mean over tasks where defined
+  (weighting named explicitly: `uniform` or a custom `task_weights` name), and coverage.
+  No cross-dimension aggregate.
