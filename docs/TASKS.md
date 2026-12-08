@@ -33,7 +33,7 @@
 
 ## Phase 3 — Multi-Run Evaluation, Trajectories & Consistency
 
-- [ ] **Task 3.1** — Repeated-Run Study Builder — Commit: `—` — GitHub: `—`
+- [x] **Task 3.1** — Repeated-Run Study Builder — Commit: `—` — GitHub: `—`
 - [ ] **Task 3.2** — Capability Metrics — Commit: `—` — GitHub: `—`
 - [ ] **Task 3.3** — All-K Repeated Success Reliability — Commit: `—` — GitHub: `—`
 - [ ] **Task 3.4** — Outcome Consistency Metrics — Commit: `—` — GitHub: `—`
