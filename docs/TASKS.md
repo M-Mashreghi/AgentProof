@@ -37,8 +37,8 @@
 - [x] **Task 3.2** — Capability Metrics — Commit: `6d00b02` — GitHub: [6d00b02](https://github.com/M-Mashreghi/AgentProof/commit/6d00b0264a709f171f88d15544ef663baba2925b)
 - [x] **Task 3.3** — All-K Repeated Success Reliability — Commit: `0272b21` — GitHub: [0272b21](https://github.com/M-Mashreghi/AgentProof/commit/0272b21d8ba1848d60abd9f099b31a4fab021252)
 - [x] **Task 3.4** — Outcome Consistency Metrics — Commit: `ec7ad93` — GitHub: [ec7ad93](https://github.com/M-Mashreghi/AgentProof/commit/ec7ad93dd6b6b22a612b305520211b153b251bc6)
-- [x] **Task 3.5** — Resource Consistency Metrics — Commit: `—` — GitHub: `—`
-- [ ] **Task 3.6** — Normalized Trajectory Action Vocabulary — Commit: `—` — GitHub: `—`
+- [x] **Task 3.5** — Resource Consistency Metrics — Commit: `8fe766a` — GitHub: [8fe766a](https://github.com/M-Mashreghi/AgentProof/commit/8fe766a5e297abded953904a3788d6bc98892991)
+- [x] **Task 3.6** — Normalized Trajectory Action Vocabulary — Commit: `—` — GitHub: `—`
 - [ ] **Task 3.7** — Trajectory Action-Distribution Similarity — Commit: `—` — GitHub: `—`
 - [ ] **Task 3.8** — Trajectory Sequence Similarity — Commit: `—` — GitHub: `—`
 - [ ] **Task 3.9** — Loop / Retry / Tool-Churn Diagnostics — Commit: `—` — GitHub: `—`
