@@ -20,6 +20,9 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping, Sequence
 from decimal import Decimal
+from typing import Any
+
+from pydantic import Field
 
 from agentproof.agents.base import (
     AgentAdapter,
@@ -61,6 +64,15 @@ class RunRequest(DomainModel):
     faults: tuple[FaultCondition, ...] = ()
     recovery_id: Identifier = NO_RECOVERY
     attempt: int = 0  # explicit scheduler retries of infrastructure failures
+
+
+class RecoveryAttempt(DomainModel):
+    """How a recovery runner wants one attempt executed (never carries gold)."""
+
+    attempt_index: int = Field(ge=0)
+    policy_id: Identifier
+    guidance: str | None = Field(default=None, max_length=2000)
+    inject_faults: bool = True
 
 
 class RunRecord(DomainModel):
@@ -113,13 +125,23 @@ class SingleRunOrchestrator:
         self.guard = guard
         self.variants = dict(variants or {})
 
-    def run(self, agent: AgentAdapter, request: RunRequest) -> RunRecord:
+    def run(
+        self,
+        agent: AgentAdapter,
+        request: RunRequest,
+        recovery: RecoveryAttempt | None = None,
+    ) -> RunRecord:
         adapter = self.adapter
         task = adapter.load_task(request.task_id)
         public = adapter.task_context(request.task_id)
         variant = self._variant(request, task)
         if variant is not None:
             public = variant.variant
+        if recovery is not None and recovery.guidance:
+            public = public.model_copy(
+                update={"metadata": {**public.metadata, "recovery_guidance": recovery.guidance}}
+            )
+        inject = recovery is None or recovery.inject_faults
         unit = agent.evaluation_unit()
         metadata = adapter.benchmark_metadata()
         env = adapter.reset_environment(request.task_id, request.seed)
@@ -141,7 +163,7 @@ class SingleRunOrchestrator:
             env,
             recorder,
             clock,
-            injector=FaultInjector(request.faults),
+            injector=FaultInjector(request.faults if inject else ()),
             tool_costs=self.tool_costs,
             max_calls=self.max_tool_calls,
         )
@@ -196,26 +218,29 @@ class SingleRunOrchestrator:
                 outcome = adapter.grade(submission)
 
         cost = self._cost(run_id, unit.model.provider, unit.model.model_id, trajectory, toolbox)
+        artifacts: dict[str, Any] = {
+            "identity": identity,
+            "request": request,
+            "benchmark": metadata,
+            "task_context": public,
+            "perturbation": (
+                variant.condition if variant else {"perturbation_id": BASELINE_CONDITION}
+            ),
+            "agent_unit": unit,
+            "trajectory": trajectory,
+            "grade": outcome,
+            "cost": cost,
+            "isolation": {
+                "guarded": self.guard is not None,
+                "findings": [f.model_dump(mode="json") for f in findings],
+            },
+        }
+        if recovery is not None:
+            artifacts["recovery"] = recovery
         manifest = self.registry.write_run(
             self.study_id,
             artifact_id,
-            {
-                "identity": identity,
-                "request": request,
-                "benchmark": metadata,
-                "task_context": public,
-                "perturbation": (
-                    variant.condition if variant else {"perturbation_id": BASELINE_CONDITION}
-                ),
-                "agent_unit": unit,
-                "trajectory": trajectory,
-                "grade": outcome,
-                "cost": cost,
-                "isolation": {
-                    "guarded": self.guard is not None,
-                    "findings": [f.model_dump(mode="json") for f in findings],
-                },
-            },
+            artifacts,
             code_commit=self.code_commit,
             created_at=trajectory.ended_at,
         )

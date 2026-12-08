@@ -23,3 +23,17 @@ Compare matched task conditions. Recovery systems receive no gold answers. Repor
   verify, rollback, abstain, escalate (simulated). `condition()` yields the typed
   `RecoveryCondition` (gold access always false); `NoRecovery` maps to the `none` condition.
   `attempts_cost` returns `None` when any attempt's cost is unknown.
+- **Retry / replan (Task 5.9)** — `agentproof.recovery.retry`: `RetryPolicy` (fresh retry)
+  and `ReplanPolicy` (fresh attempt with guidance) share `RetryTriggers` (incomplete attempt,
+  listed tool error types, listed rule-diagnostic categories, optional typed-confidence or
+  risk thresholds). Replan guidance summarises only tool names, error types, diagnostic
+  categories, and incomplete-attempt counts — never earlier outputs or gold.
+  `agentproof.recovery.runner.RecoveryRunner` runs the first attempt like the base condition,
+  then fresh attempts (new agent, derived seed) while the policy asks for them, capped by
+  `max_interventions`. Faults are transient by default (first attempt only;
+  `faults_on_retry=True` keeps them). Attempts are graded as usual but grades never reach the
+  policy; the episode outcome is the accepted attempt's grade. `RecoveryEpisode` records each
+  decision, total tokens/latency/tool calls/cost (`None` if any cost unknown) and overhead
+  vs. the first attempt. Orchestrator attempts write a `recovery` artifact (attempt index,
+  policy, guidance, whether faults were injected); guidance reaches the agent as
+  `metadata.recovery_guidance`.
