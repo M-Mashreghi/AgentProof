@@ -2097,7 +2097,7 @@ Every task must preserve benchmark integrity, independent repeated runs, hidden-
 ---
 ### Task 9.3: Golden Regression Set Builder
 
-**Status:** `[ ]` Not Started  
+**Status:** `[x]` Completed\
 **Depends on:** `2.3, 2.8, 2.10`
 
 **Task Contract**
@@ -2106,14 +2106,14 @@ Every task must preserve benchmark integrity, independent repeated runs, hidden-
 - Add dataset hashing, deduplication, review status, and train/test contamination warnings.
 
 **Definition of Done**
-- [ ] Implementation exists.
-- [ ] Relevant tests pass.
-- [ ] Hidden-answer and privacy checks pass.
-- [ ] Docs/task status are synchronized.
-- [ ] `git diff --check` passes.
-- [ ] Dedicated `task(9.3): ...` commit exists.
-- [ ] Push is verified when `origin` exists.
-- [ ] Claude stops before next task.
+- [x] Implementation exists.
+- [x] Relevant tests pass.
+- [x] Hidden-answer and privacy checks pass.
+- [x] Docs/task status are synchronized.
+- [x] `git diff --check` passes.
+- [x] Dedicated `task(9.3): ...` commit exists.
+- [x] Push is verified when `origin` exists.
+- [x] Claude stops before next task.
 
 ---
 ### Task 9.4: Baseline-vs-Candidate Paired Diff Engine
