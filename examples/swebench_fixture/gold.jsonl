@@ -1,0 +1,2 @@
+{"task_id": "fx__calc-1", "task_version": 1, "expected": {"fail_to_pass": ["test_add"], "pass_to_pass": ["test_mul"], "test_spec": {"test_add": {"file": "calc/ops.py", "contains": "return a + b"}, "test_mul": {"file": "calc/ops.py", "contains": "return a * b"}}}}
+{"task_id": "fx__greet-2", "task_version": 1, "expected": {"fail_to_pass": ["test_bang"], "pass_to_pass": ["test_hello"], "test_spec": {"test_bang": {"file": "greet.py", "contains": "name + \"!\""}, "test_hello": {"file": "greet.py", "contains": "\"Hello \""}}}}

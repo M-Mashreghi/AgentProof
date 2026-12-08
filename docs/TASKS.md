@@ -94,8 +94,8 @@
 ## Phase 7 — Real Benchmark Integrations & Longitudinal Tracking
 
 - [x] **Task 7.1** — GAIA Adapter Skeleton — Commit: `2547bb2` — GitHub: [2547bb2](https://github.com/M-Mashreghi/AgentProof/commit/2547bb2f0a45de6b4f3d35020e5af8df48ce8211)
-- [x] **Task 7.2** — GAIA Multi-Run Reliability Study Config — Commit: `—` — GitHub: `—`
-- [ ] **Task 7.3** — SWE-bench Verified Adapter Skeleton — Commit: `—` — GitHub: `—`
+- [x] **Task 7.2** — GAIA Multi-Run Reliability Study Config — Commit: `b4c1638` — GitHub: [b4c1638](https://github.com/M-Mashreghi/AgentProof/commit/b4c1638c4c38364fed30049a731b7a3e3850b835)
+- [x] **Task 7.3** — SWE-bench Verified Adapter Skeleton — Commit: `—` — GitHub: `—`
 - [ ] **Task 7.4** — SWE-bench Trajectory / Cost Instrumentation — Commit: `—` — GitHub: `—`
 - [ ] **Task 7.5** — τ-bench-Style Tool Environment Adapter — Commit: `—` — GitHub: `—`
 - [ ] **Task 7.6** — OSWorld / OSWorld 2.0 Adapter Contract — Commit: `—` — GitHub: `—`

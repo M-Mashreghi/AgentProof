@@ -22,10 +22,12 @@ from agentproof.benchmarks.environment_contract import (
 )
 from agentproof.benchmarks.file_tasks import FileTaskAdapter
 from agentproof.benchmarks.gaia import GaiaAdapter
+from agentproof.benchmarks.swebench import SweBenchAdapter
 from agentproof.benchmarks.synthetic import SyntheticBenchmarkAdapter, SyntheticEnvironment
 
 __all__ = [
     "GaiaAdapter",
+    "SweBenchAdapter",
     "CustomTaskAdapter",
     "FileTaskAdapter",
     "StaticEnvironment",

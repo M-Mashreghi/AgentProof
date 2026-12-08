@@ -73,3 +73,28 @@ benchmark (`configs/benchmarks/synthetic.yaml`).
   calibration study with target risks 0.1/0.2, and the GAIA perturbation policy
   `configs/perturbations/gaia_perturbations_v1.yaml` (paraphrase, distractor, format only;
   no structural or semantics-changing variants because GAIA tasks have a single question).
+
+### SWE-bench Verified adapter skeleton (Task 7.3)
+
+`agentproof.benchmarks.swebench.SweBenchAdapter` (registered as `swebench`) targets the
+500-instance human-validated Verified subset. AgentProof does not vendor the dataset, Docker
+images or the official harness: users supply a local export split into an agent-visible
+`task_source` and a grader-only `grader_source`, plus a `SweHarness` implementation.
+
+- Public records carry the instance id, problem statement (`instruction`), `repo`,
+  `base_commit`, `version` and `environment_setup_commit`. Gold `patch`, `test_patch`,
+  `FAIL_TO_PASS`/`PASS_TO_PASS` in a public record raise `HiddenStateLeakError`; `hints_text`
+  is rejected unless `reliability.allow_hints` is set.
+- The config must set `requirements.pin_harness_version`, `requirements.pin_agent_scaffold`,
+  `guards.isolate_repo_per_run`, `guards.no_public_solution_retrieval` and `subset: verified`;
+  the loaded instance count must equal `expected_instances` (500 when unset).
+- The harness id/version become the grader id/version in `BenchmarkMetadata`, so results from
+  different harness versions are not comparable. The agent scaffold is pinned on the agent side.
+- Every reset builds a fresh isolated workspace from `SweHarness.repository` with only
+  `list_files`, `read_file`, `write_file` and `diff` tools (no retrieval). The agent submits
+  `{"patch": <unified diff>}`.
+- Grading applies the patch to a fresh checkout and runs hidden tests. Harness setup failure →
+  `environment_error`; tests unable to run → `grader_error`; empty or unappliable patch, or any
+  failing FAIL_TO_PASS/PASS_TO_PASS test → `agent_failure`; all pass → `agent_success`.
+- `FixtureHarness` is an offline deterministic harness over `examples/swebench_fixture/`
+  (synthetic, not SWE-bench data; config `configs/benchmarks/swebench_fixture.yaml`).

@@ -1,0 +1,18 @@
+# Synthetic SWE-bench-style fixture (not SWE-bench data) used to test the adapter offline.
+benchmark_id: swebench_fixture
+benchmark_version: 1
+adapter: swebench
+enabled: true
+subset: verified
+expected_instances: 2
+task_source: examples/swebench_fixture/tasks.jsonl
+grader_source: examples/swebench_fixture/gold.jsonl
+requirements:
+  pin_harness_version: true
+  pin_agent_scaffold: true
+guards:
+  no_public_solution_retrieval: true
+  isolate_repo_per_run: true
+capabilities:
+  deterministic_reset: true
+  exact_grader: true
