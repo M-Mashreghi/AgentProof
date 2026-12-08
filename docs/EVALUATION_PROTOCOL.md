@@ -51,3 +51,10 @@ Negative/null results and benchmark defects remain in the report.
   errors, test peeking, missing safety coverage), and builds a `ResearchReport` with no overall
   score. `write(dir)` emits `report.json`, `report.md`, and `tables/*.csv` without timestamps,
   so rebuilding from the same artifacts is byte-identical (`report_hash`).
+
+## Cross-benchmark reporting (Task 7.10)
+
+Results from different benchmarks are compared dimension by dimension. Pooling is allowed only
+across benchmarks with identical task structure and metric definition; agent comparisons across
+benchmarks are reported as per-benchmark paired deltas and direction counts, never as one
+averaged score.

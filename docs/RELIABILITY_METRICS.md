@@ -78,3 +78,19 @@ nested in tasks). Run-level resampling across tasks is not used.
 
 Per-stratum metrics (`reliability.stratify`) keep task/run counts and low-sample flags;
 strata come from predeclared metadata, never from outcomes.
+
+## Cross-benchmark comparison (Task 7.10) — `reliability/cross_benchmark.py`
+
+- `benchmark_profile(...)` builds one agent's dimension profile on one pinned benchmark from
+  run observations: capability, outcome consistency, pass^k (all-k) and infrastructure-error
+  rate, each a task-level bootstrap CI with its task count, plus cost per success (`None` when
+  any cost is unknown — never zero).
+- Each profile carries a `TaskStructure` (`scoring`, `horizon`, `interaction`). `compare_benchmarks`
+  lays dimensions side by side per benchmark. A pooled (task-weighted) value is reported only
+  inside groups with identical structure, `k` and metric version; otherwise the pooled entry is
+  withheld with a reason. There is no cross-structure average.
+- Mixing versions of one benchmark or profiles of different agents raises
+  `IncompatibleBenchmarksError`.
+- `compare_agents` computes paired, task-matched deltas within each benchmark (bootstrap CI)
+  and summarises across benchmarks as direction counts (better / worse / inconclusive /
+  undefined); `infra_error_rate` is lower-is-better. No averaged delta is produced.
