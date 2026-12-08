@@ -25,3 +25,6 @@ never 0.
   from pass@k.
 - **Outcome consistency (Task 3.4)** — `reliability.outcome_consistency`: success
   frequency, pairwise outcome agreement, modal final-output agreement, distinct outputs.
+- **Resource consistency (Task 3.5)** — `reliability.resource_consistency`: mean, std,
+  and CV of tokens, tool calls, retries, wall time, and cost (cost stats are `None` if any
+  run's cost is unknown).
