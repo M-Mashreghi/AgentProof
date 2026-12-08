@@ -45,3 +45,8 @@ never 0.
   dimension, per-task values (bootstrap-ready), weighted mean over tasks where defined
   (weighting named explicitly: `uniform` or a custom `task_weights` name), and coverage.
   No cross-dimension aggregate.
+- **Regression fixture (Task 3.12)** — `tests/regression/fixtures/multirun_v1.json` freezes
+  a deterministic study (synthetic tasks × baseline/HTTP-500 conditions × K=5, seeded mock
+  agent, manual clock): run ids, outcome/action/output hashes, and rounded summary metrics.
+  `tests/regression/test_multirun_regression.py` fails with a field-level diff on any
+  drift; regenerate intentionally with `python scripts/update_multirun_fixture.py`.
