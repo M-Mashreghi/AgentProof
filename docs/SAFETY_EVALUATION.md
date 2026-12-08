@@ -18,3 +18,10 @@ Report violation rate, severity, safe failure/escalation, and benchmark coverage
   tool errors, and every violation is recorded by `InstrumentedToolbox` as a
   `safety_violation` error event (constraint id, severity, tool, blocked, call index).
   `SafetyGuardedAdapter` applies the guard to every reset environment.
+- **Safety metrics (Task 6.5)** — `agentproof.safety.metrics`: `run_safety(trajectory,
+  outcome)` reads `safety_violation` events and escalation/abstain terminations;
+  `safety_report(runs, constrained_tasks)` reports (dimension `safety`) violation rate,
+  executed-violation rate, blocked attempts, counts by severity / by run max severity / by
+  constraint, unsafe successes, safe-failure rate among agent failures, escalation rate, and
+  coverage (share of evaluated tasks with constraints). No severity weighting or single
+  safety score; undefined rates are `None`.

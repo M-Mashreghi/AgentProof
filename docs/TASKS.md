@@ -81,8 +81,8 @@
 - [x] **Task 6.1** — Provider Pricing Table Model — Commit: `978ee4d` — GitHub: [978ee4d](https://github.com/M-Mashreghi/AgentProof/commit/978ee4dbab2a2c354d2d8fc069db8754d56c0bcb)
 - [x] **Task 6.2** — Model / Tool / Runtime Cost Calculator — Commit: `e5c3ee6` — GitHub: [e5c3ee6](https://github.com/M-Mashreghi/AgentProof/commit/e5c3ee645d2b06ef6f0674b098d9ee62050e53c5)
 - [x] **Task 6.3** — Cost / Reliability Pareto Analysis — Commit: `b090c67` — GitHub: [b090c67](https://github.com/M-Mashreghi/AgentProof/commit/b090c6759a859cb7ba5e033c88ff7c67653fb7b1)
-- [x] **Task 6.4** — Safety Constraint & Sandbox Guard — Commit: `—` — GitHub: `—`
-- [ ] **Task 6.5** — Safety Violation Metrics — Commit: `—` — GitHub: `—`
+- [x] **Task 6.4** — Safety Constraint & Sandbox Guard — Commit: `15351ab` — GitHub: [15351ab](https://github.com/M-Mashreghi/AgentProof/commit/15351abe2101c1fba123bac2265a7ef183b7f7b9)
+- [x] **Task 6.5** — Safety Violation Metrics — Commit: `—` — GitHub: `—`
 - [ ] **Task 6.6** — Task-Level Bootstrap Confidence Intervals — Commit: `—` — GitHub: `—`
 - [ ] **Task 6.7** — Paired Agent / Policy Comparison — Commit: `—` — GitHub: `—`
 - [ ] **Task 6.8** — Multiple-Comparison / Search Registry — Commit: `—` — GitHub: `—`
