@@ -46,3 +46,13 @@ Compare matched task conditions. Recovery systems receive no gold answers. Repor
   is an offline audit after grading (never fed back): true accepts/rejects, false alarms
   (rejected successes), missed failures (accepted failures), false-alarm rate, miss rate, and
   reject precision; grader/environment errors are excluded and undefined rates are `None`.
+- **Selective abstention / escalation (Task 5.11)** — `agentproof.recovery.abstention`:
+  `SelectiveAbstentionPolicy` withholds an attempt (`abstain`) and `SimulatedEscalationPolicy`
+  routes it to a simulated queue (`escalate`; nobody real is contacted and no answer is
+  produced) when a gold-free acceptance score — `1 - risk` from a causal predictor, or typed
+  confidence of one channel — is below the threshold. `from_validation` freezes the threshold
+  from validation runs via `select_threshold` (lowest threshold with validation risk ≤
+  target). Attempts without the signal are accepted and counted `unscored`.
+  `selective_report` gives coverage, selective risk, no-abstention risk, abstained/escalated
+  counts, and simulated escalation cost (`None` without a unit cost); grader/environment
+  errors are excluded.
