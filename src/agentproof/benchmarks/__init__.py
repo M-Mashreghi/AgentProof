@@ -22,12 +22,16 @@ from agentproof.benchmarks.environment_contract import (
 )
 from agentproof.benchmarks.file_tasks import FileTaskAdapter
 from agentproof.benchmarks.gaia import GaiaAdapter
+from agentproof.benchmarks.osworld import OSWorldAdapter
 from agentproof.benchmarks.swebench import SweBenchAdapter
 from agentproof.benchmarks.synthetic import SyntheticBenchmarkAdapter, SyntheticEnvironment
+from agentproof.benchmarks.tool_policy import ToolPolicyAdapter
 
 __all__ = [
     "GaiaAdapter",
+    "OSWorldAdapter",
     "SweBenchAdapter",
+    "ToolPolicyAdapter",
     "CustomTaskAdapter",
     "FileTaskAdapter",
     "StaticEnvironment",

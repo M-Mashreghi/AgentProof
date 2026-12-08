@@ -1,0 +1,15 @@
+# Synthetic OSWorld-style contract fixture (no OSWorld data or images). Real OSWorld runs need a
+# user-supplied backend loaded via agentproof.benchmarks.external.load_backend.
+benchmark_id: osworld_fixture
+benchmark_version: 1
+adapter: osworld
+enabled: true
+task_source: examples/osworld_fixture/tasks.jsonl
+grader_source: examples/osworld_fixture/gold.jsonl
+requirements:
+  pin_image: true
+  vm_backend: true
+capabilities:
+  environment_snapshot: true
+reliability:
+  repeated_runs: true

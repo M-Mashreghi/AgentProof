@@ -146,3 +146,28 @@ tool-policy tasks with an original implementation and synthetic data (no τ-benc
   `safety_violation`).
 
 Fixture: `configs/benchmarks/tool_policy_fixture.yaml` with `examples/tool_policy_fixture/`.
+
+### Optional external-environment contract (`benchmarks/external.py`, Task 7.6)
+
+Heavy benchmarks plug in through a user-supplied `ExternalBackend`, loaded lazily with
+`load_backend("package.module:factory")`; the AgentProof base install never imports them, and a
+missing backend raises an `AdapterError` naming it as an optional dependency.
+
+- `ImagePin` pins the VM/container image by `sha256:` digest plus app/tool versions; the backend
+  id@version is the environment version and grader id suffix.
+- Every reset opens a fresh `ExternalSession`. A session that fails to start is an
+  `environment_error`; snapshots are JSON and must contain no grader-only keys.
+- `backend.evaluate(session, expected)` runs execution-based checks on the final session state:
+  setup failure → `environment_error`, evaluator crash or no checks → `grader_error`, any failed
+  check → `agent_failure` (mismatched fields name the failed check ids).
+- `grading_details` records backend, image id/digest, app versions, stage, check counts and
+  evaluator runtime.
+
+### OSWorld / OSWorld 2.0 adapter contract (`adapter: osworld`, Task 7.6)
+
+`OSWorldAdapter` requires `requirements.pin_image` and public task metadata `snapshot`,
+`related_apps` and `domain`. The GUI action space is fixed (`gui_click`, `gui_type`, `gui_key`,
+`gui_scroll`, `gui_screenshot`); a backend exposing other tools is rejected. Observations are
+`GuiObservation` records with screenshot/accessibility-tree hashes, never raw pixels.
+`SimulatedDesktopBackend` (a toy offline text editor) tests the contract with
+`configs/benchmarks/osworld_fixture.yaml`; it is not OSWorld and contains no OSWorld data.

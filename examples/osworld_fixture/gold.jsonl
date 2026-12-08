@@ -1,0 +1,2 @@
+{"task_id": "osw_fx_append_line", "task_version": 1, "expected": {"checks": [{"id": "saved_with_done", "type": "saved_file_equals", "path": "notes.txt", "value": "todo\ndone\n"}]}}
+{"task_id": "osw_fx_replace", "task_version": 1, "expected": {"checks": [{"id": "saved_final", "type": "saved_file_equals", "path": "draft.txt", "value": "final"}]}}

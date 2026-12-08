@@ -1,0 +1,2 @@
+{"task_id": "osw_fx_append_line", "task_version": 1, "instruction": "Synthetic fixture: in the open notes.txt document, add the line 'done' at the end and save it.", "domain": "text_editor", "related_apps": ["editor"], "snapshot": "editor_clean", "setup": {"documents": {"notes.txt": "todo\n"}}}
+{"task_id": "osw_fx_replace", "task_version": 1, "instruction": "Synthetic fixture: replace the contents of draft.txt with 'final' and save.", "domain": "text_editor", "related_apps": ["editor"], "snapshot": "editor_clean", "setup": {"documents": {"draft.txt": "rough"}}}
